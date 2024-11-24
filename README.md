@@ -1,2 +1,2 @@
-# CCDualMiniMod
+# CCDuelMiniMod
  Just a small mod
