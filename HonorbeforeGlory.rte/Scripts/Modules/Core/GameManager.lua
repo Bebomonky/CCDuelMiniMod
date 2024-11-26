@@ -1,0 +1,77 @@
+require("Mods.Extensions.ExtensionMan");
+--Core stuff is always first
+dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/ModuleManagement.lua");
+dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/GameManager_Functions.lua");
+dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/LevelTransfer.lua");
+
+
+function DuelGamemode:OnGlobalMessage(message, object)
+	self:HandleMessage(message, object);
+end
+
+function DuelGamemode:OnMessage(message, object)
+	self:HandleMessage(message, object);
+end
+
+function DuelGamemode:StartActivity(isNewGame)
+	self.DEBUG = true;
+	self:EnableSaving(false);
+
+	self.HonorbeforeGloryAntiBugZone = SceneMan.Scene:GetArea("HonorbeforeGloryAntiBugZone");
+
+	self.isNewGame = isNewGame;
+
+	self.menuScene = "Honor before Glory Menu";
+
+	self.gameStarted = false; -- We need this 100% make sure if we have started the game
+
+	self:LoadCoreModules(self.isNewGame);
+
+	--[[
+	if self.isNewGame then
+		if not self:IsMenu() then
+			SceneMan:LoadScene(self.menuScene, true, true);
+		end
+		self:MenuModules();
+		self.CurrentSceneStage = 0; --Menu
+		return;
+	end
+	]]
+	ExtensionMan.print_notice("loading", "Game");
+	self:OnLoad();
+end
+
+function DuelGamemode:UpdateActivity()
+	if self:IsMenu() then
+		--self.menu:Update();
+		return;
+	end
+
+	if not self.gameStarted then
+		return;
+	end
+	
+	self.gameplay:Update();
+
+	if self.DEBUG then
+		self:Debugging();
+	end
+end
+
+function DuelGamemode:PauseActivity()
+
+end
+
+function DuelGamemode:EndActivity()
+
+end
+
+function DuelGamemode:OnSave()
+end
+
+function DuelGamemode:OnLoad()
+	self:GameModules();
+
+
+	self:LaunchLevel(self.maps["CaveCombat"], "sandbox");
+end
