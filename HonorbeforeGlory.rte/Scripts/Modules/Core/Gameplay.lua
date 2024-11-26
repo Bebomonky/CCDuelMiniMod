@@ -137,7 +137,7 @@ function gameplay:CreateCharacter(player, team)
 	actor.Pos = self.Spawns[player];
 	actor.Team = team;
 	actor.PieMenu = CreatePieMenu("Empty Pie Menu");
-	actor:AddInventoryItem(CreateHDFirearm("Mordhau Longsword"))
+	actor:AddInventoryItem(CreateHDFirearm("Longsword"))
 	MovableMan:AddActor(actor);
 	if team ~= self.CPU then
 		self.GameChar[player] = actor;
