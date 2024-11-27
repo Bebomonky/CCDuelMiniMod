@@ -3,7 +3,7 @@ return {
 		SceneName = "Cave Combat",
 		CampaignLevel = false,
 		ChallengeLevel = false,
-		Preview = "HonorbeforeGlory.rte/Scenes/Maps/CaveCombat/Preview.png",
+		Preview = "Valiance.rte/Scenes/Maps/CaveCombat/Preview.png",
 		SetupPositions = function(activity)
 			local scene = SceneMan.Scene;
 			local level = activity.maps["CaveCombat"];

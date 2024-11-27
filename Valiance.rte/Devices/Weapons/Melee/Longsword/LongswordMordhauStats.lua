@@ -136,15 +136,15 @@ function Create(self)
 	
 	self.HitSFX = {};
 	self.HitSFX.Default = CreateSoundContainer("CompliSound Mordhau Terrain Hit Concrete", "0CompliSoundEmporium.rte");
-	self.HitSFX.SlashFlesh = CreateSoundContainer("Medium Slash Flesh Valiance", "HonorbeforeGlory.rte");
-	self.HitSFX.SlashMetal = CreateSoundContainer("Medium Slash Metal Valiance", "HonorbeforeGlory.rte");
-	self.HitSFX.StabFlesh = CreateSoundContainer("Medium Stab Flesh Valiance", "HonorbeforeGlory.rte");
-	self.HitSFX.StabMetal = CreateSoundContainer("Medium Stab Metal Valiance", "HonorbeforeGlory.rte");
+	self.HitSFX.SlashFlesh = CreateSoundContainer("Medium Slash Flesh Valiance", "Valiance.rte");
+	self.HitSFX.SlashMetal = CreateSoundContainer("Medium Slash Metal Valiance", "Valiance.rte");
+	self.HitSFX.StabFlesh = CreateSoundContainer("Medium Stab Flesh Valiance", "Valiance.rte");
+	self.HitSFX.StabMetal = CreateSoundContainer("Medium Stab Metal Valiance", "Valiance.rte");
 	self.HitSFX.Concrete = CreateSoundContainer("CompliSound Mordhau Terrain Hit Concrete", "0CompliSoundEmporium.rte");
 	self.HitSFX.Dirt = CreateSoundContainer("CompliSound Mordhau Terrain Hit Dirt", "0CompliSoundEmporium.rte");
 	self.HitSFX.Sand = CreateSoundContainer("CompliSound Mordhau Terrain Hit Sand", "0CompliSoundEmporium.rte");
 	self.HitSFX.SolidMetal = CreateSoundContainer("CompliSound Mordhau Terrain Hit SolidMetal", "0CompliSoundEmporium.rte");
-	self.HitSFX.BeingBlocked = CreateSoundContainer("Being Blocked Valiance Longsword", "HonorbeforeGlory.rte");
+	self.HitSFX.BeingBlocked = CreateSoundContainer("Being Blocked Valiance Longsword", "Valiance.rte");
 	
 	-- Same as HitMOFXFunction. Happens on the OnMessage received when querying for being blocked, by default just handles playing BeingBlocked.
 	-- Signature = (self)
@@ -161,10 +161,10 @@ function Create(self)
 	self.BlockGFX.HeavyBlockAdd = CreateMOSRotating("CompliSound Mordhau Heavy Block Effect", "0CompliSoundEmporium.rte");
 	
 	self.BlockSFX = {};
-	self.BlockSFX.BlockSlash = CreateSoundContainer("Block Slash Valiance Longsword", "HonorbeforeGlory.rte");
-	self.BlockSFX.BlockStab = CreateSoundContainer("Block Stab Valiance Longsword", "HonorbeforeGlory.rte");
-	self.BlockSFX.ParryAdd = CreateSoundContainer("Parry Add Valiance Longsword", "HonorbeforeGlory.rte");
-	self.BlockSFX.HeavyBlockAdd = CreateSoundContainer("Heavy Block Add Valiance Longsword", "HonorbeforeGlory.rte");
+	self.BlockSFX.BlockSlash = CreateSoundContainer("Block Slash Valiance Longsword", "Valiance.rte");
+	self.BlockSFX.BlockStab = CreateSoundContainer("Block Stab Valiance Longsword", "Valiance.rte");
+	self.BlockSFX.ParryAdd = CreateSoundContainer("Parry Add Valiance Longsword", "Valiance.rte");
+	self.BlockSFX.HeavyBlockAdd = CreateSoundContainer("Heavy Block Add Valiance Longsword", "Valiance.rte");
 	
 	-- Sound for being disarmed if it's enabled. Follows the weapon.
 	self.DisarmSound = CreateSoundContainer("Disarm Valiance Longsword");
@@ -420,7 +420,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(-1, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = true;
 	Phase.soundEnd = nil;
 	
@@ -840,7 +840,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(-1, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = true;
 	Phase.soundEnd = nil;
 	
@@ -1260,7 +1260,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(-1, 5);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Stab Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Whoosh Stab Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = true;
 	Phase.soundEnd = nil;
 	
@@ -1546,7 +1546,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(-1, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Whoosh Slash Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = true;
 	Phase.soundEnd = nil;
 	
@@ -1699,7 +1699,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(2, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Stab Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Whoosh Stab Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = false;
 	Phase.soundEnd = nil;
 	
@@ -2137,7 +2137,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(-1, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Equip Valiance Longsword", "HonorbeforeGlory.rte");
+	Phase.soundStart = CreateSoundContainer("Equip Valiance Longsword", "Valiance.rte");
 	Phase.soundStartStopsOnHit = false;
 	Phase.soundEnd = nil;
 	
