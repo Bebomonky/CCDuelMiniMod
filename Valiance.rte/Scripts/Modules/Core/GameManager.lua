@@ -1,8 +1,8 @@
 require("Mods.Extensions.ExtensionMan");
 --Core stuff is always first
-dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/ModuleManagement.lua");
-dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/GameManager_Functions.lua");
-dofile("Mods/HonorbeforeGlory.rte/Scripts/Modules/Core/LevelTransfer.lua");
+dofile("Mods/Valiance.rte/Scripts/Modules/Core/ModuleManagement.lua");
+dofile("Mods/Valiance.rte/Scripts/Modules/Core/GameManager_Functions.lua");
+dofile("Mods/Valiance.rte/Scripts/Modules/Core/LevelTransfer.lua");
 
 
 function DuelGamemode:OnGlobalMessage(message, object)
@@ -17,17 +17,16 @@ function DuelGamemode:StartActivity(isNewGame)
 	self.DEBUG = true;
 	self:EnableSaving(false);
 
-	self.HonorbeforeGloryAntiBugZone = SceneMan.Scene:GetArea("HonorbeforeGloryAntiBugZone");
+	self.ValianceAntiBugZone = SceneMan.Scene:GetArea("ValianceAntiBugZone");
 
 	self.isNewGame = isNewGame;
 
-	self.menuScene = "Honor before Glory Menu";
+	self.menuScene = "Valiance Menu";
 
 	self.gameStarted = false; -- We need this 100% make sure if we have started the game
 
 	self:LoadCoreModules(self.isNewGame);
 
-	--[[
 	if self.isNewGame then
 		if not self:IsMenu() then
 			SceneMan:LoadScene(self.menuScene, true, true);
@@ -36,14 +35,14 @@ function DuelGamemode:StartActivity(isNewGame)
 		self.CurrentSceneStage = 0; --Menu
 		return;
 	end
-	]]
+
 	ExtensionMan.print_notice("loading", "Game");
 	self:OnLoad();
 end
 
 function DuelGamemode:UpdateActivity()
 	if self:IsMenu() then
-		--self.menu:Update();
+		self.menu:Update();
 		return;
 	end
 
