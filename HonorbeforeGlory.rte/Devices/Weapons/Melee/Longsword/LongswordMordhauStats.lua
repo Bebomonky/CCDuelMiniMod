@@ -23,7 +23,7 @@ function Create(self)
 	-----------------	
 	
 	-- Whether to enable debug draws and console logs or not.
-	self.DebugInfo = false;
+	self.DebugInfo = true;
 
 	-- Easing functions. They have to be here so they're defined by the time you use them in reload phases.
 	self.EaseLinear = function (x)
@@ -258,7 +258,7 @@ function Create(self)
 	-- Whether this phase can be held by holding down its input, preventing progress until the input is released.
 	-- A held phase that does damage will act as normal (not doing damage more than once to the same target, following cleaving rules etc.).
 	-- Completely overriden for block PhaseSets.
-	Phase.canBeHeld = true;
+	Phase.canBeHeld = false;
 	-- Whether this phase allows for cancelling the PhaseSet entirely to go directly into blocking.
 	Phase.canBeBlockCancelled = true;
 	-- Whether playing a new PhaseSet during this phase will buffer it for later playing during a phase that is canComboOut == true.
@@ -292,6 +292,10 @@ function Create(self)
 	Phase.Damage = 0.0;
 	-- Acts as expected, per-wound.
 	Phase.woundDamageMultiplier = 0.0;
+	-- Multiplier to the caused wounds' bleeding values.
+	Phase.woundBleedMultiplier = 0.0;
+	-- Multiplier to stamina damage caused.
+	Phase.staminaDamageMultiplier = 0.0;
 	-- Whether to dismember parts of Actors instead of gibbing them, if dealing enough damage to gib.
 	Phase.dismemberInsteadOfGibbing = false;
 	-- The first position in a line of rays to cast, relative to SpriteOffset. Does nothing without canBeBlocked or doesDamage.
@@ -393,6 +397,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(-1, 4);
 	Phase.rayVecSecondPos = Vector(1, 4);
@@ -460,6 +466,8 @@ function Create(self)
 	Phase.Cleaves = false;
 	Phase.Damage = 1.0;
 	Phase.woundDamageMultiplier = 7.0;
+	Phase.woundBleedMultiplier = 10.0;
+	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
 	Phase.rayVecFirstPos = Vector(-1, 4);
 	Phase.rayVecSecondPos = Vector(1, 4);
@@ -527,6 +535,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -594,6 +604,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -661,6 +673,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -732,7 +746,7 @@ function Create(self)
 	
 	Phase.parriesAttacks = false;
 	Phase.blocksAttacks = false;
-	Phase.canBeHeld = true;
+	Phase.canBeHeld = false;
 	Phase.canBeBlockCancelled = true;
 	Phase.allowsPhaseSetBuffering = false;
 	Phase.canComboOut = false;
@@ -746,6 +760,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -813,13 +829,15 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
-	Phase.rayVecFirstPos = Vector(-1, 4);
-	Phase.rayVecSecondPos = Vector(1, 4);
+	Phase.rayVecFirstPos = Vector(-1, 9);
+	Phase.rayVecSecondPos = Vector(1, 9);
 	Phase.rayDensity = 3;
 	Phase.rayRange = 13;
 	Phase.rayTerrainRangeMultiplier = 0.5;
-	Phase.rayAngle = 100;
+	Phase.rayAngle = -90;
 	
 	Phase.frameStart = 14;
 	Phase.frameEnd = 13;
@@ -848,7 +866,7 @@ function Create(self)
 		
 	end
 	Phase.constantCallback = function (self)
-
+		self.CurrentPhaseData.rayAngle = -90 - (180 * (self.PhaseTimer.ElapsedSimTimeMS / self.CurrentPhaseData.Duration));
 	end
 	Phase.exitPhaseCallback = function (self)
 		
@@ -880,6 +898,8 @@ function Create(self)
 	Phase.Cleaves = false;
 	Phase.Damage = 1.0;
 	Phase.woundDamageMultiplier = 7.0;
+	Phase.woundBleedMultiplier = 1.0;
+	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
 	Phase.rayVecFirstPos = Vector(-1, 4);
 	Phase.rayVecSecondPos = Vector(1, 4);
@@ -947,6 +967,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1014,6 +1036,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1081,6 +1105,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1152,7 +1178,7 @@ function Create(self)
 	
 	Phase.parriesAttacks = false;
 	Phase.blocksAttacks = false;
-	Phase.canBeHeld = true;
+	Phase.canBeHeld = false;
 	Phase.canBeBlockCancelled = true;
 	Phase.allowsPhaseSetBuffering = false;
 	Phase.canComboOut = false;
@@ -1166,6 +1192,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1233,6 +1261,8 @@ function Create(self)
 	Phase.kineticEnergy = 90;
 	Phase.Damage = 2.0;
 	Phase.woundDamageMultiplier = 3.0;
+	Phase.woundBleedMultiplier = 1.0;
+	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(-1, 5);
 	Phase.rayVecSecondPos = Vector(1, 5);
@@ -1300,6 +1330,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1367,6 +1399,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(-5, 2);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1438,7 +1472,7 @@ function Create(self)
 	
 	Phase.parriesAttacks = false;
 	Phase.blocksAttacks = false;
-	Phase.canBeHeld = true;
+	Phase.canBeHeld = false;
 	Phase.canBeBlockCancelled = true;
 	Phase.allowsPhaseSetBuffering = false;
 	Phase.canComboOut = false;
@@ -1452,6 +1486,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1519,6 +1555,8 @@ function Create(self)
 	Phase.Cleaves = false;
 	Phase.Damage = 4.0;
 	Phase.woundDamageMultiplier = 3.0;
+	Phase.woundBleedMultiplier = 1.0;
+	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
 	Phase.rayVecFirstPos = Vector(0, 7);
 	Phase.rayVecSecondPos = Vector(0, -20);
@@ -1586,6 +1624,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1672,6 +1712,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1681,7 +1723,7 @@ function Create(self)
 	Phase.rayAngle = 0;
 	
 	Phase.frameStart = 0;
-	Phase.frameEnd = 3;
+	Phase.frameEnd = 0;
 	Phase.frameEasingFunc = self.EaseInOutCubic;
 	
 	Phase.rotationSpeed = 1.0;
@@ -1690,8 +1732,8 @@ function Create(self)
 	Phase.angleEasingFunc = self.EaseInOutCubic;
 	
 	Phase.stanceOffsetSpeed = 1;	
-	Phase.stanceOffsetStart = Vector(0, -15);
-	Phase.stanceOffsetEnd = Vector(-1, -20);
+	Phase.stanceOffsetStart = Vector(-4, -15);
+	Phase.stanceOffsetEnd = Vector(-4, -25);
 	Phase.stanceEasingFunc = self.EaseLinear;
 	
 	Phase.jointOffsetSpeed = 1;
@@ -1739,6 +1781,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1747,8 +1791,8 @@ function Create(self)
 	Phase.rayTerrainRangeMultiplier = 0;
 	Phase.rayAngle = 0;
 	
-	Phase.frameStart = 3;
-	Phase.frameEnd = 2;
+	Phase.frameStart = 0;
+	Phase.frameEnd = 0;
 	Phase.frameEasingFunc = self.EaseInOutCubic;
 	
 	Phase.rotationSpeed = 0.6;	
@@ -1757,8 +1801,8 @@ function Create(self)
 	Phase.angleEasingFunc = self.EaseLinear;
 	
 	Phase.stanceOffsetSpeed = 1;	
-	Phase.stanceOffsetStart = Vector(-1, -20);
-	Phase.stanceOffsetEnd = Vector(3, -20);
+	Phase.stanceOffsetStart = Vector(-4, -20);
+	Phase.stanceOffsetEnd = Vector(-4, -20);
 	Phase.stanceEasingFunc = self.EaseLinear;
 	
 	Phase.jointOffsetSpeed = 1;
@@ -1806,6 +1850,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1814,8 +1860,8 @@ function Create(self)
 	Phase.rayTerrainRangeMultiplier = 0;
 	Phase.rayAngle = 0;
 	
-	Phase.frameStart = 2;
-	Phase.frameEnd = 2;
+	Phase.frameStart = 0;
+	Phase.frameEnd = 0;
 	Phase.frameEasingFunc = self.EaseInOutCubic;
 	
 	Phase.rotationSpeed = 0.2;	
@@ -1824,7 +1870,7 @@ function Create(self)
 	Phase.angleEasingFunc = self.EaseInOutCubic;
 	
 	Phase.stanceOffsetSpeed = 0.75;	
-	Phase.stanceOffsetStart = Vector(3, -20);
+	Phase.stanceOffsetStart = Vector(-4, -20);
 	Phase.stanceOffsetEnd = Vector(0, -10);
 	Phase.stanceEasingFunc = self.EaseLinear;
 	
@@ -1873,6 +1919,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -1881,7 +1929,7 @@ function Create(self)
 	Phase.rayTerrainRangeMultiplier = 0;
 	Phase.rayAngle = 0;
 	
-	Phase.frameStart = 2;
+	Phase.frameStart = 0;
 	Phase.frameEnd = 0;
 	Phase.frameEasingFunc = self.EaseInOutCubic;
 	
@@ -1958,6 +2006,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -2025,6 +2075,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -2110,6 +2162,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
@@ -2177,6 +2231,8 @@ function Create(self)
 	Phase.kineticEnergy = 0;
 	Phase.Damage = 0.0;
 	Phase.woundDamageMultiplier = 0.0;
+	Phase.woundBleedMultiplier = 0.0;
+	Phase.staminaDamageMultiplier = 0.0;
 	Phase.dismemberInsteadOfGibbing = false;
 	Phase.rayVecFirstPos = Vector(0, 0);
 	Phase.rayVecSecondPos = Vector(0, 0);
