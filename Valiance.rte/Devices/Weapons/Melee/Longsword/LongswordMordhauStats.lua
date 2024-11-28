@@ -123,7 +123,58 @@ function Create(self)
 	-- This function is predefined in MordhauSystem and runs when hitting a target to decide which GFX and sounds are appropriate.
 	-- It has the signature (self, hitTargetMO, absoluteHitPos) and does both the detecting and the spawning/playing.
 	-- You can override it here and do your own thing if you want.
-	self.HitMOFXFunction = nil;
+	self.HitMOFXFunction = function (self, hitTarget, hitPos)
+		local hitType;		
+		local woundName = hitTarget:GetEntryWoundPresetName();
+		local material = hitTarget.Material.PresetName;
+		
+		if string.find(material,"Flesh") or string.find(woundName,"Flesh") then
+			hitType = "Flesh";
+		else
+			hitType = "Metal";
+		end
+		
+		if hitType == "Flesh" then
+			local effect = self.HitGFX.Flesh:Clone();
+			effect.Pos = self.LastHitTargetPosition;
+			MovableMan:AddParticle(effect);
+			effect:GibThis();			
+		
+			if self.CurrentPhaseData and self.CurrentPhaseData.attackType == "Stab" and self.HitSFX.StabFlesh then
+				self.HitSFX.StabFlesh:Play(self.Pos);
+			elseif self.HitSFX.SlashFlesh then
+				self.HitSFX.SlashFlesh:Play(self.Pos);
+			elseif self.HitSFX.Default then
+				self.HitSFX.Default:Play(self.Pos);
+			end
+		else
+			local effect = self.HitGFX.Metal:Clone();
+			effect.Pos = self.LastHitTargetPosition;
+			MovableMan:AddParticle(effect);
+			effect:GibThis();			
+					
+		
+			if self.CurrentPhaseData and self.CurrentPhaseData.attackType == "Stab" and self.HitSFX.StabMetal then
+				self.HitSFX.StabMetal:Play(self.Pos);
+			elseif self.HitSFX.SlashMetal then
+				self.HitSFX.SlashMetal:Play(self.Pos);
+			elseif self.HitSFX.Default then
+				self.HitSFX.Default:Play(self.Pos);
+			end
+		end
+		
+		if string.find(woundName,"Chain") then
+			if self.HitSFX.ChainAdd then
+				self.HitSFX.ChainAdd:Play(self.Pos);
+			end
+		end
+		
+		if string.find(woundName,"Plate") then
+			if self.HitSFX.PlateAdd then
+				self.HitSFX.PlateAdd:Play(self.Pos);
+			end
+		end
+	end
 	
 	self.HitGFX = {};
 	self.HitGFX.Default = CreateMOSRotating("CompliSound Mordhau Terrain Soft Effect", "0CompliSoundEmporium.rte");
@@ -145,6 +196,8 @@ function Create(self)
 	self.HitSFX.Sand = CreateSoundContainer("CompliSound Mordhau Terrain Hit Sand", "0CompliSoundEmporium.rte");
 	self.HitSFX.SolidMetal = CreateSoundContainer("CompliSound Mordhau Terrain Hit SolidMetal", "0CompliSoundEmporium.rte");
 	self.HitSFX.BeingBlocked = CreateSoundContainer("Being Blocked Valiance Longsword", "Valiance.rte");
+	self.HitSFX.ChainAdd = CreateSoundContainer("Chain Bladed Add Valiance", "Valiance.rte");
+	self.HitSFX.PlateAdd = CreateSoundContainer("Chain Bladed Add Valiance", "Valiance.rte");
 	
 	-- Same as HitMOFXFunction. Happens on the OnMessage received when querying for being blocked, by default just handles playing BeingBlocked.
 	-- Signature = (self)
