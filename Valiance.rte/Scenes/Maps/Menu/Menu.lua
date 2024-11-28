@@ -70,7 +70,7 @@ function menu:Load()
 	self.MenuFlybyAnimation = 0;
 	self.MenuIntroFactor = 0;
 	self.MenuOutroFactor = 0;
-	self.MaxOutroFactor = 3; -- DeltaTimeSecs till we switch to a scene
+	self.MaxOutroFactor = 5; -- DeltaTimeSecs till we switch to a scene
 	self.FadeOutFactor = 100; -- Fades to black
 	self.FadeOutTimer = Timer(); -- To delay to then start transition
 	self.FadeOutTimer:SetSimTimeLimitMS(1000);
@@ -178,10 +178,10 @@ function menu:Update()
 			BoxFillPrimitive(screen, world_pos, world_pos + Vector(FrameMan.PlayerScreenWidth, FrameMan.PlayerScreenHeight), 245)})
 		end
 		if self.FadeOutTimer:IsPastSimTimeLimit() then
-			self.MenuOutroFactor = math.min(self.MenuOutroFactor + TimerMan.DeltaTimeSecs, 5);
+			self.MenuOutroFactor = math.min(self.MenuOutroFactor + TimerMan.DeltaTimeSecs, self.MaxOutroFactor);
 			self.FadeOutFactor = math.max(self.FadeOutFactor - TimerMan.DeltaTimeSecs * 20, 0);
 		end
-		if self.MenuOutroFactor == 5 then
+		if self.MenuOutroFactor == self.MaxOutroFactor then
 			self.Activity:LaunchLevel(self.MapToLoad, "sandbox");
 			self.InitiateGame = false;
 		end
@@ -462,7 +462,8 @@ function menu:MenuLogic(screen, player)
 		buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
 		buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
 		selected,
-		design);
+		design,
+		button.MultiSelect);
 
 		if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
 			if button.IsLevel then
@@ -724,6 +725,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Warrior Description",
 					TooltipPos = Vector(-15, 25),
+					MultiSelect = true,
 					OnPress = function()
 						--self:MenuOnMenuChange(player, "LevelSelect");
 					end,
@@ -740,6 +742,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Weapon Description",
 					TooltipPos = Vector(-15, 25),
+					MultiSelect = true,
 					OnPress = function()
 						--self:MenuOnMenuChange(player, "LevelSelect");
 					end
@@ -749,6 +752,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Shield Description",
 					TooltipPos = Vector(-15, 25),
+					MultiSelect = true,
 					OnPress = function()
 						--self:MenuOnMenuChange(player, "LevelSelect");
 					end
@@ -791,7 +795,7 @@ function menu:AddLevels(ids)
 	return levels;
 end
 
-function menu:MenuDrawBox(player, posA, posB, selected, design)
+function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
 	local screen = self.Activity:ScreenOfPlayer(player);
 
 	local colors;
@@ -830,17 +834,42 @@ function menu:MenuDrawBox(player, posA, posB, selected, design)
 		local factor = math.sin(self.MenuSelectAnimationFactor[player] * math.pi * 0.5);
 		local center = (posA.Y + posB.Y) * 0.5;
 
+		-- Left
 		PrimitiveMan:DrawTriangleFillPrimitive(screen,
 		Vector(posA.X - 15 * factor, center - 5 * factor),
 		Vector(posA.X - 15 * factor, center + 5 * factor),
 		Vector(posA.X - 10 * factor, center),
 		arrowColor);
 
+		-- Right
 		PrimitiveMan:DrawTriangleFillPrimitive(screen,
 		Vector(posB.X + 15 * factor, center - 5 * factor),
 		Vector(posB.X + 15 * factor, center + 5 * factor),
 		Vector(posB.X + 10 * factor, center),
 		arrowColor);
+
+		if isMultiSelect then
+			
+			-- Up
+			local x1 = -19;
+			local y1 = -20;
+
+			PrimitiveMan:DrawTriangleFillPrimitive(screen,
+			Vector(posB.X + x1, center + y1 - 5 * factor),
+			Vector(posB.X + x1 - 10, center + y1-  5 * factor),
+			Vector(posB.X + x1 - 5, center + y1 - 10 * factor),
+			arrowColor);
+
+			-- Down
+			local x2 = -29;
+			local y2 = 35;
+
+			PrimitiveMan:DrawTriangleFillPrimitive(screen,
+			Vector(posB.X + x2, center + y2 - 10 * factor),
+			Vector(posB.X + x2 + 10, center + y2 - 10 * factor),
+			Vector(posB.X + x2 + 5, center + y2 - 5 * factor),
+			arrowColor);
+		end
 	end
 end
 
