@@ -4,33 +4,38 @@ function gameplay:Initialize(activity)
 	self.Activity = activity;
 end
 
-function gameplay:Create(map, level, gamemode, hasCPU)
+function gameplay:Create(map, level, gamemode)
 	MusicMan:ResetMusicState();
 	local BASE_PATH = self.Activity.ModuleName .. "/";
 
+	-- This is for the levels to use, since levels only need certain amount of data any way
+	self.Data = {};
+	self.Data.Map = table.Copy(map);
+
 	self.Map = map;
 	self.Level = level;
-	self.Gamemode = gamemode;
-	self.CPU = self.Activity.CPUTeam;
+	self.Data.Gamemode = gamemode;
+	self.Data.CPU = self.Activity.CPUTeam;
 	-- Positions to place each actor
-	self.Positions = {};
+	self.Data.PlayerPos = {}; -- This gets overwritten by level
 
 	-- Scene Info
-	self.MatchEnded = false; -- Whether the match has ended.
+	self.Data.MatchEnded = false; -- Whether the match has ended.
 
-	self.RoundTime = Timer() --Time since the match has started.  This way music can be set and AI can be told to stay in place.
+	self.Data.RoundTime = Timer() --Time since the match has started.  This way music can be set and AI can be told to stay in place.
+
+	self.Data.CampaignLevel = self.Map.CampaignLevel or false;
+	self.Data.ChallengeLevel = self.Map.ChallengeLevel or false;
 
 	-- During Setup
-	self.RoundSetup = false; -- What happens pre game
-	self.RoundStart = false; -- Whether the round has started.
+	self.Data.RoundSetup = false; -- What happens pre game
+	self.Data.RoundStart = false; -- Whether the round has started.
 
 	-- We do important checks to see if we can even play,
 	local checks = {
-		["CampaignLevel"] = self.Map.CampaignLevel ~= nil,
-		["ChallengeLevel"] = self.Map.ChallengeLevel ~= nil,
 		["Create()"] = self.Level.Create ~= nil,
 		["Update()"] = self.Level.Update ~= nil,
-		["SetupPositions"] = self.Map.SetupPositions ~= nil
+		["PlayerPositions()"] = self.Level.PlayerPositions ~= nil,
 	};
 
 	-- Check if we passed everything to properly play
@@ -43,10 +48,15 @@ function gameplay:Create(map, level, gamemode, hasCPU)
 	end
 
 	if passed then
-		self.Positions = self.Map.SetupPositions(self.Activity);
-		self.Level:Create(self.Activity);
+		self.Level:Create(self.Activity, self.Data);
 
 		ExtensionMan.print_done("Custom script for scene: " .. self.Map.SceneName);
+
+		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+			if self.Activity:PlayerHuman(player) then
+				self.Activity:SetViewState(Activity.NORMAL, player);
+			end
+		end
 	else
 		ExtensionMan.print_notice("loading failed", "Your level is missing some propertys");
 
@@ -65,53 +75,43 @@ function gameplay:Create(map, level, gamemode, hasCPU)
 	end
 
 	-- Information per player
-	self.GhostPlayer = {}; -- CreateActor() Camera
-	self.GameChar = {}; -- AHuman() Current Actor
-	self.NewGameChar = {}; -- AHuman() Respawning
-	self.Spawns = {}; -- Vector() Actor Location
-	self.DisplaySpawns = {}; -- Vector() NEW Actor Location
-	self.IsDead = {}; -- Bool
-	self.RespawnTimer = {}; -- Timer()
-	self.WaitTimer = {}; -- Timer()
-	self.WaitCount = {}; -- Number
+	self.Data.GhostPlayer = {}; -- CreateActor() Camera
+	self.Data.Actor = {}; -- AHuman() Current Actor
+	self.Data.NewGameChar = {}; -- AHuman() Respawning
+	self.Data.Spawns = {}; -- Vector() Actor Location
+	self.Data.DisplaySpawns = {}; -- Vector() NEW Actor Location
+	self.Data.IsDead = {}; -- Bool
+	self.Data.RespawnTimer = {}; -- Timer()
+	self.Data.WaitTimer = {}; -- Timer()
+	self.Data.WaitCount = {}; -- Number
+
+	self.Data.EnemyCount = 0;
+
+	-- Setup player positions
+	self.Level:PlayerPositions(self.Activity, self.Data);
+
+	-- Make a copy since we are going to be modifying it in certain conditions
+	local spawns = table.Copy(self.Data.PlayerPos);
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerHuman(player) then
 			local team = self.Activity:GetTeamOfPlayer(player);
 
-			if self.Gamemode == "campaign" then
-
-			elseif self.Gamemode == "challenge" then
-
-			elseif self.Gamemode == "sandbox" then
-				if self.Positions.Random then
-					local pos = self.Positions.Random[math.random(1, #self.Positions.Random)];
-					self.Spawns[player] = pos;
-				elseif self.Positions.Static then
-					self.Spawns[player] = self.Positions.Static + (player * self.Positions.DistanceBetweenPlayers);
-				end
+			if spawns.Random then
+				local i = math.random(1, #spawns.Random);
+				local pos = spawns.Random[i];
+				self.Data.Spawns[player] = pos;
+				table.remove(spawns.Random, i);
+			elseif spawns.Static then
+				local pos = spawns[player];
+				self.Data.Spawns[player] = pos;
 			end
-			self:CreateCharacter(player, team);
+
+			self:SpawnActor(player, team, "Longsword");
 		end
 	end
 
-	hasCPU = true;
-	if hasCPU then
-		if self.Gamemode == "campaign" then
-
-		elseif self.Gamemode == "challenge" then
-	
-		elseif self.Gamemode == "sandbox" then
-			if self.Positions.Random then
-				local pos = self.Positions.Random[math.random(1, #self.Positions.Random)];
-				self.Spawns[self.CPU] = pos;
-			elseif self.Positions.Static then
-				self.Spawns[self.CPU] = self.Positions.Static + (player * self.Positions.DistanceBetweenPlayers);
-			end
-
-			self:CreateCharacter(-1, self.CPU);
-		end
-	end
+	--TODO Check for CPU count in menu
 end
 
 function gameplay:Update()
@@ -131,32 +131,24 @@ function gameplay:Update()
 	self:WinConditions();
 end
 
-function gameplay:CreateCharacter(player, team)
+function gameplay:SpawnActor(player, team, device)
 	-- Setup the actor.
 	local actor = CreateAHuman("Soldier Light");
-	actor.Pos = self.Spawns[player];
+	actor:AddToGroup("Brains");
+	actor.Pos = self.Data.Spawns[player];
 	actor.Team = team;
 	actor.PieMenu = CreatePieMenu("Empty Pie Menu");
-	actor:AddInventoryItem(CreateHDFirearm("Longsword"))
+	actor:AddInventoryItem(CreateHDFirearm(device));
 	MovableMan:AddActor(actor);
 	if team ~= self.CPU then
-		self.GameChar[player] = actor;
-	else
-		-- TODO Better version of this crap.
-		for other_actor in MovableMan.AddedActors do
-			if actor.Team == self.CPU then
-				if actor.AIMode ~= Actor.AIMODE_GOTO then
-					if other_actor.UniqueID ~= actor.UniqueID and other_actor.Team ~= actor.Team then
-						actor:AddAISceneWaypoint(other_actor.Pos);
-						actor.AIMode = Actor.AIMODE_GOTO;
-						break;
-					end
-				end
-			end
-		end
+		self.Data.Actor[player] = actor;
 	end
 
-	ExtensionMan.print_done("Character for player " .. player);
+	if team == self.CPU then
+		ExtensionMan.print_done("Creating CPU actor");
+	else
+		ExtensionMan.print_done("Creating (Player: " .. player .. ") actor");
+	end
 end
 
 function gameplay:End()
