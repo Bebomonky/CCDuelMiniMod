@@ -11,7 +11,7 @@ end
 
 function OnCollideWithTerrain(self, terrainID)
 	if self.toBounce then
-		if self.TravelImpulse.Magnitude > 45 and self.impactTimer:IsPastSimMS(self.impactCooldown) then
+		if self.TravelImpulse.Magnitude > 25 and self.impactTimer:IsPastSimMS(self.impactCooldown) then
 			self.impactCooldown = 400;
 			self.impactTimer:Reset();
 		

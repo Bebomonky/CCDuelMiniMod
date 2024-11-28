@@ -54,7 +54,7 @@ function Create(self)
 	
 	-- A global damage multiplier. Should be kept at 1 most of the time unless you're doing something strange.
 	-- Both Damage and woundDamageMultiplier remain at a minimum of 1.0 (unless your woundDamageMultiplier to begin with is lower than 1.0)
-	self.GlobalDamageMultiplier = 0.3;
+	self.GlobalDamageMultiplier = 1.0;
 	
 	-- Maximum blocking stamina. Set to less than 0 to disable the system.
 	-- How much stamina an attack takes to block is 5 * Damage * woundDamageMultiplier.
@@ -517,8 +517,8 @@ function Create(self)
 	Phase.isInterruptableByTerrain = true;
 	Phase.kineticEnergy = 130;
 	Phase.Cleaves = false;
-	Phase.Damage = 1.0;
-	Phase.woundDamageMultiplier = 7.0;
+	Phase.Damage = 3.0;
+	Phase.woundDamageMultiplier = 2.2;
 	Phase.woundBleedMultiplier = 10.0;
 	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
@@ -949,8 +949,8 @@ function Create(self)
 	Phase.isInterruptableByTerrain = true;
 	Phase.kineticEnergy = 130;
 	Phase.Cleaves = false;
-	Phase.Damage = 1.0;
-	Phase.woundDamageMultiplier = 7.0;
+	Phase.Damage = 3.0;
+	Phase.woundDamageMultiplier = 2.2;
 	Phase.woundBleedMultiplier = 1.0;
 	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
@@ -1606,8 +1606,8 @@ function Create(self)
 	Phase.isInterruptableByTerrain = true;
 	Phase.kineticEnergy = 150;
 	Phase.Cleaves = false;
-	Phase.Damage = 4.0;
-	Phase.woundDamageMultiplier = 3.0;
+	Phase.Damage = 6.0;
+	Phase.woundDamageMultiplier = 1.5;
 	Phase.woundBleedMultiplier = 1.0;
 	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
