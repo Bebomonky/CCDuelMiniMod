@@ -23,7 +23,7 @@ function Create(self)
 	-----------------	
 	
 	-- Whether to enable debug draws and console logs or not.
-	self.DebugInfo = true;
+	self.DebugInfo = false;
 
 	-- Easing functions. They have to be here so they're defined by the time you use them in reload phases.
 	self.EaseLinear = function (x)
@@ -54,7 +54,7 @@ function Create(self)
 	
 	-- A global damage multiplier. Should be kept at 1 most of the time unless you're doing something strange.
 	-- Both Damage and woundDamageMultiplier remain at a minimum of 1.0 (unless your woundDamageMultiplier to begin with is lower than 1.0)
-	self.GlobalDamageMultiplier = 1.0;
+	self.GlobalDamageMultiplier = 0.3;
 	
 	-- Maximum blocking stamina. Set to less than 0 to disable the system.
 	-- How much stamina an attack takes to block is 5 * Damage * woundDamageMultiplier.
@@ -1794,7 +1794,7 @@ function Create(self)
 	Phase.supportOffsetSpeed = 1;
 	Phase.supportOffset = Vector(2, 14);
 	
-	Phase.soundStart = CreateSoundContainer("Whoosh Stab Valiance Longsword", "Valiance.rte");
+	Phase.soundStart = nil;
 	Phase.soundStartStopsOnHit = false;
 	Phase.soundEnd = nil;
 	

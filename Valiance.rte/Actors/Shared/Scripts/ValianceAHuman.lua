@@ -1,6 +1,89 @@
 -- Valiance AHuman functionality like foley sounds, jumping, sprinting, and VO.
 -- Tightly integrated with CompliSound ActorMovementSounds.
 
+function CreateVoiceSoundEffect(self, soundContainer, priority, canOverridePriority)
+	if canOverridePriority == nil then
+		canOverridePriority = false;
+	end
+	local usingPriority
+	if canOverridePriority == false then
+		usingPriority = priority - 1;
+	else
+		usingPriority = priority;
+	end
+	if self.Head and soundContainer ~= nil then
+		if self.ValianceAHumanVoiceSound then
+			if self.ValianceAHumanVoiceSound:IsBeingPlayed() then
+				if self.ValianceAHumanLastVoicePriority <= usingPriority then
+					self.ValianceAHumanVoiceSound:Stop();
+					self.ValianceAHumanVoiceSound = soundContainer;
+					soundContainer:Play(self.Pos)
+					self.ValianceAHumanLastVoicePriority = priority;
+					return true;
+				end
+			else
+				self.ValianceAHumanVoiceSound = soundContainer;
+				soundContainer:Play(self.Pos)
+				self.ValianceAHumanLastVoicePriority = priority;
+				return true;
+			end
+		else
+			self.ValianceAHumanVoiceSound = soundContainer;
+			soundContainer:Play(self.Pos)
+			self.ValianceAHumanLastVoicePriority = priority;
+			return true;
+		end
+	end
+end
+
+function OnMessage(self, message, object)
+	if message == "Mordhau_ActorPhaseSetPlayInfo" then
+		self.ValianceAHumanFoleySounds.AttackWindup:Play(self.Pos);
+		self.ValianceAHumanWindingUpAttack = true;
+		
+		if self.ValianceAHumanLightWeapons[object.weaponName] then
+			self.ValianceAHumanWindingUpWeaponType = "Light";
+		elseif self.ValianceAHumanMediumWeapons[object.weaponName] then
+			self.ValianceAHumanWindingUpWeaponType = "Medium";
+		elseif self.ValianceAHumanHeavyWeapons[object.weaponName] then
+			self.ValianceAHumanWindingUpWeaponType = "Heavy";
+		else
+			self.ValianceAHumanWindingUpWeaponType = "Medium";
+		end
+	elseif message == "Mordhau_ActorPhaseEnteredInfo" then
+		if self.ValianceAHumanWindingUpAttack and object.canBeBlocked then
+			self.ValianceAHumanFoleySounds.Attack:Play(self.Pos);
+			self.ValianceAHumanWindingUpAttack = false;
+			
+			if self.ValianceAHumanLowStamina then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.Rage, 5, false);
+			else	
+				if self.ValianceAHumanWindingUpWeaponType == "Light" then
+					CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.AttackLight, 3, false);
+				elseif self.ValianceAHumanWindingUpWeaponType == "Medium" then
+					CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.AttackMedium, 4, false);
+				elseif self.ValianceAHumanWindingUpWeaponType == "Heavy" then
+					CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.AttackLarge, 4, false);
+				end
+			end
+		end
+	elseif message == "Mordhau_ActorReceivedBlockableAttackInfo" then
+		if object.blockType == "Parried" then
+			return;
+		elseif object.blockType == "Blocked" then
+			if object.potentialStaminaDamage > 15 then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.BlockMedium, 4, false);
+			else
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.BlockLight, 4, false);
+			end
+		elseif object.blockType == "NoStaminaBlocked" then
+			return;
+		elseif object.blockType == "Disarmed" then
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.Disarmed, 4, true);
+		end
+	end
+end
+
 function Create(self)
 	self.ValianceAHumanJumpTimer = Timer();
 	self.ValianceAHumanJumpDelay = 400;
@@ -71,14 +154,97 @@ function Create(self)
 		end				
 	end
 	
+	self.ValianceAHumanLightWeapons = {};
+	
+	self.ValianceAHumanMediumWeapons = {};
+	self.ValianceAHumanMediumWeapons["Longsword"] = true;
+	
+	self.ValianceAHumanHeavyWeapons = {};
+	
+	-- Here so it's not nil
+	self.ValianceAHumanVoiceSound = self.ValianceAHumanVOSounds.PainSpoken;
+	
+	self.ValianceAHumanLastHealth = self.Health;
+	
+	self.ValianceAHumanHasFGArm = self.FGArm and true or false;
+	self.ValianceAHumanHasBGArm = self.BGArm and true or false;
+	self.ValianceAHumanHasFGLeg = self.FGLeg and true or false;
+	self.ValianceAHumanHasBGLeg = self.BGLeg and true or false;
 end
 
 function ThreadedUpdate(self)
+	self.ValianceAHumanVoiceSound.Pos = self.Pos;
+	
+	if self.ValianceAHumanVoiceSound:IsBeingPlayed() and not self.Head then
+		self.ValianceAHumanVoiceSound:Stop(-1);
+	end
+
 	local isPlayerControlled = self:IsPlayerControlled();
 	for soundType, soundContainer in pairs(self.ValianceAHumanFoleySounds) do
 		soundContainer.Pos = self.Pos;
 	end
-
+	
+	--
+	--
+	-- Health
+	if self.Health < self.ValianceAHumanLastHealth then
+		local doGenericPain = true;
+		
+		if self.ValianceAHumanHasFGArm and not self.FGArm then
+			self.ValianceAHumanHasFGArm = false;
+			doGenericPain = false;
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.LostArm, 8, true);
+		elseif self.ValianceAHumanHasBGArm and not self.BGArm then
+			self.ValianceAHumanHasBGArm = false;
+			doGenericPain = false;
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.LostArm, 8, true);
+		elseif self.ValianceAHumanHasFGLeg and not self.FGLeg then
+			self.ValianceAHumanHasFGLeg = false;
+			doGenericPain = false;
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.LostLeg, 8, true);
+		elseif self.ValianceAHumanHasBGLeg and not self.BGLeg then
+			self.ValianceAHumanHasBGLeg = false;
+			doGenericPain = false;
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.LostLeg, 8, true);
+		end
+	
+		if doGenericPain then
+			if self.ValianceAHumanLastHealth - self.Health > 30 then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainSerious, 8, true);
+			elseif self.ValianceAHumanLastHealth - self.Health > 15 then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainMedium, 5, false);
+			elseif self.ValianceAHumanLastHealth - self.Health > 3 then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainLight, 3, false);
+			end
+		end
+		
+		self.ValianceAHumanLastHealth = self.Health;
+	end
+	
+	--
+	--
+	-- Weapon
+	
+	if self.EquippedItem and self.EquippedItem:NumberValueExists("Mordhau_BlockStaminaPercentage") then
+		if self.EquippedItem:GetNumberValue("Mordhau_BlockStaminaPercentage") <= 0 then
+			if not self.ValianceAHumanLowStamina then
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.StaminaDeplete, 4, true);
+				self.ValianceAHumanLowStamina = true;
+			else
+				-- Won't replay, so will just come in when nothing else is playing or loop itself
+				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.NoStaminaLoop, 2, false);
+			end
+		elseif self.ValianceAHumanLowStamina then
+			self.ValianceAHumanLowStamina = false;
+			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.StaminaRecover, 4, false);
+		end
+	else
+		self.ValianceAHumanLowStamina = false;
+	end
+	
+	--
+	--
+	-- Movement
 	self.CompliSoundActorPlayJumpSound = false;
 	local controller = self:GetController();
 	local crouching = controller:IsState(Controller.BODY_WALKCROUCH)
