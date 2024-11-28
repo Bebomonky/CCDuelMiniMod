@@ -25,17 +25,28 @@ function menu:InitializeTables()
 	self.MenuData = {}; -- All information about the menu
 	self.MenuCenter = {}; -- Positions entire menu (aka used with MenuPos)
 	self.MenuCurrent = {}; -- Current menu table from MenuData
+	self.LastMenuCurrent = {}; -- Only to display the previous MenuCurrent when moved to a new one
 	self.MenuPos = {}; -- Position for menu
 	self.MenuCurrentButton = {}; -- Selected button for menu
 	self.MenuSelectAnimationFactor = {};
 	self.TempText = {}; -- Mainly for confirmations
 	self.Tooltip = {}; -- Revealed when button hovering
+	self.MenuActor = {}; -- The actor represeting the player
 
-	-- Designs
+	-- All levels to be played
+	self.Levels = {
+		"CaveCombat"
+	};
+
+	-- Button designs
 	self.MenuDrawBoxColors = {
 		{	-- Default
 			Normal = { 70, 76, 246, 245, 246 },
 			Selected = { 110, 5, 5, 250, 247 }
+		},
+		{	-- Level
+			Normal = { 70, 76, 246, 245, 246 },
+			Selected = { 218, 122, 87, 177, 122 }
 		},
 		{	-- Error
 			Normal = { 248, 1, 249, 248, 249 },
@@ -59,6 +70,13 @@ function menu:Load()
 	self.MenuFlybyAnimation = 0;
 	self.MenuIntroFactor = 0;
 	self.MenuOutroFactor = 0;
+	self.MaxOutroFactor = 3; -- DeltaTimeSecs till we switch to a scene
+	self.FadeOutFactor = 100; -- Fades to black
+	self.FadeOutTimer = Timer(); -- To delay to then start transition
+	self.FadeOutTimer:SetSimTimeLimitMS(1000);
+
+	-- Will contain the table of the map
+	self.MapToLoad = nil;
 
 	local sceneHeightAdd = self.PlayerCount > 1 and 120 or 0;
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
@@ -72,11 +90,12 @@ function menu:Load()
 			self.LastInputPress[player] = false;
 
 			-- Menu
-
-			self.MenuCenter[player] = Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5;
+			-- Center Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5;
+			self.MenuCenter[player] = Vector(960, 920);
 			self.MenuData[player] = self:BuildMenu(player);
 
 			self.MenuCurrent[player] = self.MenuData[player].Main;
+			self.LastMenuCurrent[player] = self.MenuData[player].Main;
 			self.MenuCurrentButton[player] = 0;
 			self.MenuSelectAnimationFactor[player] = 0;
 			self.TempText[player] = 0;
@@ -91,7 +110,7 @@ function menu:Load()
 						{ Vector(),             Vector(0, h),         21 }, -- Left up inner Line
 						{ Vector(),             Vector(w, 0),         21 }, -- Top inner line
 						{ Vector(w, h),         Vector(w, 1),         59 }, -- Right inner line
-						{ Vector(w, h),         Vector(1, h),         59 }, -- Bottom inner line
+						{ Vector(w, h),         Vector(1, h),         59 } 	-- Bottom inner line
 					};
 				end,
 				DrawLine = function(i, screen, world_pos)
@@ -104,7 +123,7 @@ function menu:Load()
 					end
 				end,
 				Update = function(self, buttonPos, buttonWidth, hint, isSmall, w, h)
-					--This is the greatest tooltip of all time
+					-- This is the greatest tooltip of all time
 					if self.Tip == hint then
 						local world_pos = buttonPos + Vector((buttonWidth / 2) + 20, 0);
 						local size = Vector(w, h);
@@ -118,7 +137,7 @@ function menu:Load()
 						world_pos - Vector(thickness, thickness),
 						world_pos + size + Vector(thickness, thickness),
 						70);
-						
+
 						PrimitiveMan:DrawBoxFillPrimitive(screen, world_pos, world_pos + size, 93);
 
 						self.DrawLine(3, screen, world_pos);
@@ -148,13 +167,27 @@ function menu:Update()
 	self.MenuFlybyAnimation = (self.MenuFlybyAnimation - TimerMan.DeltaTimeSecs * 3) % 2;
 
 	if self.InitiateGame then
-		self.MenuOutroFactor = math.min(self.MenuOutroFactor + TimerMan.DeltaTimeSecs, 3);
-		if self.MenuOutroFactor > 2.60 then
-			self.Activity:LaunchLevel(self.Maps["CaveCombat"], "sandbox");
+
+		for i, actor in ipairs(self.MenuActor) do
+			i = i - 1;
+			local screen = self.Activity:ScreenOfPlayer(i);
+			CameraMan:SetScrollTarget(actor.Pos, 0.12, i);
+
+			local world_pos = CameraMan:GetOffset(i);
+			PrimitiveMan:DrawPrimitives(DrawBlendMode.Multiply, self.FadeOutFactor, {
+			BoxFillPrimitive(screen, world_pos, world_pos + Vector(FrameMan.PlayerScreenWidth, FrameMan.PlayerScreenHeight), 245)})
+		end
+		if self.FadeOutTimer:IsPastSimTimeLimit() then
+			self.MenuOutroFactor = math.min(self.MenuOutroFactor + TimerMan.DeltaTimeSecs, 5);
+			self.FadeOutFactor = math.max(self.FadeOutFactor - TimerMan.DeltaTimeSecs * 20, 0);
+		end
+		if self.MenuOutroFactor == 5 then
+			self.Activity:LaunchLevel(self.MapToLoad, "sandbox");
 			self.InitiateGame = false;
 		end
 		return;
 	end
+	self.FadeOutTimer:Reset();
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
@@ -207,7 +240,7 @@ function menu:MenuLogic(screen, player)
 			end
 		end
 	end
-	
+
 	if self.LastInputVector[player].X ~= inputVector.X
 	or self.LastInputVector[player].Y ~= inputVector.Y
 	then
@@ -221,12 +254,18 @@ function menu:MenuLogic(screen, player)
 
 		-- Navigate around!
 		if self.MenuCurrent[player].Mode == "Vertical" then
+
 			if inputVector.Y ~= 0 then
 				--self.MenuSoundMove:Play(-1);
 				self.MenuCurrentButton[player] = (self.MenuCurrentButton[player] + inputVector.Y) % #self.MenuCurrent[player].Buttons;
 				self.MenuSelectAnimationFactor[player] = 0;
 			end
+
+			self:DirectionalPress(player, inputVector);
+
 		elseif self.MenuCurrent[player].Mode == "Horizontal" then
+
+			self:DirectionalPress(player, inputVector);
 
 			if inputVector.X ~= 0 then
 				--self.MenuSoundMove:Play(-1);
@@ -234,6 +273,7 @@ function menu:MenuLogic(screen, player)
 				self.MenuSelectAnimationFactor[player] = 0;
 			end
 		elseif self.MenuCurrent[player].Mode == "Rows" then
+
 			if inputVector.X ~= 0 or inputVector.Y ~= 0 then
 				--self.MenuSoundMove:Play(-1);
 				self.MenuCurrentButton[player] = (
@@ -253,46 +293,142 @@ function menu:MenuLogic(screen, player)
 
 	self.MenuSelectAnimationFactor[player] = math.min(self.MenuSelectAnimationFactor[player] + TimerMan.DeltaTimeSecs * 5, 1);
 
+
+	if self.MenuCurrent[player] == self.MenuData[player].Main then
+		if not table.IsEmpty(self.LastMenuCurrent[player]) then
+			self.LastMenuCurrent[player] = {};
+		end
+	end
+
+	if not table.IsEmpty(self.LastMenuCurrent[player]) and self.LastMenuCurrent[player] ~= self.MenuData[player].Main then
+		for i, button in ipairs(self.LastMenuCurrent[player].Buttons) do
+
+			local buttonWidth = 0;
+			local buttonHeight = 0;
+			local buttonPos = Vector();
+
+			if button.IsLevel then
+				buttonWidth = 112;
+				buttonHeight = 53;
+				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset + Vector(10, 10);
+
+			elseif button.MiniButton then
+
+				buttonWidth = 39;
+				buttonHeight = 28.9;
+				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset + Vector(-90, self.LastMenuCurrent[player].PerRowPosY or 40);
+
+			else
+
+				buttonWidth = 25 + 6 * 20;
+				buttonHeight = 28.9;
+				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset;
+			end
+
+			if button.Width then buttonWidth = buttonWidth + button.Width; end
+			if button.Height then buttonHeight = buttonHeight + button.Height; end
+			if button.Pos then buttonPos = buttonPos + button.Pos; end
+
+			local dist = self.LastMenuCurrent[player].Dist or nil;
+
+			if self.LastMenuCurrent[player].Mode == "Vertical" then
+
+				buttonPos = buttonPos + Vector(
+				(dist and dist.X or 0),
+				(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
+				);
+
+			elseif self.LastMenuCurrent[player].Mode == "Horizontal" then
+
+				buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #self.LastMenuCurrent[player].Buttons * 0.5) - 0.5), 0);
+
+			elseif self.LastMenuCurrent[player].Mode == "Rows" then
+
+				local perRow = self.LastMenuCurrent[player].PerRow;
+				local row = math.floor((i - 1) / perRow);
+				local j = ((i - 1) % perRow) - (self.LastMenuCurrent[player].PerRowPosX or 0.5);
+
+				buttonPos = buttonPos + Vector(
+				((dist and dist.X or buttonWidth) * 1.25 + 20) * j,
+				(buttonHeight + 20) * row + (dist and dist.Y or 0)
+				);
+			end
+
+			local design = 1;
+			if button.IsLevel then
+				design = 2;
+			end
+
+			if button.Requirements ~= nil then
+				if button.Requirements == false then
+					design = 3;
+				end
+			end
+
+			self:MenuDrawBox(player,
+			buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
+			buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
+			selected,
+			design);
+
+			if player == self.GameNav then
+				if button.IsLevel then
+					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, button.Preview, 0);
+				end
+			end
+
+			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
+			if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
+			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
+		end
+	end
+
 	-- Menu buttons
+	local selectedButton = nil;
 	for i, button in ipairs(self.MenuCurrent[player].Buttons) do
 		local selected = i == (self.MenuCurrentButton[player] + 1);
 		local selectFactor = math.sin(math.sin(self.MenuSelectAnimationFactor[player] * math.pi * 0.5) * math.pi * 0.5) * 0.5;
 
-		local buttonWidth;
-		local buttonHeight;
-		local buttonPos;
+		local buttonWidth = 0;
+		local buttonHeight = 0;
+		local buttonPos = Vector();
 
 		if button.IsLevel then
-			buttonHeight = button.Height or 54;
-			buttonWidth = button.Width or 88;
+			buttonWidth = 112;
+			buttonHeight = 53;
 			buttonPos = self.MenuPos[player] + self.MenuCurrent[player].Offset + Vector(10, 10);
 
 		elseif button.MiniButton then
-			buttonHeight = self.MenuCurrent[player].ButtonHeight or 28.9;
-			buttonWidth = self.MenuCurrent[player].ButtonWidth or 39;
+
+			buttonWidth = 39;
+			buttonHeight = 28.9;
 			buttonPos = self.MenuPos[player] + self.MenuCurrent[player].Offset + Vector(-90, self.MenuCurrent[player].PerRowPosY or 40);
 
-		else--if not (button.IsLevel and button.MiniButton) then
-
-			buttonHeight = self.MenuCurrent[player].ButtonHeight or 28.9;
-			buttonWidth = self.MenuCurrent[player].ButtonWidth or 25 + 6 * 20;
+		else
+			buttonWidth = 25 + 6 * 20;
+			buttonHeight = 28.9;
 			buttonPos = self.MenuPos[player] + self.MenuCurrent[player].Offset;
 		end
 
-		if button.MiniButtonPos then
-			buttonPos = self.MenuPos[player] + self.MenuCurrent[player].Offset + (button.MiniButtonPos or Vector());
-		end
+		if button.Width then buttonWidth = buttonWidth + button.Width; end
+		if button.Height then buttonHeight = buttonHeight + button.Height; end
+		if button.Pos then buttonPos = buttonPos + button.Pos; end
 
 		local dist = self.MenuCurrent[player].Dist or nil;
+
 		if self.MenuCurrent[player].Mode == "Vertical" then
+
 			buttonPos = buttonPos + Vector(
 			(dist and dist.X or 0),
 			(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
 			);
 
 		elseif self.MenuCurrent[player].Mode == "Horizontal" then
+
 			buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #self.MenuCurrent[player].Buttons * 0.5) - 0.5), 0);
+
 		elseif self.MenuCurrent[player].Mode == "Rows" then
+
 			local perRow = self.MenuCurrent[player].PerRow;
 			local row = math.floor((i - 1) / perRow);
 			local j = ((i - 1) % perRow) - (self.MenuCurrent[player].PerRowPosX or 0.5);
@@ -304,50 +440,61 @@ function menu:MenuLogic(screen, player)
 		end
 
 		if selected then
-			buttonWidth = buttonWidth * (1 + 0.5 * selectFactor);
+			if not button.IsLevel then
+				buttonWidth = buttonWidth * (1 + 0.5 * selectFactor);
+			end
 
-			CameraMan:SetScrollTarget(buttonPos, 0.2, player);
+			CameraMan:SetScrollTarget(buttonPos, 0.12, screen);
 		end
 
 		local design = 1;
+		if button.IsLevel then
+			design = 2;
+		end
+
 		if button.Requirements ~= nil then
 			if button.Requirements == false then
-				design = 2;
-			end
-		end
-
-		if button.IsLevel then
-			if design ~= 2 then
 				design = 3;
 			end
-			self:MenuDrawBox(player,
-			buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
-			buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
-			selected,
-			design);
-		else
-			self:MenuDrawBox(player,
-			buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
-			buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
-			selected,
-			design);
 		end
 
-		if not button.IsLevel then
-			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
-			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, (button.TextOffsetY or -8)), buttonText, false, 1);
+		self:MenuDrawBox(player,
+		buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
+		buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
+		selected,
+		design);
+
+		if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
+			if button.IsLevel then
+				PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, button.Preview, 0);
+			end
 		end
+
+		local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
+		if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
+		PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
 
 		if selected then
+			if button.TooltipPos then buttonPos = buttonPos + button.TooltipPos; end
 			if button.Hint then
 				local w, h = FrameMan:CalculateTextWidth(button.Hint, true), FrameMan:CalculateTextHeight(button.Hint, 0, true);
-				self.Tooltip[player]:Update(buttonPos, buttonWidth, button.Hint, true, w + 5, h + 5);
+				selectedButton = {buttonPos, buttonWidth, button.Hint, true, w + 5, h + 5};
 			end
 			if button.BigHint then
 				local w, h = FrameMan:CalculateTextWidth(button.BigHint, false), FrameMan:CalculateTextHeight(button.BigHint, 0, false);
-				self.Tooltip[player]:Update(buttonPos, buttonWidth, button.BigHint, false, w + 5, h);
+				selectedButton = {buttonPos, buttonWidth, button.BigHint, false, w + 5, h};
 			end
 		end
+	end
+
+	if selectedButton ~= nil then
+		local buttonPos = selectedButton[1];
+		local buttonWidth = selectedButton[2];
+		local hint = selectedButton[3];
+		local isSmall = selectedButton[4];
+		local w = selectedButton[5];
+		local h = selectedButton[6];
+		self.Tooltip[player]:Update(buttonPos, buttonWidth, hint, isSmall, w, h);
 	end
 
 	if self.MenuCurrent[player] == self.MenuData[player].Credits then
@@ -361,6 +508,81 @@ function menu:MenuLogic(screen, player)
 
 		for i, line in ipairs(lines) do
 			PrimitiveMan:DrawTextPrimitive(screen, self.MenuPos[player] + Vector(0, 15 + 14 * (i - 1)), line, false, 1);
+		end
+	end
+
+	local exceptions = {
+		self.MenuCurrent[player] ~= self.MenuData[player].Credits
+	};
+
+	local showMain = false;
+
+	for _, met in pairs(exceptions) do
+		if met then
+			showMain = true;
+		end
+	end
+
+	if showMain and self.MenuCurrent[player] ~= self.MenuData[player].Main then
+		for i, button in ipairs(self.MenuData[player].Main.Buttons) do
+
+			local buttonWidth = 0;
+			local buttonHeight = 0;
+			local buttonPos = Vector();
+
+			buttonWidth = 25 + 6 * 20;
+			buttonHeight = 28.9;
+			buttonPos = self.MenuPos[player] + self.MenuData[player].Main.Offset;
+
+			if button.Width then buttonWidth = buttonWidth + button.Width; end
+			if button.Height then buttonHeight = buttonHeight + button.Height; end
+			if button.Pos then buttonPos = buttonPos + button.Pos; end
+
+			local dist = self.MenuData[player].Main.Dist or nil;
+
+			if self.MenuData[player].Main.Mode == "Vertical" then
+				
+				buttonPos = buttonPos + Vector(
+				(dist and dist.X or 0),
+				(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
+				);
+
+			elseif self.MenuData[player].Main.Mode == "Horizontal" then
+
+				buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #self.MenuData[player].Main.Buttons * 0.5) - 0.5), 0);
+
+			elseif self.MenuData[player].Main.Mode == "Rows" then
+
+				local perRow = self.MenuData[player].Main.PerRow;
+				local row = math.floor((i - 1) / perRow);
+				local j = ((i - 1) % perRow) - (self.MenuData[player].Main.PerRowPosX or 0.5);
+
+				buttonPos = buttonPos + Vector(
+				((dist and dist.X or buttonWidth) * 1.25 + 20) * j,
+				(buttonHeight + 20) * row + (dist and dist.Y or 0)
+				);
+			end
+
+			local design = 1;
+			if button.IsLevel then
+				design = 2;
+			end
+
+			if button.Requirements ~= nil then
+				if button.Requirements == false then
+					design = 3;
+				end
+			end
+
+			self:MenuDrawBox(player,
+			buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
+			buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
+			selected,
+			design);
+
+			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
+			if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
+			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
 		end
 	end
 end
@@ -384,7 +606,7 @@ function menu:BuildMenu(player)
 				},
 				{
 					Text = "Credits",
-					Hint = "Credits to everything that particpated in this mod!\n If you weren't credited let me know!",
+					Hint = "Credits to everything\nthat particpated in this mod!\n If you weren't credited let me know!",
 					OnPress = function()
 						self:MenuOnMenuChange(player, "Credits");
 						self.MenuCurrent[player].TextScrollTimer:Reset();
@@ -407,7 +629,7 @@ function menu:BuildMenu(player)
 			Buttons = {
 				{
 					Text = "Go Back",
-					Hint = "Use arrow keys (up | down) to scroll.",
+					Hint = "Use move keys (\xCF | \xCE) to scroll.",
 					OnPress = function()
 						self:MenuOnMenuChange(player, "Main");
 					end,
@@ -418,64 +640,155 @@ function menu:BuildMenu(player)
 
 	-- Only the navigator have this
 	if player == self.GameNav then
-		local button = {
+		table.insert(data.Main.Buttons, 1, {
 			Text = "Play",
 			Hint = "Campaign, Challenges",
 			OnPress = function()
-				self:MenuOnMenuChange(player, "NewGame");
-			end
-		};
-		table.insert(data.Main.Buttons, 1, button);
+				--self.Activity:SendMessage("MenuActor", {1600, 0});
+				--self.Activity:SendMessage("MenuActor", {2100, 1});
 
-		button = {
+				self:MenuOnMenuChange(player, "LevelSelect");
+			end,
+			RightPress = function()
+				self:MenuOnMenuChange(player, "LevelSelect");
+			end
+		});
+
+		table.insert(data.Main.Buttons, 2, {
 			Text = "Multiplayer",
 			Requirements = self.PlayerCount > 1,
 			BigHint = "\xC2 Fun with Friends! \xC5",
 			OnPress = function()
-				self:MenuOnMenuChange(player, "NewGame");
+				self:MenuOnMenuChange(player, "LevelSelect");
 			end
-		};
-		table.insert(data.Main.Buttons, 2, button);
+		});
 
-		button = {
+		table.insert(data.Main.Buttons, 3, {
 			Text = "Settings",
 			Hint = "Change preferences to your liking.",
 			OnPress = function()
 				self:MenuOnMenuChange(player, "Settings");
 			end
-		};
-		table.insert(data.Main.Buttons, 3, button);
+		});
 
-		data.NewGame = {
-			Offset = Vector(0, 100),
-			Mode = "Rows",
-			PerRow = 2,
-			Buttons = {
-				{
-					Text = "Go Back",
-					Hint = "Go back",
-					OnPress = function()
-						self:MenuOnMenuChange(player, "Gamemodes");
-					end,
-				},
-			}
+		data.LevelSelect = {
+			Offset = Vector(250, 30),
+			Mode = "Vertical",
+			Buttons = {}
 		};
 
-		data.Gamemodes = {
-			Offset = Vector(0, 190),
+		local levels = self:AddLevels(self.Levels);
+		for i = 1, #levels do
+			local level = levels[i];
+			local button = {
+				Text = level.DisplayName,
+				IsLevel = true,
+				Preview = level.Preview,
+				Requirements = true,
+				Hint = "Level Description",
+				TooltipPos = Vector(-5, 25),
+				LeftPress = function()
+					self:MenuOnMenuChange(player, "Main");
+				end,
+				RightPress = function()
+					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+							local actor = CreateAHuman("Soldier Light");
+							actor:AddToGroup("Brains");
+							actor.AIMode = Actor.AIMODE_BRAINHUNT;
+							actor.Pos = Vector(1475, 1190);
+							actor.Team = 0;
+							actor.HUDVisible = false;
+							actor.PlayerControllable = false;
+							actor:GetController().InputMode = Controller.CIM_DISABLED;
+							--actor:AddInventoryItem(CreateHDFirearm("Longsword"));
+							MovableMan:AddActor(actor);
+							table.insert(self.MenuActor, actor);
+						end
+					end
+
+					self.MapToLoad = level;
+					self:MenuOnMenuChange(player, "LevelInfo");
+				end
+			};
+			
+			table.insert(data.LevelSelect.Buttons, button);
+		end
+
+		data.LevelInfo = {
+			Offset = Vector(650, 30),
 			Mode = "Horizontal",
 			Buttons = {
 				{
-					Text = "Go Back",
-					Hint = "Go back",
+					Text = "Warrior",
+					MiniButton = true,
+					Hint = "Warrior Description",
+					TooltipPos = Vector(-15, 25),
 					OnPress = function()
-						self:MenuOnMenuChange(player, "NewGame");
+						--self:MenuOnMenuChange(player, "LevelSelect");
 					end,
+					LeftPress = function()
+						for i, actor in ipairs(self.MenuActor) do
+							MovableMan:RemoveActor(actor);
+						end
+						self.MapToLoad = nil;
+						self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+				{
+					Text = "Weapon",
+					MiniButton = true,
+					Hint = "Weapon Description",
+					TooltipPos = Vector(-15, 25),
+					OnPress = function()
+						--self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+				{
+					Text = "Shield",
+					MiniButton = true,
+					Hint = "Shield Description",
+					TooltipPos = Vector(-15, 25),
+					OnPress = function()
+						--self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+				{
+					Text = "\tTO\n\t  BATTLE!",
+					Pos = Vector(-50, 20),
+					TextOffset = Vector(-15, -7),
+					Hint = "Start Game",
+					TooltipPos = Vector(-15, 25),
+					Width = -90,
+					OnPress = function()
+						for i, actor in ipairs(self.MenuActor) do
+							actor:GetController().InputMode = Controller.CIM_AI;
+							actor.AIMode = Actor.AIMODE_GOTO;
+							actor:AddAISceneWaypoint(SceneMan:MovePointToGround(Vector(2000, 0), 0, 0));
+						end
+						self.InitiateGame = true;
+					end
 				},
 			}
 		};
 	end
 	return data;
+end
+
+function menu:AddLevels(ids)
+	if type(ids) ~= "table" then
+		return;
+	end
+
+	local levels = {};
+	for i = 1, #ids do
+		local id = ids[i];
+		if self.Maps[id] then
+			table.insert(levels, self.Maps[id])
+		end
+	end
+
+	return levels;
 end
 
 function menu:MenuDrawBox(player, posA, posB, selected, design)
@@ -549,7 +862,25 @@ function menu:MenuOnMenuChange(player, newMenu, addHistory, removeHistory)
 		table.remove(self.MenuHistory);
 	end
 
+	self.LastMenuCurrent[player] = self.MenuCurrent[player];
+
 	self.MenuCurrent[player] = self.MenuData[player][newMenu];
+end
+
+function menu:DirectionalPress(player, inputVector)
+	for i, button in ipairs(self.MenuCurrent[player].Buttons) do
+		if i == (self.MenuCurrentButton[player] + 1) then
+			if inputVector.X == -1 then
+				if button.LeftPress then
+					button.LeftPress();
+				end
+			elseif inputVector.X == 1 then
+				if button.RightPress then
+					button.RightPress();
+				end
+			end
+		end
+	end
 end
 
 return menu;
