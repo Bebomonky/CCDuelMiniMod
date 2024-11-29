@@ -285,9 +285,9 @@ function gameplay:Update()
 				self:UpdateCPUList();
 			end
 		end
-	
+
 		self:UpdatePlayerList();
-	
+
 		self:ActorFocus();
 	end
 

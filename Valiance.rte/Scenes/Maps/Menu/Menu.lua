@@ -91,7 +91,22 @@ function menu:Load()
 			self.Activity:SetTeamFunds(0, team);
 
 			self.LastInputVector[player] = Vector(0, 0);
-			self.LastInputPress[player] = false;
+
+			self.LastInputPress[player] = {
+				Continue = false,
+				Left = false,
+				Right = false,
+				Up = false,
+				Down = false
+			};
+
+			self.JustPressed[player] = {
+				Continue = false,
+				Left = false,
+				Right = false,
+				Up = false,
+				Down = false
+			};
 
 			-- Menu
 			-- Center Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5;
@@ -229,27 +244,45 @@ function menu:MenuLogic(screen, player)
 	self:DrawBitmaps(screen, self.MenuPos[player]);
 
 	self.Ctrl[player] = self.Activity:GetPlayerController(player);
-	self.InputPress[player] = self.Ctrl[player]:IsState(Controller.PRIMARY_ACTION) -- Continue
+
+	self.InputPress[player] = {
+		Continue = self.Ctrl[player]:IsState(Controller.PRIMARY_ACTION),
+		Left = self.Ctrl[player]:IsState(Controller.MOVE_LEFT),
+		Right = self.Ctrl[player]:IsState(Controller.MOVE_RIGHT),
+		Up = self.Ctrl[player]:IsState(Controller.BODY_JUMP),
+		Down = self.Ctrl[player]:IsState(Controller.MOVE_DOWN)
+	};
+
 	local inputVector = Vector(
 		(self.Ctrl[player]:IsState(Controller.MOVE_RIGHT) and 1 or 0) - (self.Ctrl[player]:IsState(Controller.MOVE_LEFT) and 1 or 0),
 		(self.Ctrl[player]:IsState(Controller.MOVE_DOWN) and 1 or 0) - (self.Ctrl[player]:IsState(Controller.BODY_JUMP) and 1 or 0)
 	);
 
-	self.JustPressed[player] = false;
+	for name, press in pairs(self.InputPress[player]) do
+		self.JustPressed[player][name] = false;
 
-	-- Just pressed signal!
-	if self.LastInputPress[player] ~= self.InputPress[player] then
-		self.LastInputPress[player] = self.InputPress[player];
+		-- Just pressed signal!
+		if self.LastInputPress[player][name] ~= self.InputPress[player][name] then
+			self.LastInputPress[player][name] = self.InputPress[player][name];
 
-		if self.InputPress[player] then
-			self.JustPressed[player] = true;
+			if self.InputPress[player][name] then
+				self.JustPressed[player][name] = true;
 
-			for i, button in ipairs(self.MenuCurrent[player].Buttons) do
-				if i == (self.MenuCurrentButton[player] + 1) and button.OnPress then
-					if button.Requirements == nil then
-						button.OnPress();
-					elseif button.Requirements ~= nil and button.Requirements == true then
-						button.OnPress();
+				for i, button in ipairs(self.MenuCurrent[player].Buttons) do
+					if i == (self.MenuCurrentButton[player] + 1) then
+						if button.Requirements == nil or button.Requirements ~= nil and button.Requirements == true then
+							if name == "Continue" and button.OnPress then
+								button.OnPress();
+							elseif name == "Left" and button.LeftPress then
+								button.LeftPress();
+							elseif name == "Right" and button.RightPress then
+								button.RightPress();
+							elseif name == "Up" and button.UpPress then
+								button.UpPress();
+							elseif name == "Down" and button.DownPress then
+								button.DownPress();
+							end
+						end
 					end
 				end
 			end
@@ -276,17 +309,14 @@ function menu:MenuLogic(screen, player)
 				self.MenuSelectAnimationFactor[player] = 0;
 			end
 
-			self:DirectionalPress(player, inputVector);
-
 		elseif self.MenuCurrent[player].Mode == "Horizontal" then
-
-			self:DirectionalPress(player, inputVector);
 
 			if inputVector.X ~= 0 then
 				--self.MenuSoundMove:Play(-1);
 				self.MenuCurrentButton[player] = (self.MenuCurrentButton[player] + inputVector.X) % #self.MenuCurrent[player].Buttons;
 				self.MenuSelectAnimationFactor[player] = 0;
 			end
+
 		elseif self.MenuCurrent[player].Mode == "Rows" then
 
 			if inputVector.X ~= 0 or inputVector.Y ~= 0 then
@@ -457,9 +487,8 @@ function menu:MenuLogic(screen, player)
 		if selected then
 			if not button.IsLevel then
 				buttonWidth = buttonWidth * (1 + 0.5 * selectFactor);
+				CameraMan:SetScrollTarget(buttonPos, 0.12, screen);
 			end
-
-			CameraMan:SetScrollTarget(buttonPos, 0.12, screen);
 		end
 
 		local design = 1;
@@ -511,6 +540,10 @@ function menu:MenuLogic(screen, player)
 		local w = selectedButton[5];
 		local h = selectedButton[6];
 		self.Tooltip[player]:Update(buttonPos, buttonWidth, hint, isSmall, w, h);
+	end
+
+	if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
+		CameraMan:SetScrollTarget(Vector(1370, 960), 0.12, screen);
 	end
 
 	if self.MenuCurrent[player] == self.MenuData[player].Credits then
@@ -780,6 +813,8 @@ function menu:BuildMenu(player)
 		data.LevelSelect = {
 			Offset = Vector(400, 30),
 			Mode = "Vertical",
+			SelectedIndex = 0,
+			ShiftDistance = 73,
 			Buttons = {}
 		};
 
@@ -794,6 +829,8 @@ function menu:BuildMenu(player)
 				Hint = "Level Description",
 				TooltipPos = Vector(-5, 25),
 				LeftPress = function()
+					data.LevelSelect.Offset.Y = 30;
+					data.LevelSelect.SelectedIndex = 0;
 					self:MenuOnMenuChange(player, "Gamemodes");
 				end,
 				RightPress = function()
@@ -802,7 +839,22 @@ function menu:BuildMenu(player)
 					end
 
 					self.MapToLoad = level;
+					data.LevelSelect.SelectedIndex = i - 1;
 					self:MenuOnMenuChange(player, "LevelInfo");
+				end,
+				UpPress = function()
+					if self.MenuCurrentButton[player] ~= 0 then
+						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y + data.LevelSelect.ShiftDistance;
+					else
+						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y - (data.LevelSelect.ShiftDistance * (#data.LevelSelect.Buttons - 1));
+					end
+				end,
+				DownPress = function()
+					if (self.MenuCurrentButton[player] + 1) == #data.LevelSelect.Buttons then
+						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y + (data.LevelSelect.ShiftDistance * (#data.LevelSelect.Buttons - 1));
+					else
+						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y - data.LevelSelect.ShiftDistance;
+					end
 				end
 			};
 			
@@ -821,7 +873,7 @@ function menu:AddLevels(ids)
 	for i = 1, #ids do
 		local id = ids[i];
 		if self.Maps[id] then
-			table.insert(levels, self.Maps[id])
+			table.insert(levels, self.Maps[id]);
 		end
 	end
 
@@ -927,27 +979,16 @@ function menu:MenuOnMenuChange(player, newMenu, addHistory, removeHistory)
 	if newMenu == "Main" then
 		self.Gamemode = nil;
 		self.MapToLoad = nil;
+	elseif newMenu == "LevelInfo" then
+		-- This is so goofy and I don't know how to not do this
+		self.MenuCurrentButton[player] = -1;
+	elseif newMenu == "LevelSelect" then
+		self.MenuCurrentButton[self.GameNav] = self.MenuData[self.GameNav].LevelSelect.SelectedIndex;
 	end
 
 	self.LastMenuCurrent[player] = self.MenuCurrent[player];
 
 	self.MenuCurrent[player] = self.MenuData[player][newMenu];
-end
-
-function menu:DirectionalPress(player, inputVector)
-	for i, button in ipairs(self.MenuCurrent[player].Buttons) do
-		if i == (self.MenuCurrentButton[player] + 1) then
-			if inputVector.X == -1 then
-				if button.LeftPress then
-					button.LeftPress();
-				end
-			elseif inputVector.X == 1 then
-				if button.RightPress then
-					button.RightPress();
-				end
-			end
-		end
-	end
 end
 
 return menu;
