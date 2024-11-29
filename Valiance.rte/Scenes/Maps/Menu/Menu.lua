@@ -2,6 +2,7 @@ local menu = {};
 
 function menu:Initialize(activity)
 	self.Activity = activity;
+	self.HUDHandler = self.Activity.HUDHandler;
 	self.BASE_PATH = self.Activity.ModuleName .. "/";
 	self.SaveLoadSystem = self.Activity.saveLoadSystem;
 	self.Maps = self.Activity.maps;
@@ -77,12 +78,15 @@ function menu:Load()
 
 	-- Will contain the table of the map
 	self.MapToLoad = nil;
+	self.Gamemode = "";
 
 	local sceneHeightAdd = self.PlayerCount > 1 and 120 or 0;
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
 			local team = self.Activity:GetTeamOfPlayer(player);
 			local screen = self.Activity:ScreenOfPlayer(player);
+
+			self.HUDHandler:SetCinematicBars(team, false, 650);
 
 			self.Activity:SetTeamFunds(0, team);
 
@@ -156,6 +160,16 @@ function menu:Load()
 				end
 			};
 
+			-- Create the actor so that all we do is remove and add them back
+			local actor = CreateAHuman(self.BASE_PATH .. "Crusader");
+			actor.Pos = Vector((player * 25) + 1600, 1190);
+			actor.Team = 0;
+			actor.HUDVisible = false;
+			actor.PlayerControllable = false;
+			actor:GetController().InputMode = Controller.CIM_DISABLED;
+			--actor:AddInventoryItem(CreateHDFirearm("Longsword"));
+			table.insert(self.MenuActor, actor);
+
 		else
 			CameraMan:SetScrollTarget(Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5, 1, player);
 		end
@@ -182,7 +196,7 @@ function menu:Update()
 			self.FadeOutFactor = math.max(self.FadeOutFactor - TimerMan.DeltaTimeSecs * 20, 0);
 		end
 		if self.MenuOutroFactor == self.MaxOutroFactor then
-			self.Activity:LaunchLevel(self.MapToLoad, "sandbox");
+			self.Activity:LaunchLevel(self.MapToLoad, self.Gamemode);
 			self.InitiateGame = false;
 		end
 		return;
@@ -203,6 +217,7 @@ function menu:Update()
 			self:MenuLogic(screen, player); -- Draws all primitives
 		end
 	end
+	self.HUDHandler:UpdateHUDHandler();
 end
 
 function menu:MenuLogic(screen, player)
@@ -637,87 +652,8 @@ function menu:BuildMenu(player)
 				},
 			}
 		},
-	};
-
-	-- Only the navigator have this
-	if player == self.GameNav then
-		table.insert(data.Main.Buttons, 1, {
-			Text = "Play",
-			Hint = "Campaign, Challenges",
-			OnPress = function()
-				--self.Activity:SendMessage("MenuActor", {1600, 0});
-				--self.Activity:SendMessage("MenuActor", {2100, 1});
-
-				self:MenuOnMenuChange(player, "LevelSelect");
-			end,
-			RightPress = function()
-				self:MenuOnMenuChange(player, "LevelSelect");
-			end
-		});
-
-		table.insert(data.Main.Buttons, 2, {
-			Text = "Multiplayer",
-			Requirements = self.PlayerCount > 1,
-			BigHint = "\xC2 Fun with Friends! \xC5",
-			OnPress = function()
-				self:MenuOnMenuChange(player, "LevelSelect");
-			end
-		});
-
-		table.insert(data.Main.Buttons, 3, {
-			Text = "Settings",
-			Hint = "Change preferences to your liking.",
-			OnPress = function()
-				self:MenuOnMenuChange(player, "Settings");
-			end
-		});
-
-		data.LevelSelect = {
-			Offset = Vector(250, 30),
-			Mode = "Vertical",
-			Buttons = {}
-		};
-
-		local levels = self:AddLevels(self.Levels);
-		for i = 1, #levels do
-			local level = levels[i];
-			local button = {
-				Text = level.DisplayName,
-				IsLevel = true,
-				Preview = level.Preview,
-				Requirements = true,
-				Hint = "Level Description",
-				TooltipPos = Vector(-5, 25),
-				LeftPress = function()
-					self:MenuOnMenuChange(player, "Main");
-				end,
-				RightPress = function()
-					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
-						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
-							local actor = CreateAHuman("Soldier Light");
-							actor:AddToGroup("Brains");
-							actor.AIMode = Actor.AIMODE_BRAINHUNT;
-							actor.Pos = Vector(1475, 1190);
-							actor.Team = 0;
-							actor.HUDVisible = false;
-							actor.PlayerControllable = false;
-							actor:GetController().InputMode = Controller.CIM_DISABLED;
-							--actor:AddInventoryItem(CreateHDFirearm("Longsword"));
-							MovableMan:AddActor(actor);
-							table.insert(self.MenuActor, actor);
-						end
-					end
-
-					self.MapToLoad = level;
-					self:MenuOnMenuChange(player, "LevelInfo");
-				end
-			};
-			
-			table.insert(data.LevelSelect.Buttons, button);
-		end
-
-		data.LevelInfo = {
-			Offset = Vector(650, 30),
+		LevelInfo = {
+			Offset = Vector(800, 30),
 			Mode = "Horizontal",
 			Buttons = {
 				{
@@ -726,14 +662,11 @@ function menu:BuildMenu(player)
 					Hint = "Warrior Description",
 					TooltipPos = Vector(-15, 25),
 					MultiSelect = true,
-					OnPress = function()
-						--self:MenuOnMenuChange(player, "LevelSelect");
-					end,
 					LeftPress = function()
+						-- We need to readd the removed actor so that we can add them back properly
 						for i, actor in ipairs(self.MenuActor) do
-							MovableMan:RemoveActor(actor);
+							self.MenuActor[i] = MovableMan:RemoveActor(actor);
 						end
-						self.MapToLoad = nil;
 						self:MenuOnMenuChange(player, "LevelSelect");
 					end
 				},
@@ -742,20 +675,14 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Weapon Description",
 					TooltipPos = Vector(-15, 25),
-					MultiSelect = true,
-					OnPress = function()
-						--self:MenuOnMenuChange(player, "LevelSelect");
-					end
+					MultiSelect = true
 				},
 				{
 					Text = "Shield",
 					MiniButton = true,
 					Hint = "Shield Description",
 					TooltipPos = Vector(-15, 25),
-					MultiSelect = true,
-					OnPress = function()
-						--self:MenuOnMenuChange(player, "LevelSelect");
-					end
+					MultiSelect = true
 				},
 				{
 					Text = "\tTO\n\t  BATTLE!",
@@ -774,7 +701,113 @@ function menu:BuildMenu(player)
 					end
 				},
 			}
+		}
+	};
+
+	-- Only the navigator have this
+	if player == self.GameNav then
+		table.insert(data.Main.Buttons, 1, {
+			Text = "Play",
+			Hint = "Campaign, Challenges",
+			OnPress = function()
+				self:MenuOnMenuChange(player, "Gamemodes");
+			end,
+			RightPress = function()
+				self:MenuOnMenuChange(player, "Gamemodes");
+			end
+		});
+
+		table.insert(data.Main.Buttons, 2, {
+			Text = "Multiplayer",
+			Requirements = self.PlayerCount > 1,
+			BigHint = "\xC2 Fun with Friends! \xC5",
+			OnPress = function()
+				self:MenuOnMenuChange(player, "Gamemodes");
+			end
+		});
+
+		table.insert(data.Main.Buttons, 3, {
+			Text = "Settings",
+			Hint = "Change preferences to your liking.",
+			OnPress = function()
+				self:MenuOnMenuChange(player, "Settings");
+			end
+		});
+
+		data.Gamemodes = {
+			Offset = Vector(150, 30),
+			Mode = "Vertical",
+			Buttons = {
+				{
+					Text = "Campaign",
+					Hint = "Travel through various stages\nSpread your glory!",
+					Width = -90,
+					LeftPress = function()
+						self:MenuOnMenuChange(player, "Main");
+					end,
+					RightPress = function()
+						self.Gamemode = "campaign";
+						self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+				{
+					Text = "Challenges",
+					Hint = "Test your might",
+					Width = -90,
+					LeftPress = function()
+						self:MenuOnMenuChange(player, "Main");
+					end,
+					RightPress = function()
+						self.Gamemode = "challenge";
+						self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+				{
+					Text = "Sandbox",
+					Hint = "Your rules, your weapons. Figure it out",
+					Width = -90,
+					LeftPress = function()
+						self:MenuOnMenuChange(player, "Main");
+					end,
+					RightPress = function()
+						self.Gamemode = "sandbox";
+						self:MenuOnMenuChange(player, "LevelSelect");
+					end
+				},
+			}
 		};
+
+		data.LevelSelect = {
+			Offset = Vector(400, 30),
+			Mode = "Vertical",
+			Buttons = {}
+		};
+
+		local levels = self:AddLevels(self.Levels);
+		for i = 1, #levels do
+			local level = levels[i];
+			local button = {
+				Text = level.DisplayName,
+				IsLevel = true,
+				Preview = level.Preview,
+				Requirements = true,
+				Hint = "Level Description",
+				TooltipPos = Vector(-5, 25),
+				LeftPress = function()
+					self:MenuOnMenuChange(player, "Gamemodes");
+				end,
+				RightPress = function()
+					for i, actor in ipairs(self.MenuActor) do
+						MovableMan:AddActor(actor);
+					end
+
+					self.MapToLoad = level;
+					self:MenuOnMenuChange(player, "LevelInfo");
+				end
+			};
+			
+			table.insert(data.LevelSelect.Buttons, button);
+		end
 	end
 	return data;
 end
@@ -849,7 +882,7 @@ function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
 		arrowColor);
 
 		if isMultiSelect then
-			
+
 			-- Up
 			local x1 = -19;
 			local y1 = -20;
@@ -889,6 +922,11 @@ function menu:MenuOnMenuChange(player, newMenu, addHistory, removeHistory)
 		table.insert(self.MenuHistory, self.MenuCurrent);
 	elseif removeHistory then
 		table.remove(self.MenuHistory);
+	end
+
+	if newMenu == "Main" then
+		self.Gamemode = nil;
+		self.MapToLoad = nil;
 	end
 
 	self.LastMenuCurrent[player] = self.MenuCurrent[player];
