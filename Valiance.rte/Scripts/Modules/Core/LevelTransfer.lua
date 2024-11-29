@@ -3,7 +3,7 @@
 -----------------------------------------------------------------------------------------
 
 --[[---------------------------------------------------------
-	Name: LaunchLevel( map, gamemode )
+	Name: LaunchLevel( Map, Gamemode )
 	Desc: The map is a table that has information for said map,
 		the gamemode is the gamemode that the player is about to play on.
 ------------------------------------------------------------]]
@@ -21,6 +21,7 @@ function DuelGamemode:LaunchLevel(map, gamemode)
 
 	SceneMan:LoadScene(map.SceneName, true, true);
 
+	-- Reload the module
 	self.gameplay = self:LoadModule("Core/Gameplay");
 	self.gameplay:Initialize(self);
 

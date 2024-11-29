@@ -32,7 +32,7 @@ function DuelGamemode:StartActivity(isNewGame)
 			SceneMan:LoadScene(self.menuScene, true, true);
 		end
 		self:MenuModules();
-		self.CurrentSceneStage = 0; --Menu
+		self:HideHud(true); self.shouldShowHud = false;
 		return;
 	end
 
@@ -41,6 +41,7 @@ function DuelGamemode:StartActivity(isNewGame)
 end
 
 function DuelGamemode:UpdateActivity()
+
 	if self:IsMenu() then
 		self.menu:Update();
 		return;
@@ -49,6 +50,8 @@ function DuelGamemode:UpdateActivity()
 	if not self.gameStarted then
 		return;
 	end
+
+	self.HUDHandler:UpdateHUDHandler();
 	
 	self.gameplay:Update();
 
@@ -59,6 +62,18 @@ end
 
 function DuelGamemode:PauseActivity()
 
+end
+
+function DuelGamemode:PauseActivity(pause)
+	self.pause = pause;
+
+	if self.gameplay and self.gameplay.Data.MatchEnded then
+		self:HideHud(false);
+		return;
+	end
+
+	if self.shouldShowHud then return; end --Gameplay
+	self:HideHud(not pause);
 end
 
 function DuelGamemode:EndActivity()

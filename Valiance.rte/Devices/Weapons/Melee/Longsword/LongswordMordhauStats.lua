@@ -81,9 +81,9 @@ function Create(self)
 	-- Raw stamina cost when block cancelling any attack. If this is above 0, attempting to block cancel without enough stamina won't work.
 	self.BlockStaminaBlockCancelCost = 15;
 	-- Whether to show weapon stamina above the holder, if player controlled. Recommended on.
-	self.DrawBlockStaminaBar = true;
+	self.DrawBlockStaminaBar = false;
 	-- Whether to show weapon stamina above the holder for AI as well. Does nothing if DrawBlockStaminaBar isn't on.
-	self.DrawBlockStaminaBarForAI = true;
+	self.DrawBlockStaminaBarForAI = false;
 	
 	-- Whether phases that can block attacks will also block bullets. If this is true, will turn off bullet collisions when not blocking.
 	-- Leave false if you want MordhauSystem to not touch GetsHitByMOsWhileHeld.

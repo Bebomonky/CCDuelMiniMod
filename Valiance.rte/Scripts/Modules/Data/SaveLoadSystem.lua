@@ -16,8 +16,9 @@ function saveLoadSystem:LoadDataFile(table_name, file, data)
 end
 
 --[[---------------------------------------------------------
-	Name: GetDataFile()
-	Desc: Internally uses LuaMan and loadstring() from filemanager module, and returns information from file or recreates it from game module
+	Name: GetDataFile( File, Data )
+	Desc: Internally uses LuaMan and DeserializeTable() from filemanager module
+		returns information from file or recreates it from game module
 ------------------------------------------------------------]]
 function saveLoadSystem:GetDataFile(file, data)
 	return self.Activity.FileManager:ReadOrWriteTable(self.Activity.ModuleName .. "/" .. "Saves/" .. file .. ".save", data);
