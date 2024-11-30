@@ -494,11 +494,29 @@ function menu:MenuLogic(screen, player)
 		buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
 		selected,
 		design,
-		button.MultiSelect);
+		button);
 
-		if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
-			if button.IsLevel then
-				PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, button.Preview, 0);
+		if button.IsLevel then
+			PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, button.Preview, 0);
+			if selected then
+				if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
+					if self.MenuCurrentButton[player] == 0 then
+						if button.MultiSelect.DownArrow.Visible ~= true then
+							button.MultiSelect.UpArrow.Visible = false;
+							button.MultiSelect.DownArrow.Visible = true;
+						end
+					elseif (self.MenuCurrentButton[player] + 1) ~= #self.MenuCurrent[player].Buttons then
+						if button.MultiSelect.UpArrow.Visible ~= true then
+							button.MultiSelect.UpArrow.Visible = true;
+							button.MultiSelect.DownArrow.Visible = true;
+						end
+					elseif (self.MenuCurrentButton[player] + 1) == #self.MenuCurrent[player].Buttons then
+						if button.MultiSelect.UpArrow.Visible ~= true then
+							button.MultiSelect.UpArrow.Visible = true;
+							button.MultiSelect.DownArrow.Visible = false;
+						end
+					end
+				end
 			end
 		end
 
@@ -696,7 +714,16 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Warrior Description",
 					TooltipPos = Vector(-15, 25),
-					MultiSelect = true,
+					MultiSelect = {
+						UpArrow = {
+							Pos = Vector(-19, -20),
+							Visible = false,
+						},
+						DownArrow = {
+							Pos = Vector(-29, 35),
+							Visible = false,
+						}
+					},
 					LeftPress = function()
 						if player == self.GameNav then
 							-- We need to readd the removed actor so that we can add them back properly
@@ -713,14 +740,32 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = "Weapon Description",
 					TooltipPos = Vector(-15, 25),
-					MultiSelect = true
+					MultiSelect = {
+						UpArrow = {
+							Pos = Vector(-19, -20),
+							Visible = false,
+						},
+						DownArrow = {
+							Pos = Vector(-29, 35),
+							Visible = false,
+						}
+					},
 				},
 				{
 					Text = "Shield",
 					MiniButton = true,
 					Hint = "Shield Description",
 					TooltipPos = Vector(-15, 25),
-					MultiSelect = true
+					MultiSelect = {
+						UpArrow = {
+							Pos = Vector(-19, -20),
+							Visible = false,
+						},
+						DownArrow = {
+							Pos = Vector(-29, 35),
+							Visible = false,
+						}
+					},
 				},
 				{
 					Text = "\tTO\n\t  BATTLE!",
@@ -837,6 +882,16 @@ function menu:BuildMenu(player)
 				Requirements = true,
 				Hint = "Level Description",
 				TooltipPos = Vector(-5, 25),
+				MultiSelect = {
+					UpArrow = {
+						Pos = Vector(-50, -30),
+						Visible = false,
+					},
+					DownArrow = {
+						Pos = Vector(-60, 45),
+						Visible = false,
+					}
+				},
 				LeftPress = function()
 					self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].OriginalOffsetY;
 					self.MenuCurrent[player].SelectedIndex = 0;
@@ -892,7 +947,7 @@ function menu:BuildMenu(player)
 	return data;
 end
 
-function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
+function menu:MenuDrawBox(player, posA, posB, selected, design, button)
 	local screen = self.Activity:ScreenOfPlayer(player);
 
 	local colors;
@@ -945,27 +1000,30 @@ function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
 		Vector(posB.X + 10 * factor, center),
 		arrowColor);
 
-		if isMultiSelect then
 
-			-- Up
-			local x1 = -19;
-			local y1 = -20;
+		if button.MultiSelect then
 
-			PrimitiveMan:DrawTriangleFillPrimitive(screen,
-			Vector(posB.X + x1, center + y1 - 5 * factor),
-			Vector(posB.X + x1 - 10, center + y1-  5 * factor),
-			Vector(posB.X + x1 - 5, center + y1 - 10 * factor),
-			arrowColor);
+			if button.MultiSelect.UpArrow.Visible then
+				local x = button.MultiSelect.UpArrow.Pos.X;
+				local y = button.MultiSelect.UpArrow.Pos.Y;
+	
+				PrimitiveMan:DrawTriangleFillPrimitive(screen,
+				Vector(posB.X + x, center + y - 5 * factor),
+				Vector(posB.X + x - 10, center + y-  5 * factor),
+				Vector(posB.X + x - 5, center + y - 10 * factor),
+				arrowColor);
+			end
 
-			-- Down
-			local x2 = -29;
-			local y2 = 35;
-
-			PrimitiveMan:DrawTriangleFillPrimitive(screen,
-			Vector(posB.X + x2, center + y2 - 10 * factor),
-			Vector(posB.X + x2 + 10, center + y2 - 10 * factor),
-			Vector(posB.X + x2 + 5, center + y2 - 5 * factor),
-			arrowColor);
+			if button.MultiSelect.DownArrow.Visible then
+				local x = button.MultiSelect.DownArrow.Pos.X;
+				local y = button.MultiSelect.DownArrow.Pos.Y;
+	
+				PrimitiveMan:DrawTriangleFillPrimitive(screen,
+				Vector(posB.X + x, center + y - 10 * factor),
+				Vector(posB.X + x + 10, center + y - 10 * factor),
+				Vector(posB.X + x + 5, center + y - 5 * factor),
+				arrowColor);
+			end
 		end
 	end
 end
