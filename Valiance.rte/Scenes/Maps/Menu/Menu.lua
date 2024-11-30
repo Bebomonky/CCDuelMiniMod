@@ -162,7 +162,7 @@ function menu:Load()
 
 						self.DrawLine(6, screen, world_pos);
 
-						PrimitiveMan:DrawTextPrimitive(screen, world_pos + Vector((w / 2), isSmall and 3 or 0), self.Tip, isSmall, 1);
+						PrimitiveMan:DrawTextPrimitive(screen, world_pos + Vector((w / 2) + (isSmall and 1 or 0), isSmall and 3 or 0), self.Tip, isSmall, 1);
 					else
 						lines = self.Outlines(w, h);
 						self.Tip = hint;
@@ -675,7 +675,7 @@ function menu:BuildMenu(player)
 				},
 				{
 					Text = "Credits",
-					Hint = "Credits to everything\nthat particpated in this mod!\n If you weren't credited let me know!",
+					Hint = "Credits to everything\nthat particpated in this mod!\nIf you weren't credited let me know!",
 					OnPress = function()
 						self:MenuOnMenuChange(player, "Credits");
 						self.MenuCurrent[player].TextScrollTimer:Reset();
