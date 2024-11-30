@@ -25,8 +25,9 @@ function menu:InitializeTables()
 	-- Menu
 	self.MenuData = {}; -- All information about the menu
 	self.MenuCenter = {}; -- Positions entire menu (aka used with MenuPos)
+	self.MenuHistory = {}; -- Keeps a history of menu's going forward
+	self.MenuHistoryExists = {}; -- To check if it exists or not to allow various history types to work
 	self.MenuCurrent = {}; -- Current menu table from MenuData
-	self.LastMenuCurrent = {}; -- Only to display the previous MenuCurrent when moved to a new one
 	self.MenuPos = {}; -- Position for menu
 	self.MenuCurrentButton = {}; -- Selected button for menu
 	self.MenuSelectAnimationFactor = {};
@@ -54,8 +55,6 @@ function menu:InitializeTables()
 			Selected = { 247, 13, 13, 250, 247 }
 		}
 	};
-
-	self.MenuHistory = {}; --Keep a history on how to return backwards
 end
 
 function menu:Load()
@@ -113,8 +112,9 @@ function menu:Load()
 			self.MenuCenter[player] = Vector(960, 920);
 			self.MenuData[player] = self:BuildMenu(player);
 
+			self.MenuHistory[player] = {};
+			self.MenuHistoryExists[player] = {};
 			self.MenuCurrent[player] = self.MenuData[player].Main;
-			self.LastMenuCurrent[player] = self.MenuData[player].Main;
 			self.MenuCurrentButton[player] = 0;
 			self.MenuSelectAnimationFactor[player] = 0;
 			self.TempText[player] = 0;
@@ -338,15 +338,8 @@ function menu:MenuLogic(screen, player)
 
 	self.MenuSelectAnimationFactor[player] = math.min(self.MenuSelectAnimationFactor[player] + TimerMan.DeltaTimeSecs * 5, 1);
 
-
-	if self.MenuCurrent[player] == self.MenuData[player].Main then
-		if not table.IsEmpty(self.LastMenuCurrent[player]) then
-			self.LastMenuCurrent[player] = {};
-		end
-	end
-
-	if not table.IsEmpty(self.LastMenuCurrent[player]) and self.LastMenuCurrent[player] ~= self.MenuData[player].Main then
-		for i, button in ipairs(self.LastMenuCurrent[player].Buttons) do
+	for k, previousMenuCurrent in ipairs(self.MenuHistory[player]) do
+		for i, button in ipairs(previousMenuCurrent.Buttons) do
 
 			local buttonWidth = 0;
 			local buttonHeight = 0;
@@ -355,43 +348,43 @@ function menu:MenuLogic(screen, player)
 			if button.IsLevel then
 				buttonWidth = 112;
 				buttonHeight = 53;
-				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset + Vector(10, 10);
+				buttonPos = self.MenuPos[player] + previousMenuCurrent.Offset + Vector(10, 10);
 
 			elseif button.MiniButton then
 
 				buttonWidth = 39;
 				buttonHeight = 28.9;
-				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset + Vector(-90, self.LastMenuCurrent[player].PerRowPosY or 40);
+				buttonPos = self.MenuPos[player] + previousMenuCurrent.Offset + Vector(-90, previousMenuCurrent.PerRowPosY or 40);
 
 			else
 
 				buttonWidth = 25 + 6 * 20;
 				buttonHeight = 28.9;
-				buttonPos = self.MenuPos[player] + self.LastMenuCurrent[player].Offset;
+				buttonPos = self.MenuPos[player] + previousMenuCurrent.Offset;
 			end
 
 			if button.Width then buttonWidth = buttonWidth + button.Width; end
 			if button.Height then buttonHeight = buttonHeight + button.Height; end
 			if button.Pos then buttonPos = buttonPos + button.Pos; end
 
-			local dist = self.LastMenuCurrent[player].Dist or nil;
+			local dist = previousMenuCurrent.Dist or nil;
 
-			if self.LastMenuCurrent[player].Mode == "Vertical" then
+			if previousMenuCurrent.Mode == "Vertical" then
 
 				buttonPos = buttonPos + Vector(
 				(dist and dist.X or 0),
 				(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
 				);
 
-			elseif self.LastMenuCurrent[player].Mode == "Horizontal" then
+			elseif previousMenuCurrent.Mode == "Horizontal" then
 
-				buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #self.LastMenuCurrent[player].Buttons * 0.5) - 0.5), 0);
+				buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #previousMenuCurrent.Buttons * 0.5) - 0.5), 0);
 
-			elseif self.LastMenuCurrent[player].Mode == "Rows" then
+			elseif previousMenuCurrent.Mode == "Rows" then
 
-				local perRow = self.LastMenuCurrent[player].PerRow;
+				local perRow = previousMenuCurrent.PerRow;
 				local row = math.floor((i - 1) / perRow);
-				local j = ((i - 1) % perRow) - (self.LastMenuCurrent[player].PerRowPosX or 0.5);
+				local j = ((i - 1) % perRow) - (previousMenuCurrent.PerRowPosX or 0.5);
 
 				buttonPos = buttonPos + Vector(
 				((dist and dist.X or buttonWidth) * 1.25 + 20) * j,
@@ -700,7 +693,7 @@ function menu:BuildMenu(player)
 						for i, actor in ipairs(self.MenuActor) do
 							self.MenuActor[i] = MovableMan:RemoveActor(actor);
 						end
-						self:MenuOnMenuChange(player, "LevelSelect");
+						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
 				{
@@ -780,7 +773,7 @@ function menu:BuildMenu(player)
 					end,
 					RightPress = function()
 						self.Gamemode = "campaign";
-						self:MenuOnMenuChange(player, "LevelSelect");
+						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
 				{
@@ -792,7 +785,7 @@ function menu:BuildMenu(player)
 					end,
 					RightPress = function()
 						self.Gamemode = "challenge";
-						self:MenuOnMenuChange(player, "LevelSelect");
+						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
 				{
@@ -804,7 +797,7 @@ function menu:BuildMenu(player)
 					end,
 					RightPress = function()
 						self.Gamemode = "sandbox";
-						self:MenuOnMenuChange(player, "LevelSelect");
+						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
 			}
@@ -840,7 +833,7 @@ function menu:BuildMenu(player)
 
 					self.MapToLoad = level;
 					data.LevelSelect.SelectedIndex = i - 1;
-					self:MenuOnMenuChange(player, "LevelInfo");
+					self:MenuOnMenuChange(player, "LevelInfo", 1);
 				end,
 				UpPress = function()
 					if self.MenuCurrentButton[player] ~= 0 then
@@ -958,9 +951,17 @@ function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
 	end
 end
 
-function menu:MenuOnMenuChange(player, newMenu, addHistory, removeHistory)
-	addHistory = addHistory or false;
-	removeHistory = removeHistory or false;
+--[[---------------------------------------------------------
+	Name: MenuOnMenuChange( Player, NewMenu, History )
+	Desc: When changing menus, we do a variety of things in a specific order.
+			1. Set the current selected button to be the first button.
+			2. if history is applicable, grab the last menu name first before checking the specified history option.
+			2.5. Check if the last menu already exists to prevent duplicates or issues.
+			3. Do things for a specific new menu that we are entering.
+			4. Finally we set the current menu to the new menu.
+	Usage: Provide a valid player, NewMenu string, History type.
+-----------------------------------------------------------]]
+function menu:MenuOnMenuChange(player, newMenu, history)
 
 	if self.MenuData[player][newMenu] == nil then
 		ExtensionMan.print_warn(newMenu .. " Doesn't exist");
@@ -969,24 +970,41 @@ function menu:MenuOnMenuChange(player, newMenu, addHistory, removeHistory)
 
 	self.MenuCurrentButton[player] = 0;
 
-	-- An extra layer so that it works with BlacklistedReturns table
-	if addHistory then
-		table.insert(self.MenuHistory, self.MenuCurrent);
-	elseif removeHistory then
-		table.remove(self.MenuHistory);
+	if history ~= nil then
+		local lastMenu = "";
+		for menuName, menuData in pairs(self.MenuData[player]) do
+			if self.MenuCurrent[player] == menuData then
+				lastMenu = menuName;
+				break;
+			end
+		end
+		if history == 1 then -- Add to history
+			if self.MenuHistoryExists[player][lastMenu] == nil then
+				table.insert(self.MenuHistory[player], self.MenuCurrent[player]);
+				self.MenuHistoryExists[player][lastMenu] = true;
+			end
+		elseif history == 0 then -- Remove from history
+			if self.MenuHistoryExists[player][lastMenu] == true then
+				table.remove(self.MenuHistory[player]);
+				self.MenuHistoryExists[player][lastMenu] = false;
+			end
+		elseif history == -1 then -- Clear history
+			self.MenuHistory[player] = {};
+			self.MenuHistoryExists[player] = {};
+		end
 	end
 
 	if newMenu == "Main" then
 		self.Gamemode = nil;
 		self.MapToLoad = nil;
+		self.MenuHistory[player] = {};
+		self.MenuHistoryExists[player] = {};
 	elseif newMenu == "LevelInfo" then
 		-- This is so goofy and I don't know how to not do this
 		self.MenuCurrentButton[player] = -1;
 	elseif newMenu == "LevelSelect" then
 		self.MenuCurrentButton[self.GameNav] = self.MenuData[self.GameNav].LevelSelect.SelectedIndex;
 	end
-
-	self.LastMenuCurrent[player] = self.MenuCurrent[player];
 
 	self.MenuCurrent[player] = self.MenuData[player][newMenu];
 end
