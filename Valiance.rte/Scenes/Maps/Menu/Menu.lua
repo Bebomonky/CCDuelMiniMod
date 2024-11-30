@@ -35,11 +35,6 @@ function menu:InitializeTables()
 	self.Tooltip = {}; -- Revealed when button hovering
 	self.MenuActor = {}; -- The actor represeting the player
 
-	-- All levels to be played
-	self.Levels = {
-		"CaveCombat"
-	};
-
 	-- Button designs
 	self.MenuDrawBoxColors = {
 		{	-- Default
@@ -181,8 +176,8 @@ function menu:Load()
 			actor.Team = 0;
 			actor.HUDVisible = false;
 			actor.PlayerControllable = false;
+			actor.PinStrength = 1000;
 			actor:GetController().InputMode = Controller.CIM_DISABLED;
-			--actor:AddInventoryItem(CreateHDFirearm("Longsword"));
 			table.insert(self.MenuActor, actor);
 
 		else
@@ -196,15 +191,14 @@ function menu:Update()
 	self.MenuFlybyAnimation = (self.MenuFlybyAnimation - TimerMan.DeltaTimeSecs * 3) % 2;
 
 	if self.InitiateGame then
+		for player, actor in ipairs(self.MenuActor) do
+			player = player - 1;
+			local screen = self.Activity:ScreenOfPlayer(player);
+			CameraMan:SetScrollTarget(actor.Pos, 0.12, screen);
 
-		for i, actor in ipairs(self.MenuActor) do
-			i = i - 1;
-			local screen = self.Activity:ScreenOfPlayer(i);
-			CameraMan:SetScrollTarget(actor.Pos, 0.12, i);
-
-			local world_pos = CameraMan:GetOffset(i);
+			local world_pos = CameraMan:GetOffset(player);
 			PrimitiveMan:DrawPrimitives(DrawBlendMode.Multiply, self.FadeOutFactor, {
-			BoxFillPrimitive(screen, world_pos, world_pos + Vector(FrameMan.PlayerScreenWidth, FrameMan.PlayerScreenHeight), 245)})
+			BoxFillPrimitive(screen, world_pos, world_pos + Vector(FrameMan.PlayerScreenWidth, FrameMan.PlayerScreenHeight), 245)});
 		end
 		if self.FadeOutTimer:IsPastSimTimeLimit() then
 			self.MenuOutroFactor = math.min(self.MenuOutroFactor + TimerMan.DeltaTimeSecs, self.MaxOutroFactor);
@@ -535,8 +529,23 @@ function menu:MenuLogic(screen, player)
 		self.Tooltip[player]:Update(buttonPos, buttonWidth, hint, isSmall, w, h);
 	end
 
-	if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
-		CameraMan:SetScrollTarget(Vector(1370, 960), 0.12, screen);
+	if player == self.GameNav then
+		if self.MenuCurrent[player] == self.MenuData[player].LevelSelect then
+			CameraMan:SetScrollTarget(self.MenuData[player].LevelSelect.ScrollTargetPos, 0.12, screen);
+		end
+	end
+
+	if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
+		if self.PlayerCount > 1 then
+			for i, actor in ipairs(self.MenuActor) do
+				i = i - 1;
+				local screen = self.Activity:ScreenOfPlayer(i);
+				if MovableMan:ValidMO(actor) then -- Just for incase
+					actor = ToAHuman(actor);
+					PrimitiveMan:DrawTextPrimitive(screen, actor.AboveHUDPos - Vector(0, 10), "You\n\xCE", false, 1);
+				end
+			end
+		end
 	end
 
 	if self.MenuCurrent[player] == self.MenuData[player].Credits then
@@ -689,11 +698,14 @@ function menu:BuildMenu(player)
 					TooltipPos = Vector(-15, 25),
 					MultiSelect = true,
 					LeftPress = function()
-						-- We need to readd the removed actor so that we can add them back properly
-						for i, actor in ipairs(self.MenuActor) do
-							self.MenuActor[i] = MovableMan:RemoveActor(actor);
+						if player == self.GameNav then
+							-- We need to readd the removed actor so that we can add them back properly
+							for i, actor in ipairs(self.MenuActor) do
+								self.MenuActor[i] = MovableMan:RemoveActor(actor);
+							end
+							self:MenuOnMenuChange(player, "LevelSelect", 1);
+							self:MenuOnMenuChange_OtherPlayers("Main");
 						end
-						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
 				{
@@ -719,6 +731,7 @@ function menu:BuildMenu(player)
 					Width = -90,
 					OnPress = function()
 						for i, actor in ipairs(self.MenuActor) do
+							actor.PinStrength = 0;
 							actor:GetController().InputMode = Controller.CIM_AI;
 							actor.AIMode = Actor.AIMODE_GOTO;
 							actor:AddAISceneWaypoint(SceneMan:MovePointToGround(Vector(2000, 0), 0, 0));
@@ -806,12 +819,15 @@ function menu:BuildMenu(player)
 		data.LevelSelect = {
 			Offset = Vector(400, 30),
 			Mode = "Vertical",
+			ScrollTargetPos = Vector(1370, 960),
 			SelectedIndex = 0,
 			ShiftDistance = 73,
+			OriginalOffsetY = 30,
 			Buttons = {}
 		};
 
-		local levels = self:AddLevels(self.Levels);
+		local levels = {};
+		table.Add(levels, self.Maps); -- This copies all the values from maps, and inserts them
 		for i = 1, #levels do
 			local level = levels[i];
 			local button = {
@@ -822,7 +838,7 @@ function menu:BuildMenu(player)
 				Hint = "Level Description",
 				TooltipPos = Vector(-5, 25),
 				LeftPress = function()
-					data.LevelSelect.Offset.Y = 30;
+					data.LevelSelect.Offset.Y = data.LevelSelect.OriginalOffsetY;
 					data.LevelSelect.SelectedIndex = 0;
 					self:MenuOnMenuChange(player, "Gamemodes");
 				end,
@@ -834,6 +850,7 @@ function menu:BuildMenu(player)
 					self.MapToLoad = level;
 					data.LevelSelect.SelectedIndex = i - 1;
 					self:MenuOnMenuChange(player, "LevelInfo", 1);
+					self:MenuOnMenuChange_OtherPlayers("LevelInfo", -1);
 				end,
 				UpPress = function()
 					if self.MenuCurrentButton[player] ~= 0 then
@@ -854,23 +871,25 @@ function menu:BuildMenu(player)
 			table.insert(data.LevelSelect.Buttons, button);
 		end
 	end
-	return data;
-end
 
-function menu:AddLevels(ids)
-	if type(ids) ~= "table" then
-		return;
-	end
-
-	local levels = {};
-	for i = 1, #ids do
-		local id = ids[i];
-		if self.Maps[id] then
-			table.insert(levels, self.Maps[id]);
+	if self.PlayerCount > 1 then
+		for name, menu in pairs(data) do
+			if self.PlayerCount == 2 then
+				menu.Offset.Y = menu.Offset.Y * 4;
+				if name == "LevelSelect" then
+					data.LevelSelect.OriginalOffsetY = 120;
+					data.LevelSelect.ScrollTargetPos = Vector(1370, 990);
+				end
+			elseif self.PlayerCount > 2 then
+				menu.Offset.Y = menu.Offset.Y * 4;
+				if name == "LevelSelect" then
+					data.LevelSelect.OriginalOffsetY = 120;
+					data.LevelSelect.ScrollTargetPos = Vector(1370, 990);
+				end
+			end
 		end
 	end
-
-	return levels;
+	return data;
 end
 
 function menu:MenuDrawBox(player, posA, posB, selected, design, isMultiSelect)
@@ -972,8 +991,8 @@ function menu:MenuOnMenuChange(player, newMenu, history)
 
 	if history ~= nil then
 		local lastMenu = "";
-		for menuName, menuData in pairs(self.MenuData[player]) do
-			if self.MenuCurrent[player] == menuData then
+		for menuName, menu in pairs(self.MenuData[player]) do
+			if self.MenuCurrent[player] == menu then
 				lastMenu = menuName;
 				break;
 			end
@@ -1001,12 +1020,27 @@ function menu:MenuOnMenuChange(player, newMenu, history)
 		self.MenuHistoryExists[player] = {};
 	elseif newMenu == "LevelInfo" then
 		-- This is so goofy and I don't know how to not do this
-		self.MenuCurrentButton[player] = -1;
+		if player == self.GameNav then
+			self.MenuCurrentButton[player] = -1;
+		end
 	elseif newMenu == "LevelSelect" then
 		self.MenuCurrentButton[self.GameNav] = self.MenuData[self.GameNav].LevelSelect.SelectedIndex;
 	end
 
 	self.MenuCurrent[player] = self.MenuData[player][newMenu];
+end
+--[[---------------------------------------------------------
+	Name: MenuOnMenuChange_OtherPlayers( NewMenu, History )
+	Desc: Does the same as the regular function, but applies it to all players.
+-----------------------------------------------------------]]
+function menu:MenuOnMenuChange_OtherPlayers(newMenu, history)
+	for otherPlayer = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		if self.Activity:PlayerActive(otherPlayer) and self.Activity:PlayerHuman(otherPlayer) then
+			if otherPlayer ~= self.GameNav then
+				self:MenuOnMenuChange(otherPlayer, newMenu, history);
+			end
+		end
+	end
 end
 
 return menu;
