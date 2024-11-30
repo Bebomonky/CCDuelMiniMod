@@ -542,7 +542,7 @@ function menu:MenuLogic(screen, player)
 				local screen = self.Activity:ScreenOfPlayer(i);
 				if MovableMan:ValidMO(actor) then -- Just for incase
 					actor = ToAHuman(actor);
-					PrimitiveMan:DrawTextPrimitive(screen, actor.AboveHUDPos - Vector(0, 10), "You\n\xCE", false, 1);
+					PrimitiveMan:DrawTextPrimitive(screen, actor.Pos - Vector(-2, 53), "You\n\xCE", false, 1);
 				end
 			end
 		end
@@ -838,8 +838,8 @@ function menu:BuildMenu(player)
 				Hint = "Level Description",
 				TooltipPos = Vector(-5, 25),
 				LeftPress = function()
-					data.LevelSelect.Offset.Y = data.LevelSelect.OriginalOffsetY;
-					data.LevelSelect.SelectedIndex = 0;
+					self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].OriginalOffsetY;
+					self.MenuCurrent[player].SelectedIndex = 0;
 					self:MenuOnMenuChange(player, "Gamemodes");
 				end,
 				RightPress = function()
@@ -848,22 +848,22 @@ function menu:BuildMenu(player)
 					end
 
 					self.MapToLoad = level;
-					data.LevelSelect.SelectedIndex = i - 1;
+					self.MenuCurrent[player].SelectedIndex = i - 1;
 					self:MenuOnMenuChange(player, "LevelInfo", 1);
 					self:MenuOnMenuChange_OtherPlayers("LevelInfo", -1);
 				end,
 				UpPress = function()
 					if self.MenuCurrentButton[player] ~= 0 then
-						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y + data.LevelSelect.ShiftDistance;
+						self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].Offset.Y + self.MenuCurrent[player].ShiftDistance;
 					else
-						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y - (data.LevelSelect.ShiftDistance * (#data.LevelSelect.Buttons - 1));
+						self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].Offset.Y - (self.MenuCurrent[player].ShiftDistance * (#self.MenuCurrent[player].Buttons - 1));
 					end
 				end,
 				DownPress = function()
-					if (self.MenuCurrentButton[player] + 1) == #data.LevelSelect.Buttons then
-						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y + (data.LevelSelect.ShiftDistance * (#data.LevelSelect.Buttons - 1));
+					if (self.MenuCurrentButton[player] + 1) == #self.MenuCurrent[player].Buttons then
+						self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].Offset.Y + (self.MenuCurrent[player].ShiftDistance * (#self.MenuCurrent[player].Buttons - 1));
 					else
-						data.LevelSelect.Offset.Y = data.LevelSelect.Offset.Y - data.LevelSelect.ShiftDistance;
+						self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].Offset.Y - self.MenuCurrent[player].ShiftDistance;
 					end
 				end
 			};
@@ -877,14 +877,14 @@ function menu:BuildMenu(player)
 			if self.PlayerCount == 2 then
 				menu.Offset.Y = menu.Offset.Y * 4;
 				if name == "LevelSelect" then
-					data.LevelSelect.OriginalOffsetY = 120;
-					data.LevelSelect.ScrollTargetPos = Vector(1370, 990);
+					menu.OriginalOffsetY = 120;
+					menu.ScrollTargetPos = Vector(1370, 990);
 				end
 			elseif self.PlayerCount > 2 then
 				menu.Offset.Y = menu.Offset.Y * 4;
 				if name == "LevelSelect" then
-					data.LevelSelect.OriginalOffsetY = 120;
-					data.LevelSelect.ScrollTargetPos = Vector(1370, 990);
+					menu.OriginalOffsetY = 120;
+					menu.ScrollTargetPos = Vector(1370, 990);
 				end
 			end
 		end
