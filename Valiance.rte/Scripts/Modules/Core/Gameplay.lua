@@ -6,6 +6,7 @@ function gameplay:Initialize(activity)
 	self.DEBUG = self.Activity.DEBUG;
 	self.BASE_PATH = self.Activity.ModuleName .. "/";
 	self.GameNav = self.Activity.menu.GameNav;
+	self.MenuActor = self.Activity.playerActors;
 end
 
 function gameplay:Create(map, level, gamemode)
@@ -186,7 +187,10 @@ function gameplay:Create(map, level, gamemode)
 
 			self.Data.IsDead[player] = false;
 
-			self:CreatePlayer(player, team, self.BASE_PATH .. "Longsword");
+			local presetName = self.MenuActor[player + 1].PresetName;
+			local primary = self.MenuActor[player + 1].Primary;
+			local offHand = self.MenuActor[player + 1].OffHand;
+			self:CreatePlayer(player, presetName, team, primary, offHand);
 		end
 	end
 
@@ -430,15 +434,20 @@ function gameplay:ActorFocus()
 	end
 end
 
-function gameplay:CreatePlayer(player, team, device)
-	local actor = CreateAHuman("Valiance.rte/Crusader");
+function gameplay:CreatePlayer(player, presetName, team, primary, offHand)
+	local actor = CreateAHuman(presetName);
 	actor:AddToGroup("Brains");
 	actor.Pos = self.Data.Spawns[player];
 	actor.Team = team;
 	actor.PieMenu = CreatePieMenu("Empty Pie Menu");
 	actor:DisableScript("Base.rte/AI/HumanAI.lua");
 	actor.HUDVisible = self.DEBUG and false or true;
-	actor:AddInventoryItem(CreateHDFirearm(device));
+	actor:AddInventoryItem(CreateHDFirearm(primary));
+	actor:EquipFirearm(true);
+	if offHand then
+		actor:AddInventoryItem(CreateHeldDevice(offHand));
+		actor:EquipShieldInBGArm();
+	end
 	actor.MissionCritical = true;
 	self.Data.Player[player] = actor;
 	ExtensionMan.print_done("Creating (Player: " .. player .. ") actor");

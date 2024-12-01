@@ -1,5 +1,17 @@
 
 function DuelGamemode:HandleMessage(message, object)
+	if message == "InitiateGame" then
+		-- Store all the actor names, items for gameplay
+		self.playerActors = {};
+		for i, actor in ipairs(object) do
+			actor = ToAHuman(actor);
+			self.playerActors[i] = {
+				PresetName = actor:GetModuleAndPresetName(),
+				Primary = actor.EquippedItem:GetModuleAndPresetName(),
+				OffHand = actor.EquippedBGItem and actor.EquippedBGItem:GetModuleAndPresetName() or nil
+			};
+		end
+	end
 end
 
 --[[---------------------------------------------------------
