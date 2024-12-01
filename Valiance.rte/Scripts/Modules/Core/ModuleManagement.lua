@@ -39,6 +39,9 @@ function DuelGamemode:LoadCoreModules(isNewGame)
 
 	self.HUDHandler = require("Activities/Utility/HUDHandler");
 	self.HUDHandler:Initialize(self, isNewGame);
+
+	self.HUD = self:LoadModule("Core/HUD");
+	self.HUD:Initialize(self);
 end
 
 --[[---------------------------------------------------------

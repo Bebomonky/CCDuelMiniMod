@@ -5,6 +5,7 @@ function menu:Initialize(activity)
 	self.HUDHandler = self.Activity.HUDHandler;
 	self.BASE_PATH = self.Activity.ModuleName .. "/";
 	self.SaveLoadSystem = self.Activity.saveLoadSystem;
+	self.HUD = self.Activity.HUD;
 	self.Maps = self.Activity.maps;
 	self.PlayerCount = self.Activity.PlayerCount;
 
@@ -298,6 +299,7 @@ function menu:Update()
 		end
 		return;
 	end
+
 	self.FadeOutTimer:Reset();
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
@@ -420,7 +422,11 @@ function menu:MenuLogic(screen, player)
 
 	self.MenuSelectAnimationFactor[player] = math.min(self.MenuSelectAnimationFactor[player] + TimerMan.DeltaTimeSecs * 5, 1);
 
+	local existsInHistory = false;
 	for k, previousMenuCurrent in ipairs(self.MenuHistory[player]) do
+		if previousMenuCurrent == self.MenuCurrent[player] then
+			existsInHistory = true;
+		end
 		for i, button in ipairs(previousMenuCurrent.Buttons) do
 
 			local buttonWidth = 0;
@@ -728,6 +734,18 @@ function menu:MenuLogic(screen, player)
 		end
 	end
 
+	-- If it exists draw them regardless, but have precautions!
+	if existsInHistory then
+		if self.MapToLoad ~= nil then
+			self.HUD:DrawText(screen, self.MenuPos[player] + Vector(608, -30), self.MapToLoad.DisplayName, "White");
+		end
+	else
+		-- Of course we have to check if we are in that specific menu
+		if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
+			self.HUD:DrawText(screen, self.MenuPos[player] + Vector(608, -30), self.MapToLoad.DisplayName, "White");
+		end
+	end
+
 	if self.MenuCurrent[player] == self.MenuData[player].Credits then
 		local lines = {};
 
@@ -739,80 +757,6 @@ function menu:MenuLogic(screen, player)
 
 		for i, line in ipairs(lines) do
 			PrimitiveMan:DrawTextPrimitive(screen, self.MenuPos[player] + Vector(0, 15 + 14 * (i - 1)), line, false, 1);
-		end
-	end
-
-	local exceptions = {
-		self.MenuCurrent[player] ~= self.MenuData[player].Credits
-	};
-
-	local showMain = false;
-
-	for _, met in pairs(exceptions) do
-		if met then
-			showMain = true;
-		end
-	end
-
-	if showMain and self.MenuCurrent[player] ~= self.MenuData[player].Main then
-		for i, button in ipairs(self.MenuData[player].Main.Buttons) do
-
-			local buttonWidth = 0;
-			local buttonHeight = 0;
-			local buttonPos = Vector();
-
-			buttonWidth = 25 + 6 * 20;
-			buttonHeight = 28.9;
-			buttonPos = self.MenuPos[player] + self.MenuData[player].Main.Offset;
-
-			if button.Width then buttonWidth = buttonWidth + button.Width; end
-			if button.Height then buttonHeight = buttonHeight + button.Height; end
-			if button.Pos then buttonPos = buttonPos + button.Pos; end
-
-			local dist = self.MenuData[player].Main.Dist or nil;
-
-			if self.MenuData[player].Main.Mode == "Vertical" then
-				
-				buttonPos = buttonPos + Vector(
-				(dist and dist.X or 0),
-				(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
-				);
-
-			elseif self.MenuData[player].Main.Mode == "Horizontal" then
-
-				buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #self.MenuData[player].Main.Buttons * 0.5) - 0.5), 0);
-
-			elseif self.MenuData[player].Main.Mode == "Rows" then
-
-				local perRow = self.MenuData[player].Main.PerRow;
-				local row = math.floor((i - 1) / perRow);
-				local j = ((i - 1) % perRow) - (self.MenuData[player].Main.PerRowPosX or 0.5);
-
-				buttonPos = buttonPos + Vector(
-				((dist and dist.X or buttonWidth) * 1.25 + 20) * j,
-				(buttonHeight + 20) * row + (dist and dist.Y or 0)
-				);
-			end
-
-			local design = 1;
-			if button.IsLevel then
-				design = 2;
-			end
-
-			if button.Requirements ~= nil then
-				if button.Requirements == false then
-					design = 3;
-				end
-			end
-
-			self:MenuDrawBox(player,
-			buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
-			buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
-			selected,
-			design);
-
-			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
-			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 		end
 	end
 end
@@ -1067,10 +1011,10 @@ function menu:BuildMenu(player)
 			Text = "Play",
 			Hint = "Campaign, Challenges",
 			OnPress = function()
-				self:MenuOnMenuChange(player, "Gamemodes");
+				self:MenuOnMenuChange(player, "Gamemodes", 1);
 			end,
 			RightPress = function()
-				self:MenuOnMenuChange(player, "Gamemodes");
+				self:MenuOnMenuChange(player, "Gamemodes", 1);
 			end
 		});
 

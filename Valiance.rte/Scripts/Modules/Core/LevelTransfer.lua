@@ -21,9 +21,8 @@ function DuelGamemode:LaunchLevel(map, gamemode)
 
 	SceneMan:LoadScene(map.SceneName, true, true);
 
-	-- Reload the module
-	self.gameplay = self:LoadModule("Core/Gameplay");
-	self.gameplay:Initialize(self);
+	-- Reload the modules
+	self:GameModules();
 
 	local level = self:LoadModule(map.Script);
 	self.gameplay:Create(map, level, gamemode);
