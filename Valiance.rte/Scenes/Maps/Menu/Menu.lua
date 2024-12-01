@@ -410,8 +410,7 @@ function menu:MenuLogic(screen, player)
 			end
 
 			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
-			if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
-			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
+			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 		end
 	end
 
@@ -499,7 +498,7 @@ function menu:MenuLogic(screen, player)
 		if button.IsLevel then
 			PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, button.Preview, 0);
 			if selected then
-				if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect then
+				if self.MenuCurrent[self.GameNav] == self.MenuData[self.GameNav].LevelSelect and #self.MenuCurrent[player].Buttons > 1 then
 					if self.MenuCurrentButton[player] == 0 then
 						if button.MultiSelect.DownArrow.Visible ~= true then
 							button.MultiSelect.UpArrow.Visible = false;
@@ -521,8 +520,7 @@ function menu:MenuLogic(screen, player)
 		end
 
 		local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
-		if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
-		PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
+		PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 
 		if selected then
 			if button.TooltipPos then buttonPos = buttonPos + button.TooltipPos; end
@@ -650,8 +648,7 @@ function menu:MenuLogic(screen, player)
 			design);
 
 			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
-			if button.TextOffset then buttonPos = buttonPos + button.TextOffset; end
-			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8), buttonText, false, 1);
+			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 		end
 	end
 end
