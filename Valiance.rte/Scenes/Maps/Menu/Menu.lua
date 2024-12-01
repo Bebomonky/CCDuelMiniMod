@@ -50,6 +50,9 @@ function menu:InitializeTables()
 	self.PrimaryWeaponText = {};
 	self.OffhandWeaponText = {};
 
+	-- To check if everyone is ready
+	self.LockedIn = {};
+
 	-- Button designs
 	self.MenuDrawBoxColors = {
 		{	-- Default
@@ -116,6 +119,8 @@ function menu:Load()
 				Up = false,
 				Down = false
 			};
+
+			self.LockedIn[player] = false;
 
 			-- Character creation
 			self.Warrior[player] = {
@@ -254,6 +259,24 @@ end
 function menu:Update()
 	self.MenuIntroFactor = math.min(self.MenuIntroFactor + TimerMan.DeltaTimeSecs * 0.3, 1);
 	self.MenuFlybyAnimation = (self.MenuFlybyAnimation - TimerMan.DeltaTimeSecs * 3) % 2;
+
+	local allLockedIn = true;
+	for player, checkedIn in pairs(self.LockedIn) do
+		if not checkedIn then
+			allLockedIn = false;
+		end
+	end
+
+	if allLockedIn and not self.InitiateGame then
+		for i, actor in ipairs(self.MenuActor) do
+			actor.PinStrength = 0;
+			actor:GetController().InputMode = Controller.CIM_AI;
+			actor.AIMode = Actor.AIMODE_GOTO;
+			actor:AddAISceneWaypoint(SceneMan:MovePointToGround(Vector(2000, 0), 0, 0));
+		end
+		self.Activity:SendMessage("InitiateGame", self.MenuActor);
+		self.InitiateGame = true;
+	end
 
 	if self.InitiateGame then
 		for player, actor in ipairs(self.MenuActor) do
@@ -649,6 +672,12 @@ function menu:MenuLogic(screen, player)
 					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
 				end
 			end
+
+			if i == 4 then
+				if self.LockedIn[player] == true then
+					PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -35), "LOCKED IN!!", false, 1);
+				end
+			end
 		end
 
 		local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
@@ -1025,14 +1054,7 @@ function menu:BuildMenu(player)
 					TooltipPos = Vector(-15, 25),
 					Width = -90,
 					OnPress = function()
-						for i, actor in ipairs(self.MenuActor) do
-							actor.PinStrength = 0;
-							actor:GetController().InputMode = Controller.CIM_AI;
-							actor.AIMode = Actor.AIMODE_GOTO;
-							actor:AddAISceneWaypoint(SceneMan:MovePointToGround(Vector(2000, 0), 0, 0));
-						end
-						self.Activity:SendMessage("InitiateGame", self.MenuActor);
-						self.InitiateGame = true;
+						self.LockedIn[player] = not self.LockedIn[player];
 					end
 				},
 			}
