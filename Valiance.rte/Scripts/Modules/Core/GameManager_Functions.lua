@@ -8,7 +8,7 @@ function DuelGamemode:HandleMessage(message, object)
 			self.playerActors[i] = {
 				PresetName = actor:GetModuleAndPresetName(),
 				Primary = actor.EquippedItem:GetModuleAndPresetName(),
-				OffHand = actor.EquippedBGItem and actor.EquippedBGItem:GetModuleAndPresetName() or nil
+				OffHand = actor.EquippedBGItem ~= nil and actor.EquippedBGItem:GetModuleAndPresetName() or nil
 			};
 		end
 	end
