@@ -4,7 +4,7 @@ function HUD:Initialize(activity)
 	self.Activity = activity;
 
 	self.CharWidth = {
-		["white"] = {
+		["White"] = {
 			[" "] = 8, ["!"] = 8, ["#"] = 16, ["&"] = 14, ["'"] = 8, ["("] = 10,
 			[")"] = 10, [","] = 8, ["."] = 8, ["1"] = 10, [":"] = 8, [";"] = 8,
 			["@"] = 20, ["I"] = 8, ["M"] = 16, ["W"] = 16, ["["] = 10, ["]"] = 10,
@@ -15,7 +15,7 @@ function HUD:Initialize(activity)
 end
 
 --[[---------------------------------------------------------
-	Name: DrawText( Screen, Pos, Text, Color, ... )
+	Name: DrawText( Screen, Pos, Text, Color )
 	Desc: Draw text like you normally do but it's custom
 
 	local example = [[
@@ -27,15 +27,14 @@ end
 	qrstuvwxyz{|}~
 	]]
 ------------------------------------------------------------]]
-function HUD:DrawText(screen, pos, t, col, ...)
+function HUD:DrawText(screen, pos, txt, col)
 	col = col or "White";
-	local str = {...};
 	local x = 0;
 	local y = 0;
 	-- T is for text that has letters together
-	for i = 1, #t do
+	for i = 1, #txt do
 		-- C is for character from text
-		local c = t:sub(i, i);
+		local c = txt:sub(i, i);
 
 		if (c == '\n') then
 			y = y + 15;
@@ -45,7 +44,7 @@ function HUD:DrawText(screen, pos, t, col, ...)
 			x = x + 4 * 12;
 		end
 		-- W is to know how long it is at all
-		local w = self.CharWidth[col] and self.CharWidth[c] or (str[1] or 12);
+		local w = self.CharWidth[col] and self.CharWidth[col][c] or 12;
 		-- "All" the way Down here in the Drawn Primitive Man
 
 		-- P is for position because I hate myself
@@ -56,6 +55,84 @@ function HUD:DrawText(screen, pos, t, col, ...)
 
 		PrimitiveMan:DrawBitmapPrimitive(screen, pos + p, f, 0);
 		x = x + w;
+	end
+end
+
+function HUD:CalculateTextHeight(txt, maxWidth, col, width, height)
+	if (#txt == 0) then
+		return 0;
+	end
+
+	col = col or "White";
+	local w = 0;
+	local lastSpacePos = 0;
+	local h = (height or 20);
+
+	for i = 1, #txt do
+		local c = txt:sub(i, i);
+
+		if (c == '\n') then
+			w = 0;
+			h = h + (height or 20);
+		end
+		if (c == ' ') then
+			lastSpacePos = i;
+		end
+
+		w = w + (self.CharWidth[col] and self.CharWidth[col][c] or (width or 12));
+		if (maxWidth > 0 and w > maxWidth) then
+			if (lastSpacePos > 0) then
+				i = lastSpacePos;
+				lastSpacePos = 0;
+				w = 0;
+				h = h + (height or 20);
+			end
+		end
+	end
+
+	return h;
+end
+
+function HUD:CalculateTextWidth(txt, col, width)
+	col = col or "White";
+	local w = 0;
+	local widestLine = 0;
+
+	for i = 1, #txt do
+		local c = txt:sub(i, i);
+
+		if (c == '\n') then
+			if (w > widestLine) then
+				widestLine = w;
+			end
+			w = 0;
+		end
+
+		w = w + (self.CharWidth[col] and self.CharWidth[col][c] or (width or 12));
+	end
+	if (w > widestLine) then
+		widestLine = w;
+	end
+	
+	return widestLine;
+end
+
+function HUD:DrawAlignedText(screen, x, y, txt, col, maxWidth)
+	local textLine = txt;
+	local lineStartPos = 0;
+	local lineEndPos = 0;
+	local lineWidth = 0;
+	local yLine = y;
+	yLine = yLine - (self:CalculateTextHeight(txt, maxWidth, col) / 2);
+
+	while lineStartPos <= #txt do
+		lineEndPos = string.find(txt, '\n', lineStartPos) or (#txt + 1);
+		textLine = string.sub(txt, lineStartPos, lineEndPos - 1);
+		lineWidth = self:CalculateTextWidth(textLine);
+		lineStartPos = lineEndPos + 1;
+		if (yLine + 12) >= 0 then
+			self:DrawText(screen, Vector(x - lineWidth / 2, yLine), textLine, col);
+		end
 	end
 end
 
