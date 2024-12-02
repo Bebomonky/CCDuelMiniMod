@@ -11,9 +11,18 @@ function level:Create(data)
 
 	if data.Gamemode == "campaign" or data.Gamemode == "challenge" then
 		self.CPUSpawned = {};
-		local i = data:CreateCPU("Valiance.rte/Crusader",
-		Vector(2026.09, 501.118), "Longsword");
-		self.CPUSpawned[i] = false;
+		for preset, enemyTable in pairs(data.Map.Enemies) do
+			for i = 1, #enemyTable do
+				local info = enemyTable[i];
+				data:CreateCPU(preset,
+				info[1], -- pos
+				info[2], -- isHFlipped
+				info[3], -- skill
+				info[4], -- primary
+				info[5]); -- offHand
+				self.CPUSpawned[i] = false;
+			end
+		end
 	end
 
 	self.SpawnTimer = Timer();
@@ -49,9 +58,13 @@ end
 	Updates: Constantly
 ------------------------------------------------------------]]
 function level:OnRoundSetup(data)
-	if self.CPUSpawned[1] == false and data.IntroStage == 2 then
-		data:SpawnCPU(1);
-		self.CPUSpawned[1] = true;
+	if data.Gamemode == "campaign" or data.Gamemode == "challenge" then
+		if data.IntroStage == 2 then
+			if not self.CPUSpawned[1] then
+				data:SpawnCPU(1);
+				self.CPUSpawned[1] = true;
+			end
+		end
 	end
 end
 

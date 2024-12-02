@@ -37,19 +37,19 @@ function menu:InitializeTables()
 	self.MenuActor = {}; -- The actor represeting the player
 
 	-- Character creation
-	self.Warrior = {}; -- Playable actors
-	self.PrimaryWeapon = {}; -- i.e. Swords
-	self.OffhandWeapon = {}; -- i.e. Shields
+	self.Warriors = {}; -- Playable actors
+	self.PrimaryWeapons = {}; -- i.e. Swords
+	self.OffhandWeapons = {}; -- i.e. Shields
 
 	-- Keep track of the selected item
-	self.SelectedWarrior = {};
-	self.SelectedPrimaryWeapon = {};
-	self.SelectedOffhandWeapon = {};
+	self.SelectedWarriors = {};
+	self.SelectedPrimaryWeapons = {};
+	self.SelectedOffhandWeapons = {};
 
 	-- Text to display the selected item
-	self.WarriorText = {};
-	self.PrimaryWeaponText = {};
-	self.OffhandWeaponText = {};
+	self.WarriorsText = {};
+	self.PrimaryWeaponsText = {};
+	self.OffhandWeaponsText = {};
 
 	-- To check if everyone is ready
 	self.LockedIn = {};
@@ -90,7 +90,7 @@ function menu:Load()
 	self.FadeOutTimer:SetSimTimeLimitMS(1000);
 
 	-- Will contain the table of the map
-	self.MapToLoad = nil;
+	self.MapToLoad = {};
 	self.Gamemode = "";
 
 	local sceneHeightAdd = self.PlayerCount > 1 and 120 or 0;
@@ -124,54 +124,19 @@ function menu:Load()
 			self.LockedIn[player] = false;
 
 			-- Character creation
-			self.Warrior[player] = {
-				Name = {
-					self.BASE_PATH .. "Crusader"
-				},
-				Icon = {}
-			};
+			self.Warriors[player] = table.Copy(ValianceMasterList.Warriors);
 
-			self.PrimaryWeapon[player] = {
-				Name = {
-					self.BASE_PATH .. "Longsword"
-				},
-				Icon = {}
-			};
+			self.PrimaryWeapons[player] = table.Copy(ValianceMasterList.PrimaryWeapons);
 
-			self.OffhandWeapon[player] = {
-				Name = {
-					"Base.rte/Riot Shield"
-				},
-				Icon = {}
-			};
+			self.OffhandWeapons[player] = table.Copy(ValianceMasterList.OffHandWeapons);
 
-			for i, name in ipairs(self.Warrior[player].Name) do
-				local actor = CreateAHuman(name);
-				actor = ToAHuman(actor);
-				local attachable = CreateAttachable(self.BASE_PATH .. actor.Head.PresetName);
-				table.insert(self.Warrior[player].Icon, attachable);
-				actor = nil;
-			end
+			self.SelectedWarriors[player] = 0;
+			self.SelectedPrimaryWeapons[player] = 0;
+			self.SelectedOffhandWeapons[player] = 0;
 
-			for i, name in ipairs(self.PrimaryWeapon[player].Name) do
-				local device = CreateHDFirearm(name);
-				table.insert(self.PrimaryWeapon[player].Icon, device);
-				device = nil;
-			end
-
-			for i, name in ipairs(self.OffhandWeapon[player].Name) do
-				local device = CreateHeldDevice(name);
-				table.insert(self.OffhandWeapon[player].Icon, device);
-				device = nil;
-			end
-
-			self.SelectedWarrior[player] = 0;
-			self.SelectedPrimaryWeapon[player] = 0;
-			self.SelectedOffhandWeapon[player] = 0;
-
-			self.WarriorText[player] = { self.Warrior[player].Name[self.SelectedWarrior[player] + 1] };
-			self.PrimaryWeaponText[player] = { self.PrimaryWeapon[player].Name[self.SelectedPrimaryWeapon[player] + 1] };
-			self.OffhandWeaponText[player] = { self.OffhandWeapon[player].Name[self.SelectedOffhandWeapon[player] + 1] };
+			self.WarriorsText[player] = { self.Warriors[player][self.SelectedWarriors[player] + 1].DisplayName };
+			self.PrimaryWeaponsText[player] = { self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].DisplayName };
+			self.OffhandWeaponsText[player] = { self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].DisplayName };
 
 			-- Menu
 			-- Center Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5;
@@ -242,7 +207,9 @@ function menu:Load()
 			};
 
 			-- Create the actor so that all we do is remove and add them back
-			local actor = CreateAHuman(self.BASE_PATH .. "Crusader");
+			local presetName = self.Warriors[player][self.SelectedWarriors[player] + 1].PresetName;
+			local techName = self.Warriors[player][self.SelectedWarriors[player] + 1].TechName;
+			local actor = CreateAHuman(presetName, techName);
 			actor.Pos = Vector((player * 30) + 1600, 1190);
 			actor.Team = 0;
 			actor.HUDVisible = false;
@@ -250,7 +217,8 @@ function menu:Load()
 			actor.PinStrength = 1000;
 			actor:GetController().InputMode = Controller.CIM_DISABLED;
 			table.insert(self.MenuActor, actor);
-
+			self:ReplacePrimary(player);
+			self:ReplaceOffHand(player);
 		else
 			CameraMan:SetScrollTarget(Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5, 1, player);
 		end
@@ -503,27 +471,6 @@ function menu:MenuLogic(screen, player)
 				end
 			end
 
-			if previousMenuCurrent == self.MenuData[player].LevelInfo then
-				if i == 1 then
-					local icon = self.Warrior[player].Icon[self.SelectedWarrior[player] + 1];
-					if icon then
-						PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
-					end
-				end
-				if i == 2 then
-					local icon = self.PrimaryWeapon[player].Icon[self.SelectedPrimaryWeapon[player] + 1];
-					if icon then
-						PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
-					end
-				end
-				if i == 3 then
-					local icon = self.OffhandWeapon[player].Icon[self.SelectedOffhandWeapon[player] + 1];
-					if icon then
-						PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
-					end
-				end
-			end
-
 			local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
 			PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 		end
@@ -636,22 +583,22 @@ function menu:MenuLogic(screen, player)
 
 		if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
 			if selected then
-				if i == 1 and #self.Warrior[player].Name > 1 then
-					if self.SelectedWarrior[player] == 0 then
+				if i == 1 and #self.Warriors[player] > 1 then
+					if self.SelectedWarriors[player] == 0 then
 						if button.MultiSelect.DownArrow.Visible ~= true then
 							button.MultiSelect.UpArrow.Visible = false;
 							button.MultiSelect.DownArrow.Visible = true;
 						end
 					end
-				elseif i == 2 and #self.PrimaryWeapon[player].Name > 1 then
-					if self.SelectedPrimaryWeapon[player] == 0 then
+				elseif i == 2 and #self.PrimaryWeapons[player] > 1 then
+					if self.SelectedPrimaryWeapons[player] == 0 then
 						if button.MultiSelect.DownArrow.Visible ~= true then
 							button.MultiSelect.UpArrow.Visible = false;
 							button.MultiSelect.DownArrow.Visible = true;
 						end
 					end
-				elseif i == 3 and #self.OffhandWeapon[player].Name > 1 then
-					if self.SelectedOffhandWeapon[player] == 0 then
+				elseif i == 3 and #self.OffhandWeapons[player] > 1 then
+					if self.SelectedOffhandWeapons[player] == 0 then
 						if button.MultiSelect.DownArrow.Visible ~= true then
 							button.MultiSelect.UpArrow.Visible = false;
 							button.MultiSelect.DownArrow.Visible = true;
@@ -661,27 +608,29 @@ function menu:MenuLogic(screen, player)
 			end
 
 			if i == 1 then
-				local icon = self.Warrior[player].Icon[self.SelectedWarrior[player] + 1];
+				local icon = self.Warriors[player][self.SelectedWarriors[player] + 1].IconPath;
 				if icon then
-					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
+					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
 				end
 			end
 			if i == 2 then
-				local icon = self.PrimaryWeapon[player].Icon[self.SelectedPrimaryWeapon[player] + 1];
+				local icon = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].IconPath;
 				if icon then
-					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
+					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
 				end
 			end
 			if i == 3 then
-				local icon = self.OffhandWeapon[player].Icon[self.SelectedOffhandWeapon[player] + 1];
+				local icon = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].IconPath;
 				if icon then
-					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0, 0);
+					PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
 				end
 			end
 
 			if i == 4 then
 				if self.LockedIn[player] == true then
-					PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -35), "LOCKED IN!!", false, 1);
+					if self.PlayerCount > 1 then
+						PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -35), "LOCKED IN!!", false, 1);
+					end
 				end
 			end
 		end
@@ -693,14 +642,16 @@ function menu:MenuLogic(screen, player)
 			if button.TooltipPos then buttonPos = buttonPos + button.TooltipPos; end
 			if button.Hint then
 				local hint = type(button.Hint) == "table" and button.Hint[1] or button.Hint;
-				if type(hint) == "table" then hint = ""; end;
 				local w, h = FrameMan:CalculateTextWidth(hint, true), FrameMan:CalculateTextHeight(hint, 0, true);
 				selectedButton = {buttonPos, buttonWidth, hint, true, w + 5, h + 5};
 			elseif button.BigHint then
 				local hint = type(button.BigHint) == "table" and button.BigHint[1] or button.BigHint;
-				if type(hint) == "table" then hint = ""; end;
 				local w, h = FrameMan:CalculateTextWidth(hint, false), FrameMan:CalculateTextHeight(hint, 0, false);
 				selectedButton = {buttonPos, buttonWidth, hint, false, w + 5, h};
+			end
+
+			if button.Update then
+				button.Update();
 			end
 		end
 	end
@@ -734,15 +685,19 @@ function menu:MenuLogic(screen, player)
 		end
 	end
 
-	-- If it exists draw them regardless, but have precautions!
-	if existsInHistory then
-		if self.MapToLoad ~= nil then
-			self.HUD:DrawText(screen, self.MenuPos[player] + Vector(608, -30), self.MapToLoad.DisplayName, "White");
-		end
-	else
-		-- Of course we have to check if we are in that specific menu
-		if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
-			self.HUD:DrawText(screen, self.MenuPos[player] + Vector(608, -30), self.MapToLoad.DisplayName, "White");
+	if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
+		local pos = self.MenuPos[player] + self.MenuCurrent[player].Offset - Vector(195, 90);
+		local textWidth = self.HUD:CalculateTextWidth(self.MapToLoad.DisplayName, "White");
+		self.HUD:DrawText(screen, pos, self.MapToLoad.DisplayName, "White");
+		PrimitiveMan:DrawTextPrimitive(screen, pos + Vector(70, 20), self.MapToLoad.Description, true, 1);
+
+		local pos2 = pos + Vector(200, 15);
+		PrimitiveMan:DrawTextPrimitive(screen, pos2, "FOES", false, 1);
+
+		for preset, enemyTable in pairs(self.MapToLoad.Enemies) do
+			local count = #enemyTable;
+			local name = preset:gsub(".+/", "");
+			PrimitiveMan:DrawTextPrimitive(screen, pos2 + Vector(0, 12), count .. "x " .. name, true, 1);
 		end
 	end
 
@@ -769,7 +724,9 @@ function menu:ReplaceActor(player)
 	MovableMan:RemoveActor(self.MenuActor[player + 1]);
 	lastActor = ToAHuman(lastActor);
 
-	local actor = CreateAHuman(self.WarriorText[player][1]);
+	local presetName = self.Warriors[player][self.SelectedWarriors[player] + 1].PresetName;
+	local techName = self.Warriors[player][self.SelectedWarriors[player] + 1].TechName;
+	local actor = CreateAHuman(presetName, techName);
 	actor.Pos = lastActor.Pos;
 	actor.Team = lastActor.Team;
 	actor.HUDVisible = lastActor.HUDVisible;
@@ -777,10 +734,49 @@ function menu:ReplaceActor(player)
 	actor.PinStrength = lastActor.PinStrength;
 	actor:GetController().InputMode = Controller.CIM_DISABLED;
 
+	if lastActor.EquippedItem then
+		actor:AddInventoryItem(CreateHDFirearm(lastActor.EquippedItem:GetModuleAndPresetName()));
+	end
+	if lastActor.EquippedBGItem then
+		actor:AddInventoryItem(CreateHeldDevice(lastActor.EquippedBGItem:GetModuleAndPresetName()));
+	end
+
+	self.WarriorsText[player][1] = self.Warriors[player][self.SelectedWarriors[player] + 1].DisplayName;
+
 	self.MenuActor[player + 1] = actor;
 	MovableMan:AddActor(self.MenuActor[player + 1]);
+end
 
-	return lastActor;
+function menu:ReplacePrimary(player)
+	local presetName = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].PresetName;
+	local techName = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].TechName;
+	local newPrimary = CreateHDFirearm(presetName, techName);
+
+	self.PrimaryWeaponsText[player][1] = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].DisplayName;
+
+	local actor = self.MenuActor[player + 1];
+	actor = ToAHuman(actor);
+	if actor.EquippedItem then
+		actor.EquippedItem:RemoveFromParent();
+	end
+	actor:AddInventoryItem(newPrimary);
+	actor:EquipFirearm(true);
+end
+
+function menu:ReplaceOffHand(player)
+	local presetName = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].PresetName;
+	local techName = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].TechName;
+	local newOffHand = CreateHeldDevice(presetName, techName);
+
+	self.OffhandWeaponsText[player][1] = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].DisplayName;
+
+	local actor = self.MenuActor[player + 1];
+	actor = ToAHuman(actor);
+	if actor.EquippedBGItem then
+		actor.EquippedBGItem:RemoveFromParent();
+	end
+	actor:AddInventoryItem(newOffHand);
+	actor:EquipShieldInBGArm();
 end
 
 function menu:BuildMenu(player)
@@ -837,7 +833,7 @@ function menu:BuildMenu(player)
 					Text = "Warrior",
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
-					Hint = self.WarriorText[player],
+					Hint = self.WarriorsText[player],
 					TooltipPos = Vector(-15, 25),
 					MultiSelect = {
 						UpArrow = {
@@ -850,40 +846,29 @@ function menu:BuildMenu(player)
 						}
 					},
 					UpPress = function()
-						local nameList = self.Warrior[player].Name;
-						self.SelectedWarrior[player] = self.SelectedWarrior[player] + 1;
-						if self.SelectedWarrior[player] >= #nameList then
-							self.SelectedWarrior[player] = 0;
+						self.SelectedWarriors[player] = self.SelectedWarriors[player] + 1;
+						if self.SelectedWarriors[player] >= #self.Warriors[player] then
+							self.SelectedWarriors[player] = 0;
 						end
-						self.WarriorText[player][1] = nameList[self.SelectedWarrior[player] + 1]:gsub(".+/", "");
 
-						local lastActor = self:ReplaceActor(player);
-						self.MenuActor[player + 1]:AddInventoryItem(CreateHDFirearm(lastActor.EquippedItem:GetModuleAndPresetName()));
-						if lastActor.EquippedBGItem then
-							self.MenuActor[player + 1]:AddInventoryItem(CreateHeldDevice(lastActor.EquippedBGItem:GetModuleAndPresetName()));
-						end
+						self:ReplaceActor(player);
 					end,
 					DownPress = function()
-						local nameList = self.Warrior[player].Name;
-						self.SelectedWarrior[player] = self.SelectedWarrior[player] - 1;
-						if self.SelectedWarrior[player] < 0 then
-							self.SelectedWarrior[player] = #nameList - 1;
+						self.SelectedWarriors[player] = self.SelectedWarriors[player] - 1;
+						if self.SelectedWarriors[player] < 0 then
+							self.SelectedWarriors[player] = #self.Warriors[player] - 1;
 						end
-						self.WarriorText[player][1] = nameList[self.SelectedWarrior[player] + 1]:gsub(".+/", "");
 
-						local lastActor = self:ReplaceActor(player);
-						self.MenuActor[player + 1]:AddInventoryItem(CreateHDFirearm(lastActor.EquippedItem:GetModuleAndPresetName()));
-						if lastActor.EquippedBGItem then
-							self.MenuActor[player + 1]:AddInventoryItem(CreateHeldDevice(lastActor.EquippedBGItem:GetModuleAndPresetName()));
-						end
+						self:ReplaceActor(player);
 					end,
 					LeftPress = function()
-						if player == self.GameNav then
-							-- We need to readd the removed actor so that we can add them back properly
-							for i, actor in ipairs(self.MenuActor) do
-								self.MenuActor[i] = MovableMan:RemoveActor(actor);
+						for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+							if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+								self.LockedIn[player] = false;
 							end
-							self:MenuOnMenuChange(player, "LevelSelect", 1);
+						end
+						if player == self.GameNav then
+							self:MenuOnMenuChange(player, "LevelSelect");
 							self:MenuOnMenuChange_OtherPlayers("Main");
 						end
 					end
@@ -892,7 +877,7 @@ function menu:BuildMenu(player)
 					Text = "Weapon",
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
-					Hint = self.PrimaryWeaponText[player],
+					Hint = self.PrimaryWeaponsText[player],
 					TooltipPos = Vector(-15, 25),
 					MultiSelect = {
 						UpArrow = {
@@ -905,45 +890,27 @@ function menu:BuildMenu(player)
 						}
 					},
 					UpPress = function()
-						local primaryList = self.PrimaryWeapon[player].Name;
-						self.SelectedPrimaryWeapon[player] = self.SelectedPrimaryWeapon[player] + 1;
-						if self.SelectedPrimaryWeapon[player] >= #primaryList then
-							self.SelectedPrimaryWeapon[player] = 0;
+						self.SelectedPrimaryWeapons[player] = self.SelectedPrimaryWeapons[player] + 1;
+						if self.SelectedPrimaryWeapons[player] >= #self.PrimaryWeapons[player] then
+							self.SelectedPrimaryWeapons[player] = 0;
 						end
 
-						local primaryName = primaryList[self.SelectedPrimaryWeapon[player] + 1]
-						local newPrimary = CreateHDFirearm(primaryName);
-						self.PrimaryWeaponText[player][1] = primaryName:gsub(".+/", "");
-
-						local actor = self.MenuActor[player + 1];
-						actor = ToAHuman(actor);
-						actor.EquippedItem:RemoveFromParent();
-						actor:AddInventoryItem(newPrimary);
-						actor:EquipFirearm(true);
+						self:ReplacePrimary(player);
 					end,
 					DownPress = function()
-						local primaryList = self.PrimaryWeapon[player].Name;
-						self.SelectedPrimaryWeapon[player] = self.SelectedPrimaryWeapon[player] - 1;
-						if self.SelectedPrimaryWeapon[player] < 0 then
-							self.SelectedPrimaryWeapon[player] = #primaryList - 1;
+						self.SelectedPrimaryWeapons[player] = self.SelectedPrimaryWeapons[player] - 1;
+						if self.SelectedPrimaryWeapons[player] < 0 then
+							self.SelectedPrimaryWeapons[player] = #self.PrimaryWeapons[player] - 1;
 						end
 
-						local primaryName = primaryList[self.SelectedPrimaryWeapon[player] + 1];
-						local newPrimary = CreateHDFirearm(primaryName);
-						self.PrimaryWeaponText[player][1] = primaryName:gsub(".+/", "");
-
-						local actor = self.MenuActor[player + 1];
-						actor = ToAHuman(actor);
-						actor.EquippedItem:RemoveFromParent();
-						actor:AddInventoryItem(newPrimary);
-						actor:EquipFirearm(true);
+						self:ReplacePrimary(player);
 					end
 				},
 				{
 					Text = "Shield",
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
-					Hint = self.OffhandWeaponText[player],
+					Hint = self.OffhandWeaponsText[player],
 					TooltipPos = Vector(-15, 25),
 					MultiSelect = {
 						UpArrow = {
@@ -956,38 +923,20 @@ function menu:BuildMenu(player)
 						}
 					},
 					UpPress = function()
-						local offHandList = self.OffhandWeapon[player].Name;
-						self.SelectedOffhandWeapon[player] = self.SelectedOffhandWeapon[player] + 1;
-						if self.SelectedOffhandWeapon[player] >= #offHandList then
-							self.SelectedOffhandWeapon[player] = 0;
+						self.SelectedOffhandWeapons[player] = self.SelectedOffhandWeapons[player] + 1;
+						if self.SelectedOffhandWeapons[player] >= #self.OffhandWeapons[player] then
+							self.SelectedOffhandWeapons[player] = 0;
 						end
 
-						local offHandName = offHandList[self.SelectedOffhandWeapon[player] + 1]
-						local newOffHand = CreateHeldDevice(offHandName);
-						self.OffhandWeaponText[player][1] = offHandName:gsub(".+/", "");
-
-						local actor = self.MenuActor[player + 1];
-						actor = ToAHuman(actor);
-						actor.EquippedBGItem:RemoveFromParent();
-						actor:AddInventoryItem(newOffHand);
-						actor:EquipShieldInBGArm();
+						self:ReplaceOffHand(player);
 					end,
 					DownPress = function()
-						local offHandList = self.OffhandWeapon[player].Name;
-						self.SelectedOffhandWeapon[player] = self.SelectedOffhandWeapon[player] - 1;
-						if self.SelectedOffhandWeapon[player] < 0 then
-							self.SelectedOffhandWeapon[player] = #offHandList - 1;
+						self.SelectedOffhandWeapons[player] = self.SelectedOffhandWeapons[player] - 1;
+						if self.SelectedOffhandWeapons[player] < 0 then
+							self.SelectedOffhandWeapons[player] = #self.OffhandWeapons[player] - 1;
 						end
 
-						local offHandName = offHandList[self.SelectedOffhandWeapon[player] + 1];
-						local newOffHand = CreateHeldDevice(offHandName);
-						self.OffhandWeaponText[player][1] = offHandName:gsub(".+/", "");
-
-						local actor = self.MenuActor[player + 1];
-						actor = ToAHuman(actor);
-						actor.EquippedBGItem:RemoveFromParent();
-						actor:AddInventoryItem(newOffHand);
-						actor:EquipShieldInBGArm();
+						self:ReplaceOffHand(player);
 					end
 				},
 				{
@@ -1048,6 +997,12 @@ function menu:BuildMenu(player)
 					end,
 					RightPress = function()
 						self.Gamemode = "campaign";
+
+						for i, actor in ipairs(self.MenuActor) do
+							MovableMan:AddActor(actor);
+							actor = ToAHuman(actor);
+						end
+
 						self:MenuOnMenuChange(player, "LevelSelect", 1);
 					end
 				},
@@ -1088,8 +1043,7 @@ function menu:BuildMenu(player)
 			Buttons = {}
 		};
 
-		local levels = {};
-		table.Add(levels, self.Maps); -- This copies all the values from maps, and inserts them
+		local levels = table.Copy(ValianceMasterList.Maps);
 		for i = 1, #levels do
 			local level = levels[i];
 			local button = {
@@ -1097,7 +1051,6 @@ function menu:BuildMenu(player)
 				IsLevel = true,
 				Preview = level.Preview,
 				Requirements = true,
-				Hint = "Level Description",
 				TooltipPos = Vector(-5, 25),
 				MultiSelect = {
 					UpArrow = {
@@ -1112,27 +1065,15 @@ function menu:BuildMenu(player)
 				LeftPress = function()
 					self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].OriginalOffsetY;
 					self.MenuCurrent[player].SelectedIndex = 0;
+
+					-- We need to readd the removed actor so that we can add them back properly
+					for i, actor in ipairs(self.MenuActor) do
+						self.MenuActor[i] = MovableMan:RemoveActor(actor);
+					end
+
 					self:MenuOnMenuChange(player, "Gamemodes");
 				end,
 				RightPress = function()
-					for i, actor in ipairs(self.MenuActor) do
-						MovableMan:AddActor(actor);
-						actor = ToAHuman(actor);
-						if actor.EquippedItem == nil then
-							actor:AddInventoryItem(CreateHDFirearm(self.PrimaryWeaponText[player][1]));
-						elseif actor.EquippedItem.PresetName ~= self.PrimaryWeaponText[player][1] then
-							actor:RemoveInventoryItemAtIndex(0);
-							actor:AddInventoryItem(CreateHDFirearm(self.PrimaryWeaponText[player][1]));
-						end
-
-						if actor.EquippedBGItem == nil then
-							actor:AddInventoryItem(CreateHeldDevice(self.OffhandWeaponText[player][1]));
-						elseif actor.EquippedBGItem.PresetName ~= self.OffhandWeaponText[player][1] then
-							actor:RemoveInventoryItemAtIndex(1);
-							actor:AddInventoryItem(CreateHeldDevice(self.OffhandWeaponText[player][1]));
-						end
-					end
-
 					self.MapToLoad = level;
 					self.MenuCurrent[player].SelectedIndex = i - 1;
 					self:MenuOnMenuChange(player, "LevelInfo", 1);
@@ -1151,26 +1092,112 @@ function menu:BuildMenu(player)
 					else
 						self.MenuCurrent[player].Offset.Y = self.MenuCurrent[player].Offset.Y - self.MenuCurrent[player].ShiftDistance;
 					end
+				end,
+				Update = function()
+					local levelInfo = self.MenuData[player].LevelInfo;
+					local screen = self.Activity:ScreenOfPlayer(player);
+
+					local pos = self.MenuPos[player] + levelInfo.Offset - Vector(195, 90);
+					local textWidth = self.HUD:CalculateTextWidth(level.DisplayName, "White");
+					self.HUD:DrawText(screen, pos, level.DisplayName, "White");
+					PrimitiveMan:DrawTextPrimitive(screen, pos + Vector(70, 20), level.Description, true, 1);
+
+					local pos2 = pos + Vector(200, 15);
+					PrimitiveMan:DrawTextPrimitive(screen, pos2, "FOES", false, 1);
+
+					for preset, enemyTable in pairs(level.Enemies) do
+						local count = #enemyTable;
+						local name = preset:gsub(".+/", "");
+						PrimitiveMan:DrawTextPrimitive(screen, pos2 + Vector(0, 12), count .. "x " .. name, true, 1);
+					end
+
+					for i, button in ipairs(levelInfo.Buttons) do
+						local buttonWidth = 0;
+						local buttonHeight = 0;
+						local buttonPos = Vector();
+
+						if button.MiniButton then
+
+							buttonWidth = 39;
+							buttonHeight = 28.9;
+							buttonPos = self.MenuPos[player] + levelInfo.Offset + Vector(-90, levelInfo.PerRowPosY or 40);
+
+						else
+							buttonWidth = 25 + 6 * 20;
+							buttonHeight = 28.9;
+							buttonPos = self.MenuPos[player] + levelInfo.Offset;
+						end
+
+						if button.Width then buttonWidth = buttonWidth + button.Width; end
+						if button.Height then buttonHeight = buttonHeight + button.Height; end
+						if button.Pos then buttonPos = buttonPos + button.Pos; end
+
+						local dist = levelInfo.Dist or nil;
+
+						if levelInfo.Mode == "Vertical" then
+
+							buttonPos = buttonPos + Vector(
+							(dist and dist.X or 0),
+							(buttonHeight + (dist and dist.Y or 20)) * (i - 1)
+							);
+
+						elseif levelInfo.Mode == "Horizontal" then
+
+							buttonPos = buttonPos + Vector((buttonWidth * 1.25 + 20) * ((i - #levelInfo.Buttons * 0.5) - 0.5), 0);
+
+						elseif levelInfo.Mode == "Rows" then
+
+							local perRow = levelInfo.PerRow;
+							local row = math.floor((i - 1) / perRow);
+							local j = ((i - 1) % perRow) - (levelInfo.PerRowPosX or 0.5);
+
+							buttonPos = buttonPos + Vector(
+							((dist and dist.X or buttonWidth) * 1.25 + 20) * j,
+							(buttonHeight + 20) * row + (dist and dist.Y or 0)
+							);
+						end
+
+						local design = 1;
+
+						if button.Requirements ~= nil then
+							if button.Requirements == false then
+								design = 3;
+							end
+						end
+
+						self:MenuDrawBox(player,
+						buttonPos + Vector(buttonWidth * -0.5, buttonHeight * -0.5),
+						buttonPos + Vector(buttonWidth * 0.5, buttonHeight * 0.5),
+						selected,
+						design,
+						button);
+
+						if i == 1 then
+							local icon = self.Warriors[player][self.SelectedWarriors[player] + 1].IconPath;
+							if icon then
+								PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
+							end
+						end
+						if i == 2 then
+							local icon = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].IconPath;
+							if icon then
+								PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
+							end
+						end
+						if i == 3 then
+							local icon = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].IconPath;
+							if icon then
+								PrimitiveMan:DrawBitmapPrimitive(screen, buttonPos, icon, 0);
+							end
+						end
+
+						local buttonText = type(button.Text) == "table" and button.Text[1] or button.Text;
+						PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
+					end
 				end
 			};
 			
 			table.insert(data.LevelSelect.Buttons, button);
-		end
-	end
-
-	for name, menu in pairs(data) do
-		if name == "LevelInfo" then
-			for i, button in ipairs(menu.Buttons) do
-				if i == 1 then
-					menu.Buttons[i].Hint[1] = menu.Buttons[i].Hint[1]:gsub(".+/", "");
-				end
-				if i == 2 then
-					menu.Buttons[i].Hint[1] = menu.Buttons[i].Hint[1]:gsub(".+/", "");
-				end
-				if i == 3 then
-					menu.Buttons[i].Hint[1] = menu.Buttons[i].Hint[1]:gsub(".+/", "");
-				end
-			end
 		end
 	end
 
@@ -1319,8 +1346,8 @@ function menu:MenuOnMenuChange(player, newMenu, history)
 	end
 
 	if newMenu == "Main" then
-		self.Gamemode = nil;
-		self.MapToLoad = nil;
+		self.Gamemode = "";
+		self.MapToLoad = {};
 		self.MenuHistory[player] = {};
 		self.MenuHistoryExists[player] = {};
 	elseif newMenu == "LevelInfo" then

@@ -16,8 +16,6 @@ function gameplay:Create(map, level, gamemode)
 
 	-- We do important checks to see if we can even play,
 	local checks = {
-		["Create()"] = self.Level.Create ~= nil,
-		["Update()"] = self.Level.Update ~= nil,
 		["PlayerSpawns()"] = self.Level.PlayerSpawns ~= nil,
 	};
 
@@ -30,32 +28,37 @@ function gameplay:Create(map, level, gamemode)
 		end
 	end
 
-	if not passed then
-		ExtensionMan.print_notice("loading failed", "Your level is missing some propertys");
-
-		for name, check in pairs(checks) do
-			if check == false then
-				ExtensionMan.print_warn(name);
-			end
-		end
-		
+	local function errorState()
 		MusicMan:PlayDynamicSong("Generic Ambient Music");
 		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 			if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
 				self.Activity:SetViewState(Activity.OBSERVE, player);
 			end
 		end
+	end
+
+	if not passed then
+		ExtensionMan.print_notice("gameplay", "Your level is missing some propertys");
+
+		for name, check in pairs(checks) do
+			if check == false then
+				ExtensionMan.print_warn(name);
+			end
+		end
+
+		errorState();
 		return;
 	end
+
+	ExtensionMan.print_notice("gameplay", "Setting up Data");
 
 	-- This is for the levels to use, since levels only need certain amount of data any way
 	self.Data = {}; -- Levels use this for read / doing stuff
 	self.Map = map;
-	ExtensionMan.print_notice("loading", self.Map.DisplayName);
 	self.Data.Map = table.Copy(map); -- We copy it so we don't mess up the original map data
+	ExtensionMan.print_notice("gameplay", "Getting map data: " .. self.Data.Map.DisplayName);
 
 	-- Information for game
-	ExtensionMan.print_notice("Game", "Initializing");
 
 	self.Data.Gamemode = gamemode;
 
@@ -90,15 +93,12 @@ function gameplay:Create(map, level, gamemode)
 
 	self.Data.MatchEnded = false; -- Whether the match has ended.
 
-	self.Data.RoundTime = Timer() -- Time since the match has started.  This way music can be set and AI can be told to stay in place.
-
-	self.Data.CampaignLevel = self.Map.CampaignLevel or false;
-	self.Data.ChallengeLevel = self.Map.ChallengeLevel or false;
+	self.Data.RoundTime = Timer(); -- Time since the match has started.  This way music can be set and AI can be told to stay in place.
 
 	-- During Setup
 	self.Data.RoundSetup = false; -- What happens pre game
 	self.Data.RoundStart = false; -- Whether the round has started.
-	self.Data.SetupTime = Timer() -- Amount of time to setup before starting
+	self.Data.SetupTime = Timer(); -- Amount of time to setup before starting
 	self.Data.SetupTime:SetSimTimeLimitMS(10000);
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
@@ -115,34 +115,34 @@ function gameplay:Create(map, level, gamemode)
 	end
 
 	-- Information per player
-	self.Data.GhostPlayer = {}; -- CreateActor() Camera
 	self.Data.Player = {}; -- AHuman() Current Actor
-	self.Data.NewGameChar = {}; -- AHuman() Respawning
 	self.Data.Spawns = {}; -- Vector() Actor Location
-	self.Data.DisplaySpawns = {}; -- Vector() NEW Actor Location
 	self.Data.IsDead = {}; -- Bool
-	self.Data.RespawnTimer = {}; -- Timer()
-	self.Data.WaitTimer = {}; -- Timer()
-	self.Data.WaitCount = {}; -- Number
 
-	-- This is only for these gamemodes
-	self.Data.IntroSequence = false; -- This is so that we can create a pan event once
 	self.Data.IntroStage = 0; -- 0 Players | 1 CPU | 2 Middle of scene
 
+	self.IntroSequence = false; -- This is so that we can create a pan event once
 	-- Store the amount of actors that are on the winning side
 	self.TeamActors = {};
 
 	--[[---------------------------------------------------------
-		Name: CreateCPU( Preset, Pos, Device )
+		Name: CreateCPU( Preset, Pos, isHFlipped, Skill, Primary, OffHand )
 		Desc: Creates a enemy actor and stores it in CPUPlayer
 			returns the latest index from the table
 	------------------------------------------------------------]]
-	function self.Data:CreateCPU(preset, pos, device)
+	function self.Data:CreateCPU(preset, pos, isHFlipped, skill, primary, offHand)
 
 		local actor = CreateAHuman(preset);
 		actor.Pos = pos;
 		actor.Team = self.CPUTeam;
-		actor:AddInventoryItem(CreateHDFirearm(device));
+		actor.HFlipped = isHFlipped;
+		actor:SetNumberValue("Mordhau_InitMeleeAISkill", skill);
+		if primary then
+			actor:AddInventoryItem(CreateHDFirearm(primary));
+		end
+		if offHand then
+			actor:AddInventoryItem(CreateHeldDevice(offHand));
+		end
 		actor.MissionCritical = true;
 		table.insert(self.CPUPlayer, actor);
 
@@ -162,9 +162,22 @@ function gameplay:Create(map, level, gamemode)
 		return false;
 	end
 
-	ExtensionMan.print_notice("Game", "Creating player spawn points");
+	ExtensionMan.print_done("Gameplay Data");
+
 	-- Setup player positions
+	ExtensionMan.print_notice("gameplay", "Creating player spawn points");
 	self.Level:PlayerSpawns(self.Data);
+
+	if self.Data.Spawns ~= nil and type(self.Data.Spawns) ~= "table" then
+		ExtensionMan.print_warn("Spawns is supposed to be a table!");
+		errorState();
+		return;
+	elseif self.Data.Spawns == nil then
+		ExtensionMan.print_warn("Spawns table is nil");
+		errorState();
+		return;
+	end
+	ExtensionMan.print_done("Level spawn points");
 
 	-- Make a copy since we are going to be modifying it in certain conditions
 	local spawns = table.Copy(self.Data.Spawns);
@@ -194,8 +207,10 @@ function gameplay:Create(map, level, gamemode)
 		end
 	end
 
-	ExtensionMan.print_notice("loading", "Creating the level");
-	self.Level:Create(self.Data);
+	if self.Level.Create then
+		self.Level:Create(self.Data);
+		ExtensionMan.print_notice("gameplay", "Creating the level");
+	end
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
@@ -203,9 +218,9 @@ function gameplay:Create(map, level, gamemode)
 		end
 	end
 
-	ExtensionMan.print_done(self.Map.DisplayName .. " fully loaded!");
+	ExtensionMan.print_done(self.Map.DisplayName .. " setup");
 
-	ExtensionMan.print_notice("Game", "Setting up Round");
+	ExtensionMan.print_notice("gameplay", "Setting up Round");
 
 	--self.Activity:HideHud(true); self.Activity.shouldShowHud = false;
 	self.Activity:HideHud(false); self.Activity.shouldShowHud = true;
@@ -226,13 +241,14 @@ function gameplay:Update()
 			if not self.Data.IntroSequence then
 				local playerPos = self.Data.Player[0].Pos;
 				local cpuPos = self.Data.CPUPlayer[1].Pos;
+				self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_DISABLED;
 				local centerScene = Vector(SceneMan.SceneWidth, SceneMan.SceneHeight) * 0.5;
 
 				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 0", centerScene, 1, 2000, false, true, false, function()
 					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
 							self:SpawnPlayer(self.Data.Player[player]);
-							
+
 							ExtensionMan.print_done("Spawning (Player: " .. player .. ") actor for the first time");
 						end
 					end
@@ -247,6 +263,7 @@ function gameplay:Update()
 				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 2", cpuPos, 1, 2000, false, true, false,
 				function()
 					self.Data.RoundSetup = true;
+					self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_AI;
 					ExtensionMan.print_done("Round setup");
 				end);
 				self.Data.IntroSequence = true;
