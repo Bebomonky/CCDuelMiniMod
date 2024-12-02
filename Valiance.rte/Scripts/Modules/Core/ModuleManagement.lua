@@ -35,8 +35,6 @@ function DuelGamemode:LoadCoreModules(isNewGame)
 	--? This isn't actual game data, this is cache data, it's safe to load this first
 	self.saveLoadSystem:InitData();
 
-	self.maps = self:LoadModule("Data/Maps");
-
 	self.HUDHandler = require("Activities/Utility/HUDHandler");
 	self.HUDHandler:Initialize(self, isNewGame);
 
@@ -45,10 +43,10 @@ function DuelGamemode:LoadCoreModules(isNewGame)
 end
 
 --[[---------------------------------------------------------
-	Name: MenuModules()
-	Desc: Modules for the Menu ONLY
+	Name: MenuModule()
+	Desc: Module for the Menu ONLY
 ------------------------------------------------------------]]
-function DuelGamemode:MenuModules()
+function DuelGamemode:MenuModule()
 	self.menu = self:LoadModule("Menu/Menu.lua");
 	self.menu:Initialize(self);
 end

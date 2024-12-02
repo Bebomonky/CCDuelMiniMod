@@ -1,4 +1,6 @@
 require("Mods.Extensions.ExtensionMan");
+require("ValianceMasterList");
+
 --Core stuff is always first
 dofile("Mods/Valiance.rte/Scripts/Modules/Core/ModuleManagement.lua");
 dofile("Mods/Valiance.rte/Scripts/Modules/Core/GameManager_Functions.lua");
@@ -31,7 +33,7 @@ function DuelGamemode:StartActivity(isNewGame)
 		if not self:IsMenu() then
 			SceneMan:LoadScene(self.menuScene, true, true);
 		end
-		self:MenuModules();
+		self:MenuModule();
 		self:HideHud(true); self.shouldShowHud = false;
 		return;
 	end
