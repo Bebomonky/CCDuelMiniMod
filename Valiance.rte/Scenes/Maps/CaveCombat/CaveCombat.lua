@@ -7,25 +7,23 @@ local level = {};
 	Updates: Once
 ------------------------------------------------------------]]
 function level:Create(data)
-	self.Activity = activity;
+	self.Activity = ActivityMan:GetActivity();
+	self.Activity.Difficulty = GameActivity.NUTSDIFFICULTY;
 
 	if data.Gamemode == "campaign" or data.Gamemode == "challenge" then
-		self.CPUSpawned = {};
 		for preset, enemyTable in pairs(data.Map.Enemies) do
 			for i = 1, #enemyTable do
 				local info = enemyTable[i];
 				data:CreateCPU(preset,
-				info[1], -- pos
-				info[2], -- isHFlipped
-				info[3], -- skill
-				info[4], -- primary
-				info[5]); -- offHand
-				self.CPUSpawned[i] = false;
+				info.Pos,
+				info.IsHFlipped,
+				info.Primary,
+				info.OffHand,
+				info.Skill,
+				info.MaxHealth);
 			end
 		end
 	end
-
-	self.SpawnTimer = Timer();
 end
 
 --[[---------------------------------------------------------
@@ -58,14 +56,6 @@ end
 	Updates: Constantly
 ------------------------------------------------------------]]
 function level:OnRoundSetup(data)
-	if data.Gamemode == "campaign" or data.Gamemode == "challenge" then
-		if data.IntroStage == 2 then
-			if not self.CPUSpawned[1] then
-				data:SpawnCPU(1);
-				self.CPUSpawned[1] = true;
-			end
-		end
-	end
 end
 
 --[[---------------------------------------------------------

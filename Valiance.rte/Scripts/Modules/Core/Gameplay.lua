@@ -83,6 +83,7 @@ function gameplay:Create(map, level, gamemode)
 
 	self.Data.CPUTeam = self.Activity.CPUTeam;
 	self.Data.CPUPlayer = {}; -- AHuman() Stores the amount of CPU actors for the game
+	self.Data.CPUIsDead = {}; -- bool See if the CPU is truely dead
 	self.Data.CPUCount = 0; -- This keeps track based on CPUPlayers that are existing / alive
 	self.Data.CPUAllowed = false; -- Modified by gamemode
 
@@ -126,29 +127,44 @@ function gameplay:Create(map, level, gamemode)
 	self.TeamActors = {};
 
 	--[[---------------------------------------------------------
-		Name: CreateCPU( Preset, Pos, isHFlipped, Skill, Primary, OffHand )
+		Name: CreateCPU( Preset, Pos, isHFlipped, Primary, OffHand, Skill, MaxHealth )
 		Desc: Creates a enemy actor and stores it in CPUPlayer
 			returns the latest index from the table
 	------------------------------------------------------------]]
-	function self.Data:CreateCPU(preset, pos, isHFlipped, skill, primary, offHand)
+	function self.Data:CreateCPU(preset, pos, isHFlipped, primary, offHand, skill, maxHealth)
 
 		local actor = CreateAHuman(preset);
 		actor.Pos = pos;
 		actor.Team = self.CPUTeam;
 		actor.HFlipped = isHFlipped;
-		actor:SetNumberValue("Mordhau_InitMeleeAISkill", skill);
+
+		-- Set special actor properties
+		actor.Health = maxHealth;
+		actor.MaxHealth = maxHealth;
+
+		local varTable = {};
+		varTable.varName = "skill";
+		varTable.newValue = skill;
+		actor:SendMessage("Mordhau_AIChangeVar", varTable);
+
+		actor.FGArm.GripStrength = math.max(actor.FGArm.GripStrength, actor.FGArm.GripStrength * (skill * 5));
+		actor.BGArm.GripStrength = math.max(actor.BGArm.GripStrength, actor.BGArm.GripStrength * (skill * 5));
+
 		if primary then
 			actor:AddInventoryItem(CreateHDFirearm(primary));
 		end
 		if offHand then
 			actor:AddInventoryItem(CreateHeldDevice(offHand));
 		end
+
 		actor.MissionCritical = true;
 		table.insert(self.CPUPlayer, actor);
+		table.insert(self.CPUIsDead, false);
+		self.CPUCount = self.CPUCount + 1;
 
 		ExtensionMan.print_done("Creating CPU actor");
 
-		return table.Count(self.CPUPlayer);
+		return #self.CPUPlayer;
 	end
 
 	function self.Data:SpawnCPU(i)
@@ -257,6 +273,9 @@ function gameplay:Update()
 
 				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 1", playerPos, 1, 2000, false, true, false,
 				function()
+					if self.Data.Gamemode == "campaign" or self.Data.Gamemode == "challenge" then
+						self.Data:SpawnCPU(1);
+					end
 					self.Data.IntroStage = 2;
 				end);
 
@@ -401,7 +420,6 @@ end
 
 -- Misc gameplay functions
 function gameplay:UpdateCPUList()
-	self.Data.CPUCount = 0;
 	for i, actor in ipairs(self.Data.CPUPlayer) do
 		local closestEnemy = MovableMan:GetClosestEnemyActor(actor.Team, actor.Pos, 600, Vector());
 		if closestEnemy then
@@ -420,8 +438,15 @@ function gameplay:UpdateCPUList()
 		if MovableMan:ValidMO(actor) then
 			actor = ToActor(actor);
 			if not (actor:IsDead() or actor.Health <= 0) then
-				self.Data.CPUCount = self.Data.CPUCount + 1;
+				if self.Data.CPUIsDead[i] == false then
+					self.Data.CPUCount = self.Data.CPUCount - 1;
+					self.Data.CPUIsDead[i] = true;
+				end
 			end
+		end
+		if self.Data.CPUIsDead[i] == true then
+			table.remove(self.Data.CPUPlayer, i);
+			table.remove(self.Data.CPUIsDead, i);
 		end
 	end
 end

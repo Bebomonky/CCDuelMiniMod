@@ -39,7 +39,22 @@ It's a very dangerous Hus.
 Watch out]],
 								  ["Enemies"] = {
 									["Valiance.rte/Crusader"] = {
-										{Vector(2026.09, 501.118), true, 1, "Valiance.rte/Longsword", "Valiance.rte/Wooden Kite Shield"}
+										{
+											Pos = Vector(2026.09, 501.118),
+											IsHFlipped = true,
+											Primary = "Valiance.rte/Longsword",
+											OffHand = "Valiance.rte/Wooden Kite Shield",
+											Skill = 1.0,
+											MaxHealth = 500
+										},
+										{
+											Pos = Vector(2026.09, 501.118),
+											IsHFlipped = true,
+											Primary = "Valiance.rte/Longsword",
+											OffHand = "Valiance.rte/Wooden Kite Shield",
+											Skill = 1.0,
+											MaxHealth = 500
+										}
 									}
 								  },
 								  ["Preview"] = "Valiance.rte/Scenes/Maps/CaveCombat/Preview.png",
