@@ -97,20 +97,22 @@ function Create(self)
 	self.ValianceAHumanDefaultWalkRotAngleTarget = self:GetRotAngleTarget(Actor.WALK);
 	
 	self.CompliSoundActorStepCallback = function (self)
+		local volumeMult = self.CompliSoundStepsTakenThisInput >= 2 and 1.0 or 0.25;
+		
 		if self.CompliSoundActorSprinting then
 			if self.ValianceAHumanFoleySounds.Sprint then
-				self.ValianceAHumanFoleySounds.Sprint.Volume = (self.ValianceAHumanCurrentMoveMultiplier - self.ValianceAHumanWalkMultiplier) / (self.ValianceAHumanSprintAndWalkDifference)
+				self.ValianceAHumanFoleySounds.Sprint.Volume = (self.ValianceAHumanCurrentMoveMultiplier - self.ValianceAHumanWalkMultiplier) / (self.ValianceAHumanSprintAndWalkDifference) * volumeMult;
 				self.ValianceAHumanFoleySounds.Sprint:Play(self.Pos);
 			end
 			if self.ValianceAHumanFoleySounds.Walk then
-				self.ValianceAHumanFoleySounds.Walk.Volume = 1 - self.ValianceAHumanFoleySounds.Sprint.Volume;
+				self.ValianceAHumanFoleySounds.Walk.Volume = (1 - self.ValianceAHumanFoleySounds.Sprint.Volume) * volumeMult;
 				self.ValianceAHumanFoleySounds.Walk:Play(self.Pos);
 			end
 		else
 			if self.ValianceAHumanFoleySounds.Walk then
-				self.ValianceAHumanFoleySounds.Walk.Volume = 1;
+				self.ValianceAHumanFoleySounds.Walk.Volume = 1 * volumeMult;
 				if self.CompliSoundActorCrouching then
-					self.ValianceAHumanFoleySounds.Walk.Volume = 0.4;
+					self.ValianceAHumanFoleySounds.Walk.Volume = 0.4 * volumeMult;
 				end
 				self.ValianceAHumanFoleySounds.Walk:Play(self.Pos);
 			end		

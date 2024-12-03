@@ -29,7 +29,7 @@ function Create(self)
 	-- Sound to play when a successful parry occurs. Safe to nil.
 	self.ParrySound = CreateSoundContainer("Parry Valiance Wood Kite", "Valiance.rte");
 	-- Whether this shield negates all flinching even if hit out of block, allowing attacking and defending at the same time.
-	self.Hyperarmor = true;
+	self.Hyperarmor = false;
 	
 	-- Real intended gib wound limit. GibWoundLimit manipulation can throw things out of whack, so we need this here.
 	-- Note that the actual GibWoundLimit set is 999 so your shield is not nigh-invincible unless you set it yourself later.
