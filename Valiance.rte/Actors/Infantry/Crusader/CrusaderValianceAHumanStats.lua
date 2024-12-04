@@ -1,7 +1,7 @@
 function Create(self)
-	self.ValianceAHumanJumpStrength = 10.0;
+	self.ValianceAHumanJumpStrength = 7.0;
 	
-	self.ValianceAHumanAccelerationFactor = 1.0;
+	self.ValianceAHumanAccelerationFactor = 0.6;
 	self.ValianceAHumanDecelerationFactor = 1.0;
 	self.ValianceAHumanWalkMultiplier = 1.0;
 	self.ValianceAHumanSprintMultiplier = 2.0;

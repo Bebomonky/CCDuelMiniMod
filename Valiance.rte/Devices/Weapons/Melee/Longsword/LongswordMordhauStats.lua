@@ -132,7 +132,7 @@ function Create(self)
 		local woundName = hitTarget:GetEntryWoundPresetName();
 		local material = hitTarget.Material.PresetName;
 		
-		if string.find(material,"Flesh") or string.find(woundName,"Flesh") then
+		if string.find(woundName,"Flesh") then
 			hitType = "Flesh";
 		else
 			hitType = "Metal";
@@ -201,7 +201,7 @@ function Create(self)
 	self.HitSFX.SolidMetal = CreateSoundContainer("CompliSound Mordhau Terrain Hit SolidMetal", "0CompliSoundEmporium.rte");
 	self.HitSFX.BeingBlocked = CreateSoundContainer("Being Blocked Valiance Longsword", "Valiance.rte");
 	self.HitSFX.ChainAdd = CreateSoundContainer("Chain Bladed Add Valiance", "Valiance.rte");
-	self.HitSFX.PlateAdd = CreateSoundContainer("Chain Bladed Add Valiance", "Valiance.rte");
+	self.HitSFX.PlateAdd = CreateSoundContainer("Plate Bladed Add Valiance", "Valiance.rte");
 	
 	-- Same as HitMOFXFunction. Happens on the OnMessage received when querying for being blocked, by default just handles playing BeingBlocked.
 	-- Signature = (self)
@@ -442,7 +442,7 @@ function Create(self)
 	Phase.blocksAttacks = false;
 	Phase.canBeHeld = false;
 	Phase.canBeBlockCancelled = false;
-	Phase.allowsPhaseSetBuffering = false;
+	Phase.allowsPhaseSetBuffering = true;
 	Phase.canComboOut = false;
 	Phase.isAfterFinalAttackPhase = false;
 	
@@ -874,7 +874,7 @@ function Create(self)
 	Phase.blocksAttacks = false;
 	Phase.canBeHeld = false;
 	Phase.canBeBlockCancelled = false;
-	Phase.allowsPhaseSetBuffering = false;
+	Phase.allowsPhaseSetBuffering = true;
 	Phase.canComboOut = false;
 	Phase.isAfterFinalAttackPhase = false;
 	
