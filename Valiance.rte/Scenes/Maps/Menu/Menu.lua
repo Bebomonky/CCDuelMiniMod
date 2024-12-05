@@ -825,6 +825,23 @@ function menu:BuildMenu(player)
 		LevelInfo = {
 			Offset = Vector(800, 30),
 			Mode = "Horizontal",
+			Draw = function(screen, pos, buttonWidth, buttonHeight, design, icon)
+				local colors = self.MenuDrawBoxColors[design].Normal;
+
+				local posA = pos + Vector(buttonWidth * -0.5, buttonHeight * -0.5);
+				local posB = pos + Vector(buttonWidth * 0.5, buttonHeight * 0.5);
+
+				PrimitiveMan:DrawPrimitives(DrawBlendMode.Screen, 0, 0, 0, 0, {
+				BoxFillPrimitive(screen, posA, posB, colors[1]),
+				BoxPrimitive(screen, posA, posB, colors[4]),
+				BoxPrimitive(screen, posA + Vector(-1, -1), posB + Vector(1, 1), colors[3]),
+				BoxPrimitive(screen, posA + Vector(-1, -1) * 2, posB + Vector(1, 1) * 2, colors[2]),
+				BoxPrimitive(screen, posA + Vector(-1, -1) * 3, posB + Vector(1, 1) * 3, colors[4]),
+				BoxFillPrimitive(screen, posA + Vector(-1, -1), posA + Vector(-2, -2), colors[5])});
+
+				PrimitiveMan:DrawPrimitives(45, {
+				BitmapPrimitive(screen, pos, icon, 0, false, false)});
+			end,
 			Buttons = {
 				{
 					Text = "Warrior",
@@ -868,6 +885,36 @@ function menu:BuildMenu(player)
 							self:MenuOnMenuChange(player, "LevelSelect");
 							self:MenuOnMenuChange_OtherPlayers("Main");
 						end
+					end,
+					Update = function(buttonPos, buttonWidth, buttonHeight)
+						local screen = self.Activity:ScreenOfPlayer(player);
+
+						-------  PREVIOUS  -------
+						local prevSelect = (self.SelectedWarriors[player] - 1) % #self.Warriors[player];
+						if prevSelect == 0 then
+							prevSelect = #self.Warriors[player];
+						end
+						local prevWarrior = self.Warriors[player][prevSelect];
+
+						local design = 1;
+						if prevWarrior.Requirements == false then
+							design = 3;
+						end
+
+						local prevPos = buttonPos + Vector(0, -55);
+						self.MenuCurrent[player].Draw(screen, prevPos, buttonWidth, buttonHeight, design, prevWarrior.IconPath);
+
+						-------  NEXT  -------
+						local nextSelect = (self.SelectedWarriors[player] - 1) % #self.Warriors[player] + 1;
+						local nextWarrior = self.Warriors[player][nextSelect];
+
+						local design = 1;
+						if nextWarrior.Requirements == false then
+							design = 3;
+						end
+
+						local nextPos = buttonPos + Vector(0, 55);
+						self.MenuCurrent[player].Draw(screen, nextPos, buttonWidth, buttonHeight, design, nextWarrior.IconPath);
 					end
 				},
 				{
@@ -901,6 +948,36 @@ function menu:BuildMenu(player)
 						end
 
 						self:ReplacePrimary(player);
+					end,
+					Update = function(buttonPos, buttonWidth, buttonHeight)
+						local screen = self.Activity:ScreenOfPlayer(player);
+
+						-------  PREVIOUS  -------
+						local prevSelect = (self.SelectedPrimaryWeapons[player] - 1) % #self.PrimaryWeapons[player];
+						if prevSelect == 0 then
+							prevSelect = #self.PrimaryWeapons[player];
+						end
+						local prevPrimaryWeapon = self.PrimaryWeapons[player][prevSelect];
+
+						local design = 1;
+						if prevPrimaryWeapon.Requirements == false then
+							design = 3;
+						end
+
+						local prevPos = buttonPos + Vector(0, -55);
+						self.MenuCurrent[player].Draw(screen, prevPos, buttonWidth, buttonHeight, design, prevPrimaryWeapon.IconPath);
+
+						-------  NEXT  -------
+						local nextSelect = (self.SelectedPrimaryWeapons[player] - 1) % #self.PrimaryWeapons[player] + 1;
+						local nextPrimaryWeapon = self.PrimaryWeapons[player][nextSelect];
+
+						local design = 1;
+						if nextPrimaryWeapon.Requirements == false then
+							design = 3;
+						end
+
+						local nextPos = buttonPos + Vector(0, 55);
+						self.MenuCurrent[player].Draw(screen, nextPos, buttonWidth, buttonHeight, design, nextPrimaryWeapon.IconPath);
 					end
 				},
 				{
@@ -934,6 +1011,36 @@ function menu:BuildMenu(player)
 						end
 
 						self:ReplaceOffHand(player);
+					end,
+					Update = function(buttonPos, buttonWidth, buttonHeight)
+						local screen = self.Activity:ScreenOfPlayer(player);
+
+						-------  PREVIOUS  -------
+						local prevSelect = (self.SelectedOffhandWeapons[player] - 1) % #self.OffhandWeapons[player];
+						if prevSelect == 0 then
+							prevSelect = #self.OffhandWeapons[player];
+						end
+						local prevOffHand = self.OffhandWeapons[player][prevSelect];
+
+						local design = 1;
+						if prevOffHand.Requirements == false then
+							design = 3;
+						end
+
+						local prevPos = buttonPos + Vector(0, -55);
+						self.MenuCurrent[player].Draw(screen, prevPos, buttonWidth, buttonHeight, design, prevOffHand.IconPath);
+
+						-------  NEXT  -------
+						local nextSelect = (self.SelectedOffhandWeapons[player] - 1) % #self.OffhandWeapons[player] + 1;
+						local nextOffHand = self.OffhandWeapons[player][nextSelect];
+
+						local design = 1;
+						if nextOffHand.Requirements == false then
+							design = 3;
+						end
+
+						local nextPos = buttonPos + Vector(0, 55);
+						self.MenuCurrent[player].Draw(screen, nextPos, buttonWidth, buttonHeight, design, nextOffHand.IconPath);
 					end
 				},
 				{
