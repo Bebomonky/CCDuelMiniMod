@@ -172,37 +172,38 @@ function menu:Load()
 						PrimitiveMan:DrawLinePrimitive(screen, startPos, endPos, color, 1);
 					end
 				end,
-				Update = function(self, buttonPos, buttonWidth, hint, isSmall, w, h)
+				Update = function(self, tooltipPos, buttonPos, buttonWidth, hint, isSmall, w, h)
 					-- This is the greatest tooltip of all time
-					if self.Tip == hint then
-						local world_pos = buttonPos + Vector((buttonWidth / 2) + 20, 0);
-						local size = Vector(w, h);
-
-						self.DrawLine(1, screen, world_pos);
-
-						self.DrawLine(2, screen, world_pos);
-
-						local thickness = 1;
-						PrimitiveMan:DrawBoxFillPrimitive(screen,
-						world_pos - Vector(thickness, thickness),
-						world_pos + size + Vector(thickness, thickness),
-						70);
-
-						PrimitiveMan:DrawBoxFillPrimitive(screen, world_pos, world_pos + size, 93);
-
-						self.DrawLine(3, screen, world_pos);
-
-						self.DrawLine(4, screen, world_pos);
-
-						self.DrawLine(5, screen, world_pos);
-
-						self.DrawLine(6, screen, world_pos);
-
-						PrimitiveMan:DrawTextPrimitive(screen, world_pos + Vector((w / 2) + (isSmall and 1 or 0), isSmall and 3 or 0), self.Tip, isSmall, 1);
-					else
+					if self.Tip ~= hint then
 						lines = self.Outlines(w, h);
 						self.Tip = hint;
 					end
+
+					local world_pos = buttonPos + Vector((buttonWidth / 2) + 20, 0);
+					local pos = world_pos + (tooltipPos or Vector());
+					local size = Vector(w, h);
+
+					self.DrawLine(1, screen, pos);
+
+					self.DrawLine(2, screen, pos);
+
+					local thickness = 1;
+					PrimitiveMan:DrawBoxFillPrimitive(screen,
+					pos - Vector(thickness, thickness),
+					pos + size + Vector(thickness, thickness),
+					70);
+
+					PrimitiveMan:DrawBoxFillPrimitive(screen, pos, pos + size, 93);
+
+					self.DrawLine(3, screen, pos);
+
+					self.DrawLine(4, screen, pos);
+
+					self.DrawLine(5, screen, pos);
+
+					self.DrawLine(6, screen, pos);
+
+					PrimitiveMan:DrawTextPrimitive(screen, pos + Vector((w / 2) + (isSmall and 1 or 0), isSmall and 3 or 0), self.Tip, isSmall, 1);
 				end
 			};
 
@@ -322,7 +323,7 @@ function menu:MenuLogic(screen, player)
 
 				for i, button in ipairs(self.MenuCurrent[player].Buttons) do
 					if i == (self.MenuCurrentButton[player] + 1) then
-						if button.Requirements == nil or button.Requirements ~= nil and button.Requirements == true then
+						if button.Requirements == nil or button.Requirements == true then
 							if name == "Continue" and button.OnPress then
 								button.OnPress();
 							elseif name == "Left" and button.LeftPress then
@@ -453,10 +454,8 @@ function menu:MenuLogic(screen, player)
 				design = 2;
 			end
 
-			if button.Requirements ~= nil then
-				if button.Requirements == false then
-					design = 3;
-				end
+			if button.Requirements == false then
+				design = 3;
 			end
 
 			self:MenuDrawBox(player,
@@ -544,10 +543,8 @@ function menu:MenuLogic(screen, player)
 			design = 2;
 		end
 
-		if button.Requirements ~= nil then
-			if button.Requirements == false then
-				design = 3;
-			end
+		if button.Requirements == false then
+			design = 3;
 		end
 
 		self:MenuDrawBox(player,
@@ -639,31 +636,31 @@ function menu:MenuLogic(screen, player)
 		PrimitiveMan:DrawTextPrimitive(screen, buttonPos + Vector(0, -8) + (button.TextOffset or Vector()), buttonText, false, 1);
 
 		if selected then
-			if button.TooltipPos then buttonPos = buttonPos + button.TooltipPos; end
 			if button.Hint then
 				local hint = type(button.Hint) == "table" and button.Hint[1] or button.Hint;
 				local w, h = FrameMan:CalculateTextWidth(hint, true), FrameMan:CalculateTextHeight(hint, 0, true);
-				selectedButton = {buttonPos, buttonWidth, hint, true, w + 5, h + 5};
+				selectedButton = {button.TooltipPos, buttonPos, buttonWidth, hint, true, w + 5, h + 5};
 			elseif button.BigHint then
 				local hint = type(button.BigHint) == "table" and button.BigHint[1] or button.BigHint;
 				local w, h = FrameMan:CalculateTextWidth(hint, false), FrameMan:CalculateTextHeight(hint, 0, false);
-				selectedButton = {buttonPos, buttonWidth, hint, false, w + 5, h};
+				selectedButton = {button.TooltipPos, buttonPos, buttonWidth, hint, false, w + 5, h};
 			end
 
 			if button.Update then
-				button.Update();
+				button.Update(buttonPos, buttonWidth, buttonHeight);
 			end
 		end
 	end
 
 	if selectedButton ~= nil then
-		local buttonPos = selectedButton[1];
-		local buttonWidth = selectedButton[2];
-		local hint = selectedButton[3];
-		local isSmall = selectedButton[4];
-		local w = selectedButton[5];
-		local h = selectedButton[6];
-		self.Tooltip[player]:Update(buttonPos, buttonWidth, hint, isSmall, w, h);
+		local tooltipPos = selectedButton[1];
+		local buttonPos = selectedButton[2];
+		local buttonWidth = selectedButton[3];
+		local hint = selectedButton[4];
+		local isSmall = selectedButton[5];
+		local w = selectedButton[6];
+		local h = selectedButton[7];
+		self.Tooltip[player]:Update(tooltipPos, buttonPos, buttonWidth, hint, isSmall, w, h);
 	end
 
 	if player == self.GameNav then
@@ -834,7 +831,7 @@ function menu:BuildMenu(player)
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
 					Hint = self.WarriorsText[player],
-					TooltipPos = Vector(-15, 25),
+					TooltipPos = Vector(-12, 25),
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -878,7 +875,7 @@ function menu:BuildMenu(player)
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
 					Hint = self.PrimaryWeaponsText[player],
-					TooltipPos = Vector(-15, 25),
+					TooltipPos = Vector(-12, 25),
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -911,7 +908,7 @@ function menu:BuildMenu(player)
 					TextOffset = Vector(0, -30),
 					MiniButton = true,
 					Hint = self.OffhandWeaponsText[player],
-					TooltipPos = Vector(-15, 25),
+					TooltipPos = Vector(-12, 25),
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -1159,10 +1156,8 @@ function menu:BuildMenu(player)
 
 						local design = 1;
 
-						if button.Requirements ~= nil then
-							if button.Requirements == false then
-								design = 3;
-							end
+						if button.Requirements == false then
+							design = 3;
 						end
 
 						self:MenuDrawBox(player,
