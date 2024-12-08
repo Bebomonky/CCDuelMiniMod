@@ -11,7 +11,12 @@ ValianceMasterList.Warriors[i] = {["DisplayName"] = "Crusader",
 ["IconPath"] = "Valiance.rte/Actors/Infantry/Crusader/HeadA.png",
 ["PresetName"] = "Crusader",
 ["TechName"] = "Valiance.rte"};
+
 i = i + 1;
+ValianceMasterList.Warriors[i] = {["DisplayName"] = "Knight",
+["IconPath"] = "Valiance.rte/Actors/Infantry/Knight/HeadA.png",
+["PresetName"] = "Knight",
+["TechName"] = "Valiance.rte"};
 
 -------  PRIMARY_WEAPON  -------
 local i = 1;
@@ -19,7 +24,12 @@ ValianceMasterList.PrimaryWeapons[i] = {["DisplayName"] = "Longsword",
 ["IconPath"] = "Valiance.rte/Devices/Weapons/Melee/Longsword/Longsword000.png",
 ["PresetName"] = "Longsword",
 ["TechName"] = "Valiance.rte"};
+
 i = i + 1;
+ValianceMasterList.PrimaryWeapons[i] = {["DisplayName"] = "Warhammer",
+["IconPath"] = "Valiance.rte/Devices/Weapons/Melee/Warhammer/Warhammer000.png",
+["PresetName"] = "Warhammer",
+["TechName"] = "Valiance.rte"};
 
 -------  OFFHAND_WEAPON  -------
 local i = 1;
