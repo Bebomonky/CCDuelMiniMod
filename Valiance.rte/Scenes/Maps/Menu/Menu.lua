@@ -333,7 +333,7 @@ function menu:MenuLogic(screen, player)
 
 				for i, button in ipairs(self.MenuCurrent[player].Buttons) do
 					if i == (self.MenuCurrentButton[player] + 1) then
-						if button.Requirements == nil or button.Requirements == true then
+						if button.MetRequirements == nil or button.MetRequirements == true then
 							if name == "Continue" and button.OnPress then
 								button.OnPress();
 							elseif name == "Left" and button.LeftPress then
@@ -464,7 +464,7 @@ function menu:MenuLogic(screen, player)
 				design = 2;
 			end
 
-			if button.Requirements == false then
+			if button.MetRequirements == false then
 				design = 3;
 			end
 
@@ -553,7 +553,7 @@ function menu:MenuLogic(screen, player)
 			design = 2;
 		end
 
-		if button.Requirements == false then
+		if button.MetRequirements == false then
 			design = 3;
 		end
 
@@ -902,7 +902,7 @@ function menu:BuildMenu(player)
 						local prevWarrior = self.Warriors[player][prevSelect];
 
 						local design = 1;
-						if prevWarrior.Requirements == false then
+						if prevWarrior.MetRequirements == false then
 							design = 3;
 						end
 
@@ -914,7 +914,7 @@ function menu:BuildMenu(player)
 						local nextWarrior = self.Warriors[player][nextSelect];
 
 						local design = 1;
-						if nextWarrior.Requirements == false then
+						if nextWarrior.MetRequirements == false then
 							design = 3;
 						end
 
@@ -965,7 +965,7 @@ function menu:BuildMenu(player)
 						local prevPrimaryWeapon = self.PrimaryWeapons[player][prevSelect];
 
 						local design = 1;
-						if prevPrimaryWeapon.Requirements == false then
+						if prevPrimaryWeapon.MetRequirements == false then
 							design = 3;
 						end
 
@@ -977,7 +977,7 @@ function menu:BuildMenu(player)
 						local nextPrimaryWeapon = self.PrimaryWeapons[player][nextSelect];
 
 						local design = 1;
-						if nextPrimaryWeapon.Requirements == false then
+						if nextPrimaryWeapon.MetRequirements == false then
 							design = 3;
 						end
 
@@ -1028,7 +1028,7 @@ function menu:BuildMenu(player)
 						local prevOffHand = self.OffhandWeapons[player][prevSelect];
 
 						local design = 1;
-						if prevOffHand.Requirements == false then
+						if prevOffHand.MetRequirements == false then
 							design = 3;
 						end
 
@@ -1040,7 +1040,7 @@ function menu:BuildMenu(player)
 						local nextOffHand = self.OffhandWeapons[player][nextSelect];
 
 						local design = 1;
-						if nextOffHand.Requirements == false then
+						if nextOffHand.MetRequirements == false then
 							design = 3;
 						end
 
@@ -1078,7 +1078,7 @@ function menu:BuildMenu(player)
 
 		table.insert(data.Main.Buttons, 2, {
 			Text = "Multiplayer",
-			Requirements = self.PlayerCount > 1,
+			MetRequirements = self.PlayerCount > 1,
 			BigHint = "\xC2 Fun with Friends! \xC5",
 			OnPress = function()
 				self:MenuOnMenuChange(player, "Gamemodes");
@@ -1159,7 +1159,7 @@ function menu:BuildMenu(player)
 				Text = level.DisplayName,
 				IsLevel = true,
 				Preview = level.Preview,
-				Requirements = true,
+				MetRequirements = true,
 				TooltipPos = Vector(-5, 25),
 				MultiSelect = {
 					UpArrow = {
@@ -1268,7 +1268,7 @@ function menu:BuildMenu(player)
 
 						local design = 1;
 
-						if button.Requirements == false then
+						if button.MetRequirements == false then
 							design = 3;
 						end
 
