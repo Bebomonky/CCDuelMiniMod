@@ -459,7 +459,7 @@ function menu:MenuLogic(screen, player)
 				);
 			end
 
-			local design = 1;
+			local design = button.Design or 1;
 			if button.IsLevel then
 				design = 2;
 			end
@@ -548,7 +548,7 @@ function menu:MenuLogic(screen, player)
 			end
 		end
 
-		local design = 1;
+		local design = button.Design or 1;
 		if button.IsLevel then
 			design = 2;
 		end
@@ -854,6 +854,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = self.WarriorsText[player],
 					TooltipPos = Vector(-12, 25),
+					Design = 1,
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -928,6 +929,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = self.PrimaryWeaponsText[player],
 					TooltipPos = Vector(-12, 25),
+					Design = 1,
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -991,6 +993,7 @@ function menu:BuildMenu(player)
 					MiniButton = true,
 					Hint = self.OffhandWeaponsText[player],
 					TooltipPos = Vector(-12, 25),
+					Design = 1,
 					MultiSelect = {
 						UpArrow = {
 							Pos = Vector(-19, -20),
@@ -1266,7 +1269,7 @@ function menu:BuildMenu(player)
 							);
 						end
 
-						local design = 1;
+						local design = button.Design or 1;
 
 						if button.MetRequirements == false then
 							design = 3;
