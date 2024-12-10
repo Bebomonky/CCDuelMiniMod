@@ -70,6 +70,8 @@ function gameplay:Create(map, level, gamemode)
 	self.Data.WinnerTeam = {};
 	-- View the actor that won on said team at random
 	self.Data.VictorCamera = {};
+	-- View the actor that just died
+	self.Data.DeathCameraActive = false;
 
 	-- Just for incase, make sure we are fighting an actual team
 	if self.Data.Gamemode == "campaign" or self.Data.Gamemode == "challenge" then
@@ -84,7 +86,9 @@ function gameplay:Create(map, level, gamemode)
 	self.Data.CPUTeam = self.Activity.CPUTeam;
 	self.Data.CPUPlayer = {}; -- AHuman() Stores the amount of CPU actors for the game
 	self.Data.CPUIsDead = {}; -- bool See if the CPU is truely dead
-	self.Data.CPUCount = 0; -- This keeps track based on CPUPlayers that are existing / alive
+	self.Data.CPUCount = 0; -- This keeps track based on CPUPlayers that are left
+	self.Data.CPUDeathCount = 0; -- This is to eventually equal to the amount of TotalCPU
+	self.Data.TotalCPU = 0; -- Total CPU's so that if the CPUDeathCount reaches this, we are at the end
 	self.Data.CPUAllowed = false; -- Modified by gamemode
 
 	self.Data.PlayerCount = self.Activity.PlayerCount; -- Store the amount of players for losses
@@ -94,13 +98,7 @@ function gameplay:Create(map, level, gamemode)
 
 	self.Data.MatchEnded = false; -- Whether the match has ended.
 
-	self.Data.RoundTime = Timer(); -- Time since the match has started.  This way music can be set and AI can be told to stay in place.
-
-	-- During Setup
-	self.Data.RoundSetup = false; -- What happens pre game
-	self.Data.RoundStart = false; -- Whether the round has started.
-	self.Data.SetupTime = Timer(); -- Amount of time to setup before starting
-	self.Data.SetupTime:SetSimTimeLimitMS(10000);
+	self.Data.RoundTimer = Timer(); -- Time since the match has started.  This way music can be set and AI can be told to stay in place.
 
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
@@ -122,45 +120,76 @@ function gameplay:Create(map, level, gamemode)
 
 	self.Data.IntroStage = 0; -- 0 Players | 1 CPU | 2 Middle of scene
 
-	self.IntroSequence = false; -- This is so that we can create a pan event once
 	-- Store the amount of actors that are on the winning side
 	self.TeamActors = {};
 
+	-- During Setup
+	self.RoundSetup = false; -- What happens pre game
+	self.RoundStart = false; -- Whether the round has started.
+	self.SetupTimer = Timer(); -- Amount of time to setup before starting
+	self.SetupTimer:SetSimTimeLimitMS(10000);
+	self.RestartTimer = Timer(); -- Amount of time till we start again
+	self.RestartTimer:SetSimTimeLimitMS(10000);
+	self.IntroSequence = false; -- This is so that we can create a pan event once
+
+	self.SetToRestart = false; -- When it's time to restart the round, used until it's over
+
+	self.SlowMotionTimer = Timer(); -- Timer for when a actor dies
+	self.OriginalTimeScale = TimerMan.TimeScale;
+	self.OriginalDeltaTimeSecs = TimerMan.DeltaTimeSecs;
+
 	--[[---------------------------------------------------------
-		Name: CreateCPU( Preset, Pos, isHFlipped, Primary, OffHand, Skill, MaxHealth )
+		Name: CreateCPU( Preset, Info (Table) )
 		Desc: Creates a enemy actor and stores it in CPUPlayer
 			returns the latest index from the table
+		Table_Args:
+					Pos Vector()
+					IsHFlipped Bool
+					Primary String
+					OffHand String
+					Skill Float
+					MaxHealth Number
 	------------------------------------------------------------]]
-	function self.Data:CreateCPU(preset, pos, isHFlipped, primary, offHand, skill, maxHealth)
+	function self.Data:CreateCPU(preset, info)
 
 		local actor = CreateAHuman(preset);
-		actor.Pos = pos;
+		actor.Pos = info.Pos;
 		actor.Team = self.CPUTeam;
-		actor.HFlipped = isHFlipped;
+		actor.HFlipped = info.IsHFlipped;
 
-		-- Set special actor properties
-		actor.Health = maxHealth;
-		actor.MaxHealth = maxHealth;
+		-- Set special actor propertys
+		actor.Health = info.MaxHealth;
+		actor.MaxHealth = info.MaxHealth;
 
-		local varTable = {};
-		varTable.varName = "skill";
-		varTable.newValue = skill;
-		actor:SendMessage("Mordhau_AIChangeVar", varTable);
-
-		actor.FGArm.GripStrength = math.max(actor.FGArm.GripStrength, actor.FGArm.GripStrength * (skill * 5));
-		actor.BGArm.GripStrength = math.max(actor.BGArm.GripStrength, actor.BGArm.GripStrength * (skill * 5));
-
-		if primary then
-			actor:AddInventoryItem(CreateHDFirearm(primary));
+		if info.Skill then
+			local varTable = {};
+			varTable.varName = "skill";
+			varTable.newValue = info.Skill;
+			actor:SendMessage("Mordhau_AIChangeVar", varTable);
+	
+			actor.FGArm.GripStrength = math.max(actor.FGArm.GripStrength, actor.FGArm.GripStrength * (info.Skill * 5));
+			actor.BGArm.GripStrength = math.max(actor.BGArm.GripStrength, actor.BGArm.GripStrength * (info.Skill * 5));	
 		end
-		if offHand then
-			actor:AddInventoryItem(CreateHeldDevice(offHand));
+
+		gameplay:NeverGib(actor);
+
+		if info.Primary then
+			local device = CreateHDFirearm(info.Primary);
+			gameplay:NeverGib(device);
+			actor:AddInventoryItem(device);
+			actor:EquipFirearm(true);
+		end
+
+		if info.OffHand then
+			local device = CreateHeldDevice(info.OffHand);
+			gameplay:NeverGib(device);
+			actor:AddInventoryItem(device);
+			actor:EquipShieldInBGArm();
 		end
 
 		actor.MissionCritical = true;
 		table.insert(self.CPUPlayer, actor);
 		table.insert(self.CPUIsDead, false);
-		self.CPUCount = self.CPUCount + 1;
 
 		ExtensionMan.print_done("Creating CPU actor");
 
@@ -171,6 +200,7 @@ function gameplay:Create(map, level, gamemode)
 		if self.CPUPlayer[i] then
 			local actor = self.CPUPlayer[i];
 			MovableMan:AddActor(actor);
+			self.CPUCount = self.CPUCount + 1;
 			ExtensionMan.print_done("Spawning CPU actor");
 			return true;
 		end
@@ -179,6 +209,14 @@ function gameplay:Create(map, level, gamemode)
 	end
 
 	ExtensionMan.print_done("Gameplay Data");
+
+	local totalCPU = 0;
+	for preset, enemyTable in pairs(self.Map.Enemies) do
+		for i in ipairs(self.Map.Enemies[preset]) do
+			totalCPU = totalCPU + 1;
+		end
+	end
+	self.Data.TotalCPU = totalCPU;
 
 	-- Setup player positions
 	ExtensionMan.print_notice("gameplay", "Creating player spawn points");
@@ -238,7 +276,6 @@ function gameplay:Create(map, level, gamemode)
 
 	ExtensionMan.print_notice("gameplay", "Setting up Round");
 
-	--self.Activity:HideHud(true); self.Activity.shouldShowHud = false;
 	self.Activity:HideHud(false); self.Activity.shouldShowHud = true;
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
@@ -248,44 +285,63 @@ function gameplay:Create(map, level, gamemode)
 	end
 end
 
-function gameplay:Update()
-	-- This is so we don't worry about things running when they aren't supposed to.
-	if not self.Data.RoundSetup then
-		-- What we are doing during the Setup
-		if not self.Data.SetupTime:IsPastSimTimeLimit() then
+function gameplay:NeverGib(att)
+	att.GibWoundLimit = 999;
+	att.MissionCritical = true;
+	for part in att.Attachables do
+		part.GibWoundLimit = 999;
+		part.MissionCritical = true;
+		self:NeverGib(part);
+	end
+end
 
-			if not self.Data.IntroSequence then
+function gameplay:Update()
+
+	-- Game has is restarting so we prevent everything from running
+	if self.SetToRestart then self:Restart(); return end;
+
+	-- This is so we don't worry about things running when they aren't supposed to.
+	if not self.RoundSetup then
+		-- What we are doing during the Setup
+		if not self.SetupTimer:IsPastSimTimeLimit() then
+
+			if not self.IntroSequence then
+
+				local function spawnPlayers()
+					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+							self:SpawnPlayer(self.Data.Player[player]);
+
+							ExtensionMan.print_done("Spawning (Player: " .. player .. ") actor ");
+						end
+					end
+					self.Data.IntroStage = 1;
+				end
+
+				local function spawnCPU()
+					if self.Data.Gamemode == "campaign" or self.Data.Gamemode == "challenge" then
+						self.Data:SpawnCPU(1);
+					end
+					self.Data.IntroStage = 2;
+				end
+
+				local function setupFinished()
+					self.RoundSetup = true;
+					self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_AI;
+					ExtensionMan.print_done("Round setup");
+				end
+
 				local playerPos = self.Data.Player[0].Pos;
 				local cpuPos = self.Data.CPUPlayer[1].Pos;
 				self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_DISABLED;
 				local centerScene = Vector(SceneMan.SceneWidth, SceneMan.SceneHeight) * 0.5;
 
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 0", centerScene, 1, 2000, false, true, false, function()
-					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
-						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
-							self:SpawnPlayer(self.Data.Player[player]);
+				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 0", centerScene, 1, 2000, false, true, false, spawnPlayers);
 
-							ExtensionMan.print_done("Spawning (Player: " .. player .. ") actor for the first time");
-						end
-					end
-					self.Data.IntroStage = 1;
-				end);
+				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 1", playerPos, 1, 2000, false, true, false, spawnCPU);
 
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 1", playerPos, 1, 2000, false, true, false,
-				function()
-					if self.Data.Gamemode == "campaign" or self.Data.Gamemode == "challenge" then
-						self.Data:SpawnCPU(1);
-					end
-					self.Data.IntroStage = 2;
-				end);
-
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 2", cpuPos, 1, 2000, false, true, false,
-				function()
-					self.Data.RoundSetup = true;
-					self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_AI;
-					ExtensionMan.print_done("Round setup");
-				end);
-				self.Data.IntroSequence = true;
+				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 2", cpuPos, 1, 2000, false, true, false, setupFinished);
+				self.IntroSequence = true;
 			end
 
 			if self.Level.OnRoundSetup then
@@ -293,11 +349,11 @@ function gameplay:Update()
 			end
 		else
 			-- Mark that it's setup and that we shouldn't run this again after it's done.
-			self.Data.RoundSetup = true;
+			self.RoundSetup = true;
 			ExtensionMan.print_done("Round setup");
 		end
 	else
-		if not self.Data.RoundStart then
+		if not self.RoundStart then
 			if self.Level.OnRoundStart then
 				self.Level:OnRoundStart(self.Data);
 			end
@@ -308,13 +364,13 @@ function gameplay:Update()
 				end
 			end
 			self.Activity:HideHud(false); self.Activity.shouldShowHud = true;
-			self.Data.RoundStart = true;
+			self.RoundStart = true;
 			ExtensionMan.print_done("Round Start");
 		end
 	end
 
 	-- Game hasn't started
-	if not self.Data.RoundStart then return end;
+	if not self.RoundStart then return end;
 	-- Game has started
 
 	if not self.Data.MatchEnded then
@@ -328,65 +384,61 @@ function gameplay:Update()
 
 		self:UpdatePlayerList();
 
-		self:ActorFocus();
+		if self.Level.Update then
+			self.Level:Update(self.Data);
+		end
+		self:WinConditions();
 	end
 
-	if self.Level.Update then
-		self.Level:Update(self.Data);
+	if self.Data.MatchEnded then
+		self:OnEnd();
 	end
-
-	self:WinConditions();
 end
 
-function gameplay:End()
-	if self.Data.MatchEnded then
-		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
-			if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
-				local team = self.Activity:GetTeamOfPlayer(player);
+function gameplay:OnEnd()
+	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+			local team = self.Activity:GetTeamOfPlayer(player);
 
-				if self.Data.WinnerTeam[team].Victory == true then
-					self.Activity:FakeBanner(player, "YELLOW", self.Activity.bannerTimer[player].Win, "VICTORY", GUIBanner.FLYBYRIGHTWARD);
-				else
-					self.Activity:FakeBanner(player, "RED", self.Activity.bannerTimer[player].Fail, "FAILED", GUIBanner.FLYBYLEFTWARD);
-				end
+			if self.Data.WinnerTeam[team].Victory == true then
+				self.Activity:FakeBanner(player, "YELLOW", self.Activity.bannerTimer[player].Win, "VICTORY", GUIBanner.FLYBYRIGHTWARD);
+			else
+				self.Activity:FakeBanner(player, "RED", self.Activity.bannerTimer[player].Fail, "FAILED", GUIBanner.FLYBYLEFTWARD);
 			end
 		end
+	end
 
-		for team = Activity.TEAM_1, Activity.MAXTEAMCOUNT - 1 do
-			if self.Data.ActiveTeams[team] == true then
-				if self.Data.VictorCamera[team] == nil then
-					if self.Data.WinnerTeam[team].Victory == false then
-						local winnerActor = table.Random(self.TeamActors);
-						self.Data.VictorCamera[team] = winnerActor.Pos;
-					end
-				end
-			end
-		end
-
-		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
-			if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
-				local team = self.Activity:GetTeamOfPlayer(player);
-				local screen = self.Activity:ScreenOfPlayer(player);
-
+	for team = Activity.TEAM_1, Activity.MAXTEAMCOUNT - 1 do
+		if self.Data.ActiveTeams[team] == true then
+			if self.Data.VictorCamera[team] == nil then
 				if self.Data.WinnerTeam[team].Victory == false then
-					CameraMan:SetScrollTarget(self.Data.VictorCamera[team], 0.12, screen);
+					local winnerActor = table.Random(self.TeamActors);
+					self.Data.VictorCamera[team] = winnerActor.Pos;
 				end
 			end
 		end
+	end
 
-		local ctrl = self.Activity:GetPlayerController(self.GameNav);
-		if ctrl:IsState(Controller.PRIMARY_ACTION) then
-			self.Activity:StartActivity(self.Activity); --:sunglasses:
-		else
-			FrameMan:SetScreenText("Press FIRE/ACTIVATE to restart", self.Activity:ScreenOfPlayer(self.GameNav), 2000, -1, false);
-		end
+	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+			local team = self.Activity:GetTeamOfPlayer(player);
+			local screen = self.Activity:ScreenOfPlayer(player);
 
-		if self.Level.OnEnd then
-			self.Level:OnEnd(self.Data);
+			if self.Data.WinnerTeam[team].Victory == false then
+				CameraMan:SetScrollTarget(self.Data.VictorCamera[team], 0.12, screen);
+			end
 		end
+	end
+
+	local ctrl = self.Activity:GetPlayerController(self.GameNav);
+	if ctrl:IsState(Controller.PRIMARY_ACTION) then
+		self.Activity:StartActivity(self.Activity); --:sunglasses:
 	else
-		self:Victory();
-		self.Data.MatchEnded = true;
+		FrameMan:SetScreenText("Press FIRE/ACTIVATE to restart", self.Activity:ScreenOfPlayer(self.GameNav), 2000, -1, false);
+	end
+
+	if self.Level.OnEnd then
+		self.Level:OnEnd(self.Data);
 	end
 end
 
@@ -406,14 +458,12 @@ function gameplay:WinConditions()
 				end
 			end
 		end
-		if self.Data.CPUCount == 0 then
+		if self.Data.CPUDeathCount == self.Data.TotalCPU then
 			self:SetTeamVictory(0);
-			self:End();
 		elseif failCount == self.Data.PlayerCount then
 			self:SetTeamVictory(1);
-			self:End();
 		end
-	elseif self.Data.Gamemode== "sandbox" then
+	elseif self.Data.Gamemode == "sandbox" then
 	end
 end
 
@@ -421,33 +471,106 @@ end
 -- Misc gameplay functions
 function gameplay:UpdateCPUList()
 	for i, actor in ipairs(self.Data.CPUPlayer) do
-		local closestEnemy = MovableMan:GetClosestEnemyActor(actor.Team, actor.Pos, 600, Vector());
-		if closestEnemy then
-			if actor.AIMode ~= Actor.AIMODE_BRAINHUNT then
-				actor.AIMode = Actor.AIMODE_BRAINHUNT;
-			end
-		else
-			if actor.AIMode ~= Actor.AIMODE_GOTO then
-				actor.AIMode = Actor.AIMODE_GOTO;
-				local player = table.Random(self.Data.Player);
-				local playerPos = Vector(player.Pos.X, player.Pos.Y);
-				actor:AddAISceneWaypoint(playerPos);
-			end
-			actor:GetController():SetState(Controller.MOVE_FAST, true);
-		end
 		if MovableMan:ValidMO(actor) then
-			actor = ToActor(actor);
-			if not (actor:IsDead() or actor.Health <= 0) then
-				if self.Data.CPUIsDead[i] == false then
-					self.Data.CPUCount = self.Data.CPUCount - 1;
+			if not actor:IsDead() then
+				local closestEnemy = MovableMan:GetClosestEnemyActor(actor.Team, actor.Pos, 600, Vector());
+				if closestEnemy then
+					if actor.AIMode ~= Actor.AIMODE_BRAINHUNT then
+						actor.AIMode = Actor.AIMODE_BRAINHUNT;
+					end
+				else
+					if actor.AIMode ~= Actor.AIMODE_GOTO then
+						actor.AIMode = Actor.AIMODE_GOTO;
+						local player = table.Random(self.Data.Player);
+						local playerPos = Vector(player.Pos.X, player.Pos.Y);
+						actor:AddAISceneWaypoint(playerPos);
+					end
+					actor:GetController():SetState(Controller.MOVE_FAST, true);
+				end
+			else
+				if self.Data.CPUIsDead[i] then
+					if self.SlowMotionTimer:IsPastRealMS(2000) then
+						self.Data.DeathCameraActive = false;
+						TimerMan.TimeScale = self.OriginalTimeScale;
+						TimerMan.DeltaTimeSecs = self.OriginalDeltaTimeSecs;
+						self.Data.CPUDeathCount = self.Data.CPUDeathCount + 1;
+						self.Data.CPUCount = self.Data.CPUCount - 1;
+	
+						if self.Data.Gamemode == "campaign" or self.Data.Gamemode == "challenge" then
+							if self.Data.CPUCount == 0 and self.Data.CPUDeathCount ~= self.Data.TotalCPU then
+								self.RestartTimer:Reset();
+								self.SetToRestart = true;
+							end
+						elseif self.Data.Gamemode == "sandbox" then
+						end
+					else
+						TimerMan.TimeScale = math.max(TimerMan.TimeScale - self.OriginalDeltaTimeSecs * 0.8, 0.1);
+						TimerMan.DeltaTimeSecs = math.max(TimerMan.DeltaTimeSecs - self.OriginalDeltaTimeSecs * 0.15, self.OriginalDeltaTimeSecs * 0.05);
+						for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+							if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+								local team = self.Activity:GetTeamOfPlayer(player);
+								if not self.Data.DeathCameraActive then
+									self.HUDHandler:QueueCameraPanEvent(team, "ValianceDeath", actor.Pos, 0.5, 1000, true, false, false);
+									self.Data.DeathCameraActive = true;
+								end
+							end
+						end
+					end
+				else
+					self.SlowMotionTimer:Reset();
 					self.Data.CPUIsDead[i] = true;
 				end
 			end
 		end
-		if self.Data.CPUIsDead[i] == true then
-			table.remove(self.Data.CPUPlayer, i);
-			table.remove(self.Data.CPUIsDead, i);
+	end
+end
+
+function gameplay:Restart()
+	if self.RestartTimer:IsPastSimTimeLimit() then
+
+		self.RoundSetup = false;
+		self.SetupTimer:Reset();
+		self.IntroSequence = false;
+		self.RoundStart = false;
+		self.Data.IntroStage = 0;
+		self.Data.MatchEnded = false;
+		self.Data.CPUCount = 0;
+
+		for i = 1, #self.Data.CPUIsDead do
+			if self.Data.CPUIsDead[i] then
+				self.Data.CPUPlayer[i].ToDelete = true;
+				table.remove(self.Data.CPUPlayer, i);
+				table.remove(self.Data.CPUIsDead, i);
+			end
 		end
+	
+		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+			if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+				local team = self.Activity:GetTeamOfPlayer(player);
+				if not self.Data.IsDead[player] then
+					self.Activity:SetViewState(Activity.OBSERVE, player);
+					self.Data.Player[player] = MovableMan:RemoveActor(self.Data.Player[player]);
+					self.Data.Player[player].Pos = self.Data.Spawns[player];
+				end
+			end
+		end
+
+		self.SetToRestart = false;
+		self.RestartTimer:Reset();
+	else
+		--[[
+		for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+			if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+				local team = self.Activity:GetTeamOfPlayer(player);
+	
+				if self.Data.WinnerTeam[team].Victory == true then
+					self.Activity:FakeBanner(player, "YELLOW", self.Activity.bannerTimer[player].Win, "VICTORY", GUIBanner.FLYBYRIGHTWARD);
+				else
+					self.Activity:FakeBanner(player, "RED", self.Activity.bannerTimer[player].Fail, "FAILED", GUIBanner.FLYBYLEFTWARD);
+				end
+			end
+		end
+		]]
 	end
 end
 
@@ -455,23 +578,15 @@ function gameplay:UpdatePlayerList()
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
 			local actor = self.Data.Player[player];
-			if MovableMan:ValidMO(actor) then
-				actor = ToActor(actor);
-				if actor:IsDead() or actor.Health <= 0 then
+			if MovableMan:ValidMO(actor) and not actor:IsDead() then
+				self.Activity:SetActorSelectCursor(actor.Pos, player);
+				self.Activity:SetObservationTarget(actor.Pos, player);
+			else
+				if not self.Data.IsDead[player] then
+					self.Activity:SetViewState(Activity.OBSERVE, player);
 					self.Data.IsDead[player] = true;
 				end
-			else
-				self.Data.IsDead[player] = true;
 			end
-		end
-	end
-end
-
-function gameplay:ActorFocus()
-	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
-		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
-			self.Activity:SetActorSelectCursor(self.Data.Player[player].Pos, player);
-			self.Activity:SetObservationTarget(self.Data.Player[player].Pos, player);
 		end
 	end
 end
@@ -481,15 +596,27 @@ function gameplay:CreatePlayer(player, presetName, team, primary, offHand)
 	actor:AddToGroup("Brains");
 	actor.Pos = self.Data.Spawns[player];
 	actor.Team = team;
-	actor.PieMenu = CreatePieMenu("Empty Pie Menu");
-	actor:DisableScript("Base.rte/AI/HumanAI.lua");
 	actor.HUDVisible = self.DEBUG and false or true;
-	actor:AddInventoryItem(CreateHDFirearm(primary));
-	actor:EquipFirearm(true);
+	actor.PieMenu = CreatePieMenu("Empty Pie Menu");
+
+	actor:DisableScript("Base.rte/AI/HumanAI.lua");
+
+	gameplay:NeverGib(actor);
+
+	if primary then
+		local device = CreateHDFirearm(primary);
+		gameplay:NeverGib(device);
+		actor:AddInventoryItem(device);
+		actor:EquipFirearm(true);
+	end
+
 	if offHand then
-		actor:AddInventoryItem(CreateHeldDevice(offHand));
+		local device = CreateHeldDevice(offHand);
+		gameplay:NeverGib(device);
+		actor:AddInventoryItem(device);
 		actor:EquipShieldInBGArm();
 	end
+
 	actor.MissionCritical = true;
 	self.Data.Player[player] = actor;
 	ExtensionMan.print_done("Creating (Player: " .. player .. ") actor");
@@ -503,13 +630,14 @@ function gameplay:SetTeamVictory(team)
 	self.Data.WinnerTeam[team].Victory = true;
 
 	self.TeamActors = {};
-	if self.Data.WinnerTeam[team].Victory == true then
-		for actor in MovableMan.Actors do
-			if actor.Team == team then
-				table.insert(self.TeamActors, actor);
-			end
+	for actor in MovableMan.Actors do
+		if actor.Team == team then
+			table.insert(self.TeamActors, actor);
 		end
 	end
+
+	self:Victory();
+	self.Data.MatchEnded = true;
 end
 
 return gameplay;
