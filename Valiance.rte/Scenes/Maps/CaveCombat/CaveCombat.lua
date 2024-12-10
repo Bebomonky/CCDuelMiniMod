@@ -14,13 +14,7 @@ function level:Create(data)
 		for preset, enemyTable in pairs(data.Map.Enemies) do
 			for i = 1, #enemyTable do
 				local info = enemyTable[i];
-				data:CreateCPU(preset,
-				info.Pos,
-				info.IsHFlipped,
-				info.Primary,
-				info.OffHand,
-				info.Skill,
-				info.MaxHealth);
+				data:CreateCPU(preset, info);
 			end
 		end
 	end
