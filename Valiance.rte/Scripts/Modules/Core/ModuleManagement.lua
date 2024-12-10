@@ -20,14 +20,14 @@ end
 		Even if they aren't in the "Core" folder they are stll important!
 ------------------------------------------------------------]]
 function DuelGamemode:LoadCoreModules(isNewGame)
-	--Data managment
-	self.game = self:LoadModule("Data/Game");
-	self.game:Initialize();
-
 	self.saveLoadHandler = require("Activities/Utility/SaveLoadHandler");
 
 	self.fileManager = self:LoadModule("Data/FileManager");
 	self.fileManager:Initialize(self.saveLoadHandler);
+
+	--Data managment
+	self.game = self:LoadModule("Data/Game");
+	self.game:Initialize(self);
 
 	self.saveLoadSystem = self:LoadModule("Data/SaveLoadSystem");
 	self.saveLoadSystem:Initialize(self);

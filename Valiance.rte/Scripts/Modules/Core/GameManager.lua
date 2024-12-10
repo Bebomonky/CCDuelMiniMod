@@ -29,6 +29,8 @@ function DuelGamemode:StartActivity(isNewGame)
 
 	self:LoadCoreModules(self.isNewGame);
 
+	self.saveLoadSystem:LoadDataFile("SaveFile", "SaveFile", self.game.SaveFile, false);
+
 	if self.isNewGame then
 		if not self:IsMenu() then
 			SceneMan:LoadScene(self.menuScene, true, true);
