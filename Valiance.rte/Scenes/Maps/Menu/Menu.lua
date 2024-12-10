@@ -69,6 +69,16 @@ function menu:InitializeTables()
 			Selected = { 247, 13, 13, 250, 247 }
 		}
 	};
+
+	-- This is to visually show what you are using to play (valid only in multiplayer)
+	self.InputDevices = {
+		[InputDevice.DEVICE_KEYB_ONLY] = "Data/Base.rte/GUIs/Controllers/Keyboard.png",
+		[InputDevice.DEVICE_MOUSE_KEYB] = "Data/Base.rte/GUIs/Controllers/Mouse.png",
+		[InputDevice.DEVICE_GAMEPAD_1] = "Data/Base.rte/GUIs/Controllers/Gamepad1.png",
+		[InputDevice.DEVICE_GAMEPAD_2] = "Data/Base.rte/GUIs/Controllers/Gamepad2.png",
+		[InputDevice.DEVICE_GAMEPAD_3] = "Data/Base.rte/GUIs/Controllers/Gamepad3.png",
+		[InputDevice.DEVICE_GAMEPAD_4] = "Data/Base.rte/GUIs/Controllers/Gamepad4.png"
+	};
 end
 
 function menu:Load()
@@ -671,14 +681,9 @@ function menu:MenuLogic(screen, player)
 
 	if self.MenuCurrent[player] == self.MenuData[player].LevelInfo then
 		if self.PlayerCount > 1 then
-			for i, actor in ipairs(self.MenuActor) do
-				i = i - 1;
-				local screen = self.Activity:ScreenOfPlayer(i);
-				if MovableMan:ValidMO(actor) then -- Just for incase
-					actor = ToAHuman(actor);
-					PrimitiveMan:DrawTextPrimitive(screen, actor.Pos - Vector(-2, 53), "You\n\xCE", false, 1);
-				end
-			end
+			local pos = Vector((player * 30) + 1600, 1190) - Vector(-2, -40);
+			PrimitiveMan:DrawTextPrimitive(screen, pos - Vector(0, 25), "\xCE", false, 1, 3.1);
+			PrimitiveMan:DrawBitmapPrimitive(screen, pos, self.InputDevices[UInputMan:GetInputDevice(player)], 0);
 		end
 	end
 
