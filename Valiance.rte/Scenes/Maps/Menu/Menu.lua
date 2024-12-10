@@ -81,6 +81,36 @@ function menu:InitializeTables()
 	};
 end
 
+function menu:LoadSaveFileEquipment()
+	local function checkRequirement(saveTable, menuTable)
+		local itemIDs = {};
+		for id, requirement in pairs(saveTable) do
+			for i, item in ipairs(menuTable) do
+				if id == item.ID then
+					local completeCount = 0;
+					for _, completed in pairs(requirement) do
+						if completed == true then
+							completeCount = completeCount + 1;
+						end
+					end
+					if completeCount == item.RequireCount then
+						menuTable[i].MetRequirements = true;
+					else
+						menuTable[i].MetRequirements = false;
+					end
+				end
+			end
+		end
+	end
+	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+			checkRequirement(self.SaveLoadSystem.SaveFile.Warriors, self.Warriors[player]);
+			checkRequirement(self.SaveLoadSystem.SaveFile.Primary, self.PrimaryWeapons[player]);
+			checkRequirement(self.SaveLoadSystem.SaveFile.OffHand, self.OffhandWeapons[player]);
+		end
+	end
+end
+
 function menu:Load()
 	MusicMan:ResetMusicState();
 
@@ -102,6 +132,31 @@ function menu:Load()
 	-- Will contain the table of the map
 	self.MapToLoad = {};
 	self.Gamemode = "";
+
+	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+			-- Character creation
+			self.Warriors[player] = table.Copy(ValianceMasterList.Warriors);
+
+			self.PrimaryWeapons[player] = table.Copy(ValianceMasterList.PrimaryWeapons);
+
+			self.OffhandWeapons[player] = {};
+			self.OffhandWeapons[player][1] = {["DisplayName"] = "EMPTY"};
+			for i, offhand in ipairs(ValianceMasterList.OffHandWeapons) do
+				table.insert(self.OffhandWeapons[player], offhand);
+			end
+
+			self.SelectedWarriors[player] = 0;
+			self.SelectedPrimaryWeapons[player] = 0;
+			self.SelectedOffhandWeapons[player] = 0;
+
+			self.WarriorsText[player] = { self.Warriors[player][self.SelectedWarriors[player] + 1].DisplayName };
+			self.PrimaryWeaponsText[player] = { self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].DisplayName };
+			self.OffhandWeaponsText[player] = { self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].DisplayName };
+		end
+	end
+
+	self:LoadSaveFileEquipment();
 
 	local sceneHeightAdd = self.PlayerCount > 1 and 120 or 0;
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
@@ -132,21 +187,6 @@ function menu:Load()
 			};
 
 			self.LockedIn[player] = false;
-
-			-- Character creation
-			self.Warriors[player] = table.Copy(ValianceMasterList.Warriors);
-
-			self.PrimaryWeapons[player] = table.Copy(ValianceMasterList.PrimaryWeapons);
-
-			self.OffhandWeapons[player] = table.Copy(ValianceMasterList.OffHandWeapons);
-
-			self.SelectedWarriors[player] = 0;
-			self.SelectedPrimaryWeapons[player] = 0;
-			self.SelectedOffhandWeapons[player] = 0;
-
-			self.WarriorsText[player] = { self.Warriors[player][self.SelectedWarriors[player] + 1].DisplayName };
-			self.PrimaryWeaponsText[player] = { self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].DisplayName };
-			self.OffhandWeaponsText[player] = { self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].DisplayName };
 
 			-- Menu
 			-- Center Vector(SceneMan.SceneWidth, SceneMan.SceneHeight + sceneHeightAdd) * 0.5;
@@ -722,6 +762,14 @@ function menu:DrawBitmaps(screen, menuPos)
 end
 
 function menu:ReplaceActor(player)
+	local metRequirements = self.Warriors[player][self.SelectedWarriors[player] + 1].MetRequirements;
+	if metRequirements == false then
+		self.WarriorsText[player][1] = "Keep playing to unlock!";
+		self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 3;
+		return;
+	end
+	self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 1;
+
 	local lastActor = self.MenuActor[player + 1]:Clone();
 	MovableMan:RemoveActor(self.MenuActor[player + 1]);
 	lastActor = ToAHuman(lastActor);
@@ -750,6 +798,14 @@ function menu:ReplaceActor(player)
 end
 
 function menu:ReplacePrimary(player)
+	local metRequirements = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].MetRequirements;
+	if metRequirements == false then
+		self.PrimaryWeaponsText[player][1] = "Keep playing to unlock!";
+		self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 3;
+		return;
+	end
+	self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 1;
+
 	local presetName = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].PresetName;
 	local techName = self.PrimaryWeapons[player][self.SelectedPrimaryWeapons[player] + 1].TechName;
 	local newPrimary = CreateHDFirearm(presetName, techName);
@@ -766,6 +822,20 @@ function menu:ReplacePrimary(player)
 end
 
 function menu:ReplaceOffHand(player)
+	local metRequirements = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].MetRequirements;
+	if metRequirements == false then
+		self.OffhandWeaponsText[player][1] = "Keep playing to unlock!";
+		self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 3;
+		return;
+	end
+	self.MenuCurrent[player].Buttons[self.MenuCurrentButton[player] + 1].Design = 1;
+
+	if (self.SelectedOffhandWeapons[player] + 1) == 1 then
+		if self.MenuActor[player + 1].EquippedBGItem then self.MenuActor[player + 1].EquippedBGItem:RemoveFromParent(); end
+		self.OffhandWeaponsText[player][1] = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].DisplayName;
+		return;
+	end
+
 	local presetName = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].PresetName;
 	local techName = self.OffhandWeapons[player][self.SelectedOffhandWeapons[player] + 1].TechName;
 	local newOffHand = CreateHeldDevice(presetName, techName);
@@ -844,8 +914,10 @@ function menu:BuildMenu(player)
 				BoxPrimitive(screen, posA + Vector(-1, -1) * 3, posB + Vector(1, 1) * 3, colors[4]),
 				BoxFillPrimitive(screen, posA + Vector(-1, -1), posA + Vector(-2, -2), colors[5])});
 
-				PrimitiveMan:DrawPrimitives(45, {
-				BitmapPrimitive(screen, pos, icon, 0, false, false)});
+				if icon then
+					PrimitiveMan:DrawPrimitives(45, {
+					BitmapPrimitive(screen, pos, icon, 0, false, false)});
+				end
 			end,
 			Buttons = {
 				{
