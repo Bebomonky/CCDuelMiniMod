@@ -31,6 +31,7 @@ function Create(self)
 	self.ValianceAHumanFoleySounds.ImpactHeavy = nil;
 
 	self.ValianceAHumanVOSounds = {};
+	self.ValianceAHumanVOSounds.Warcry = CreateSoundContainer("VO Warcry Valiance Musketeer", "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainSpoken = CreateSoundContainer("VO Pain Spoken Valiance Musketeer", "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainLight = CreateSoundContainer("VO Pain Light Valiance Musketeer", "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainMedium = CreateSoundContainer("VO Pain Medium Valiance Musketeer", "Valiance.rte");

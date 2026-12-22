@@ -1,4 +1,4 @@
--- Teaches the computer to kick, to fight when it has nothing in its hands, and to leave horses alone when nobody's riding them.
+-- Teaches the computer to kick, to show off, to fight when it has nothing in its hands, and to leave horses alone when nobody's riding them.
 -- Added by Moves.lua, because it has to come after MordhauMeleeAI, which decides everything else.
 local Shared = require("Actors/Shared/Scripts/Moves/Shared");
 
@@ -9,6 +9,17 @@ function Create(self)
 	self.ValianceMovesAITimer = Timer();
 	self.ValianceMovesAILookTimer = Timer();
 	self.ValianceMovesAIKickRange = 40;
+	self.ValianceMovesAIFlourishTimer = Timer();
+	self.ValianceMovesAIFlourishDelay = RangeRand(800, 2500);
+end
+
+-- Only while there's room, and nothing better to do
+local function maybeFlourish(self, weapon, distance)
+	if distance > 60 and self.ValianceMovesAIFlourishTimer:IsPastSimMS(self.ValianceMovesAIFlourishDelay) then
+		self.ValianceMovesAIFlourishTimer:Reset();
+		self.ValianceMovesAIFlourishDelay = RangeRand(800, 2500);
+		self.ValianceFlourishInput = math.random() < 0.2 and not Shared.IsSwinging(self) and not weapon:NumberValueExists("Mordhau_CurrentlyBlockingOrParrying");
+	end
 end
 
 local function wantsToKick(self, distance)
@@ -89,6 +100,8 @@ function ThreadedUpdateAI(self)
 				weapon:RemoveStringValue("Mordhau_AIAttackPhaseSetInput");
 				self.ValianceKickInput = true;
 			end
+		elseif target and MovableMan:ValidMO(target) then
+			maybeFlourish(self, weapon, SceneMan:ShortestDistance(self.Pos, target.Pos, SceneMan.SceneWrapsX).Magnitude);
 		end
 		return;
 	end

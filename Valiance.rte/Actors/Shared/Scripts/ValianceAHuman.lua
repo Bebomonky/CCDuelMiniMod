@@ -90,6 +90,9 @@ function OnMessage(self, message, object)
 	elseif message == "Valiance_MoveShout" then
 		-- Kicks, punches and charges. Not everyone has an extreme one
 		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds[object] or self.ValianceAHumanVOSounds.AttackLarge, 3, false);
+	elseif message == "Valiance_Warcry" then
+		local sounds = self.ValianceAHumanVOSounds;
+		CreateVoiceSoundEffect(self, sounds.Hold and math.random() < 0.34 and sounds.Hold or sounds.Warcry, 5, true);
 	end
 end
 

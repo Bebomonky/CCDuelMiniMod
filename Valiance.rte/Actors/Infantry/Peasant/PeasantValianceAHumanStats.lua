@@ -35,6 +35,7 @@ function Create(self)
 	local voice = roll < 0.25 and "George" or roll < 0.625 and "Dave" or "Bastard";
 
 	self.ValianceAHumanVOSounds = {};
+	self.ValianceAHumanVOSounds.Warcry = CreateSoundContainer("VO Warcry Valiance Peasant " .. voice, "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainSpoken = CreateSoundContainer("VO Pain Spoken Valiance Peasant " .. voice, "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainLight = CreateSoundContainer("VO Pain Light Valiance Peasant " .. voice, "Valiance.rte");
 	self.ValianceAHumanVOSounds.PainMedium = CreateSoundContainer("VO Pain Medium Valiance Peasant " .. voice, "Valiance.rte");

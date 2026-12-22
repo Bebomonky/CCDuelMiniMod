@@ -1,4 +1,4 @@
--- Charging: kicking at full sprint, for those with ValianceCanCharge in their stats script. Runs into people, throws them and knocks them down.
+-- Charging: kicking while sprinting, for those with ValianceCanCharge in their stats script. Runs into people, throws them and knocks them down.
 local Shared = require("Actors/Shared/Scripts/Moves/Shared");
 local Charge = {};
 
@@ -7,6 +7,10 @@ function Charge.Create(self)
 	self.ValianceChargeDuration = 3000;
 	self.ValianceChargeTimer = Timer();
 	self.ValianceChargeSprintMultiplier = self.ValianceAHumanSprintMultiplier;
+	-- How far into speeding up from a walk to a full sprint a player can charge, from 0 to 1. The computer waits for the full sprint
+	self.ValianceChargePlayerSprintFactor = 0.25;
+	-- Losing more speed than this ends the charge
+	self.ValianceChargeSlowdown = 0.1;
 	
 	self.ValianceChargeHitSound = Shared.CreateSound(self, "Charge Hit");
 	self.ValianceChargeBlockSound = Shared.CreateSound(self, "Kick Block");
@@ -59,14 +63,20 @@ local function hitTerrain(self, hitPos)
 	maybeHurtSelf(self, 0.2);
 end
 
+local function getNeededMultiplier(self)
+	local walk, sprint = self.ValianceAHumanWalkMultiplier, self.ValianceChargeSprintMultiplier;
+	return self:IsPlayerControlled() and walk + (sprint - walk) * self.ValianceChargePlayerSprintFactor or sprint;
+end
+
 function Charge.Update(self)
 	if not self.ValianceCharging then
 		-- Comes before the kick, so taking the input away means no kick
 		if self.ValianceCanCharge and self.ValianceKickInput and self.Status == Actor.STABLE and self.CompliSoundActorSprinting and not self.ValianceKicking and not self.ValianceLedgeGrabbing
-		and self.ValianceAHumanCurrentMoveMultiplier >= self.ValianceChargeSprintMultiplier then
+		and self.ValianceAHumanCurrentMoveMultiplier >= getNeededMultiplier(self) then
 			self.ValianceKickInput = false;
 			self.ValianceCharging = true;
 			self.ValianceChargeTimer:Reset();
+			self.ValianceChargeMinMultiplier = self.ValianceAHumanCurrentMoveMultiplier - self.ValianceChargeSlowdown;
 			self.ValianceAHumanSprintMultiplier = self.ValianceChargeSprintMultiplier * 1.3;
 			self:SetNumberValue("Valiance_Charging", 1);
 			self.ValianceAHumanFoleySounds.Attack:Play(self.Pos);
@@ -75,7 +85,7 @@ function Charge.Update(self)
 		return;
 	end
 	
-	if self.Status ~= Actor.STABLE or self.Health <= 0 or self.ValianceChargeTimer:IsPastSimMS(self.ValianceChargeDuration) or self.ValianceAHumanCurrentMoveMultiplier < self.ValianceChargeSprintMultiplier then
+	if self.Status ~= Actor.STABLE or self.Health <= 0 or self.ValianceChargeTimer:IsPastSimMS(self.ValianceChargeDuration) or self.ValianceAHumanCurrentMoveMultiplier < self.ValianceChargeMinMultiplier then
 		stop(self);
 		return;
 	end

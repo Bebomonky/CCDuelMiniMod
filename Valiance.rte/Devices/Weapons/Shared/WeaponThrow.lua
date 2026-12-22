@@ -3,6 +3,7 @@
 -- The movement, timing, speed and damage are from the original Mordhau mod.
 -- Needs to be listed between the weapon's MordhauStats.lua and MordhauSystem.lua in the .ini.
 local Flight = require("Devices/Weapons/Shared/ValianceFlight");
+local ExtraPhaseSets = require("Devices/Weapons/Shared/ExtraPhaseSets");
 
 local NAME = "Throw PhaseSet";
 -- In m/s, on top of the thrower's own speed
@@ -62,72 +63,24 @@ local THROWS = {
 	["Sawn-off Charleville Club"] = spinning(200, 200, 140, 2, 1.1, CLUB, HIGH),
 };
 
--- The usual swing, to copy everything from that a throw doesn't change
-local function findUsualSwing(self)
-	for _, phaseSet in ipairs(self.PhaseSets) do
-		if phaseSet.Name == self.PrimaryInputPhaseSetName then
-			return phaseSet;
-		end
-	end
-end
-
-local function addPhaseSet(self, throw, usual)
-	local phaseSet = {};
-	for key, value in pairs(usual) do
-		phaseSet[key] = value;
-	end
-	phaseSet.Name = NAME;
-	phaseSet.sameInputComboPhaseSet = nil;
-	phaseSet.Phases = {};
-	
-	local angle, offset = self.IdleRotation, {0, 0};
+local function addPhaseSet(self, throw)
+	local steps = {};
 	for i, step in ipairs(throw.steps) do
-		local phase = {};
-		for key, value in pairs(usual.Phases[1]) do
-			phase[key] = value;
-		end
-		phase.Name = "Throw " .. i;
-		phase.Duration = step.time;
-		phase.canBeBlockCancelled = i < #throw.steps;
-		phase.allowsPhaseSetBuffering = false;
-		phase.canComboOut = false;
-		phase.canBeBlocked = false;
-		phase.doesDamage = false;
-		phase.soundStart = nil;
-		phase.soundEnd = nil;
-		
-		phase.angleStart = angle;
-		phase.angleEnd = step.angle;
-		phase.angleEasingFunc = self.EaseLinear;
-		phase.stanceOffsetStart = Vector(offset[1], offset[2]);
-		phase.stanceOffsetEnd = Vector(step.offset[1], step.offset[2]);
-		phase.stanceEasingFunc = self.EaseLinear;
-		phase.frameStart = self.IdleFrame;
-		phase.frameEnd = self.IdleFrame;
-		phase.frameEasingFunc = self.EaseLinear;
-		phase.enterPhaseCallback = function (self) end
-		phase.constantCallback = function (self) end
-		phase.exitPhaseCallback = function (self) end
-		if i == #throw.steps then
-			phase.exitPhaseCallback = function (self)
-				-- Letting go has to wait until everything has been updated
-				self.ThrowRequested = true;
-				self:RequestSyncedUpdate();
-			end
-		end
-		phaseSet.Phases[i] = phase;
-		angle, offset = step.angle, step.offset;
+		steps[i] = {time = step.time, angle = step.angle, offset = step.offset, cancellable = i < #throw.steps};
 	end
-	table.insert(self.PhaseSets, phaseSet);
+	steps[#steps].onEnd = function (self)
+		-- Letting go has to wait until everything has been updated
+		self.ThrowRequested = true;
+		self:RequestSyncedUpdate();
+	end
+	return ExtraPhaseSets.Add(self, NAME, steps);
 end
 
 function Create(self)
 	local throw = THROWS[self.PresetName];
-	local usual = findUsualSwing(self);
-	if not throw or not usual then
+	if not throw or not addPhaseSet(self, throw) then
 		return;
 	end
-	addPhaseSet(self, throw, usual);
 	self.CanBeThrown = true;
 	Flight.Create(self);
 	
@@ -173,39 +126,12 @@ function OnDetach(self)
 	end
 end
 
-local function startThrow(self)
-	if self.PlayingPhaseSet then
-		-- MordhauSystem does it when the attack that's going on allows it
-		self:SetStringValue("Mordhau_AIAttackPhaseSetInput", NAME);
-	elseif self.FlinchCooldownTimer:IsPastSimMS(self.FlinchCooldown) and self.ParriedCooldownTimer:IsPastSimMS(self.ParryCooldown) then
-		-- Same as MordhauSystem's playPhaseSet, which we can't reach from here
-		self.CurrentPhaseSet = self.PhaseSetIndexForName[NAME];
-		self.CurrentPhase = 1;
-		self.CurrentPhaseData = nil;
-		self.CurrentPhaseSetInput = NAME;
-		self.PlayingPhaseSet = true;
-		self.PhaseTimer:Reset();
-		self.MessageReturn_BlockResponse = nil;
-		self.PhaseSetWasBlocked = false;
-		self.PhaseSetWasParried = false;
-		self.PhaseSetWasInterruptedByTerrain = false;
-		self.HFlipSwitches = 0;
-		self.HitMOTable = {};
-		self:SetNumberValue("Mordhau_AIWeaponCurrentlyAttacking", 1);
-		self:SetNumberValue("Mordhau_AIWeaponCurrentRange", self.PhaseSets[self.CurrentPhaseSet].AIRange);
-		self:RemoveNumberValue("Mordhau_AIBlockedAnAttack");
-		self:RemoveNumberValue("Mordhau_AIParriedAnAttack");
-		self:RequestSyncedUpdate();
-		self.SyncedMessageActorAboutPhaseSet = true;
-	end
-end
-
 function ThreadedUpdate(self)
 	-- Set by whoever holds it, see Moves/Throw.lua
 	if self:NumberValueExists("Valiance_ThrowInput") then
 		self:RemoveNumberValue("Valiance_ThrowInput");
 		if self.CanBeThrown and self.Parent and MovableMan:ValidMO(self.Parent) then
-			startThrow(self);
+			ExtraPhaseSets.Start(self, NAME);
 		end
 	end
 end
