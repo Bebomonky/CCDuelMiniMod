@@ -1,4 +1,4 @@
--- Riding, kicking, fighting with bare hands, climbing ledges and charging, for players and the computer.
+-- Riding, kicking, fighting with bare hands, climbing ledges, charging and throwing weapons, for players and the computer.
 -- This is the only script an actor needs for them. It has to come after ValianceAHuman and ActorMovementSounds.
 -- Charging is only for those with self.ValianceCanCharge = true in their stats script.
 
@@ -8,7 +8,8 @@ local moves = {
 	require("Actors/Shared/Scripts/Moves/Charge"),
 	require("Actors/Shared/Scripts/Moves/Kick"),
 	require("Actors/Shared/Scripts/Moves/Fists"),
-	require("Actors/Shared/Scripts/Moves/LedgeGrab")
+	require("Actors/Shared/Scripts/Moves/LedgeGrab"),
+	require("Actors/Shared/Scripts/Moves/Throw")
 };
 
 local meleeAIPath = "0CompliSoundEmporium.rte/Scripts/MordhauMeleeAI.lua";

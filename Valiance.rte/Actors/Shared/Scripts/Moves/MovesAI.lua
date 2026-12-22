@@ -1,6 +1,9 @@
--- Teaches the computer to kick, and to fight when it has nothing in its hands.
+-- Teaches the computer to kick, to fight when it has nothing in its hands, and to leave horses alone when nobody's riding them.
 -- Added by Moves.lua, because it has to come after MordhauMeleeAI, which decides everything else.
 local Shared = require("Actors/Shared/Scripts/Moves/Shared");
+
+-- How far they can see past a horse
+local SIGHT_RANGE = 450;
 
 function Create(self)
 	self.ValianceMovesAITimer = Timer();
@@ -14,7 +17,58 @@ local function wantsToKick(self, distance)
 	return distance < self.ValianceMovesAIKickRange and RangeRand(0, 100) < chance and self.ValianceKickCooldownTimer:IsPastSimMS(self.ValianceKickCooldown);
 end
 
+-- Horses that stand around belong to nobody, and the usual AI attacks everyone who isn't on its own team
+local function isFreeHorse(mo)
+	return mo.Team == Activity.NOTEAM and mo:NumberValueExists("Valiance_Horse");
+end
+
+-- side is optional, and leaves out everyone who isn't on that side of us: -1 for left, 1 for right
+local function findClosestEnemy(self, range, side)
+	local closest, closestDistance = nil, range;
+	for actor in MovableMan.Actors do
+		if actor.Team ~= self.Team and actor.Health > 0 and not isFreeHorse(actor) then
+			local offset = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX);
+			if offset.Magnitude < closestDistance and (not side or offset.X * side > 0) then
+				closest, closestDistance = actor, offset.Magnitude;
+			end
+		end
+	end
+	return closest;
+end
+
+local function ignoreFreeHorses(self)
+	local spotTargets = self.AI.SpotTargets;
+	self.AI.SpotTargets = function (...)
+		local mo, hitPoint = spotTargets(...);
+		if not mo or not isFreeHorse(mo) then
+			return mo, hitPoint;
+		end
+		-- See past it, or anyone could hide behind a horse
+		local side = SceneMan:ShortestDistance(self.Pos, mo.Pos, SceneMan.SceneWrapsX).X < 0 and -1 or 1;
+		local enemy = findClosestEnemy(self, SIGHT_RANGE, side);
+		if enemy then
+			local line = SceneMan:ShortestDistance(self.EyePos, enemy.Pos, SceneMan.SceneWrapsX);
+			if not SceneMan:CastStrengthRay(self.EyePos, line, 5, Vector(), 0, rte.grassID, SceneMan.SceneWrapsX) then
+				return enemy, Vector(enemy.Pos.X, enemy.Pos.Y);
+			end
+		end
+		return nil;
+	end
+end
+
 function ThreadedUpdateAI(self)
+	if self.AI and self.AI.SpotTargets then
+		if self.ValianceMovesAIFor ~= self.AI then
+			self.ValianceMovesAIFor = self.AI;
+			ignoreFreeHorses(self);
+		end
+		-- Its rider just got off, or was knocked off
+		local target = self.AI.Target;
+		if target and MovableMan:ValidMO(target) and isFreeHorse(target) then
+			self.AI.Target = nil;
+		end
+	end
+	
 	if self.Status ~= Actor.STABLE or not self.AI or not self.MeleeAI then
 		self.ValianceMovesAITarget = nil;
 		return;
@@ -49,7 +103,7 @@ function ThreadedUpdateAI(self)
 		target = self.ValianceMovesAITarget;
 		if self.ValianceMovesAILookTimer:IsPastSimMS(250) then
 			self.ValianceMovesAILookTimer:Reset();
-			target = MovableMan:GetClosestEnemyActor(self.Team, self.Pos, 80, Vector());
+			target = findClosestEnemy(self, 80);
 			self.ValianceMovesAITarget = target;
 		end
 	end

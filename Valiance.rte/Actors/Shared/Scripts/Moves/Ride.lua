@@ -56,7 +56,7 @@ end
 local function findHorse(self)
 	local closest, closestDistance = nil, REACH;
 	for actor in MovableMan.Actors do
-		if actor.Team == self.Team and actor.Health > 0 and actor:NumberValueExists("Valiance_Horse") and not actor:NumberValueExists("Valiance_HorseRider") then
+		if (actor.Team == self.Team or actor.Team == Activity.NOTEAM) and actor.Health > 0 and actor:NumberValueExists("Valiance_Horse") and not actor:NumberValueExists("Valiance_HorseRider") then
 			local distance = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX).Magnitude;
 			if distance < closestDistance then
 				closest, closestDistance = actor, distance;

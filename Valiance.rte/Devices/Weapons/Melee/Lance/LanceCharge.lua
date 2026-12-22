@@ -22,8 +22,16 @@ function Create(self)
 end
 
 function hasRoomToLower(self)
-	local enemy = MovableMan:GetClosestEnemyActor(self.Parent.Team, self.Parent.Pos, self.LanceRoomNeeded, Vector());
-	return not enemy or SceneMan:ShortestDistance(self.Parent.Pos, enemy.Pos, SceneMan.SceneWrapsX).X * self.Parent.FlipFactor < 0;
+	for actor in MovableMan.Actors do
+		-- Horses that nobody's riding don't matter
+		if actor.Team ~= self.Parent.Team and not (actor.Team == Activity.NOTEAM and actor:NumberValueExists("Valiance_Horse")) then
+			local offset = SceneMan:ShortestDistance(self.Parent.Pos, actor.Pos, SceneMan.SceneWrapsX);
+			if offset.Magnitude < self.LanceRoomNeeded and offset.X * self.Parent.FlipFactor >= 0 then
+				return false;
+			end
+		end
+	end
+	return true;
 end
 
 function OnDetach(self)

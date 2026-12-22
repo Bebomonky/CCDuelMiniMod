@@ -16,6 +16,9 @@ function Create(self)
 	self.StickTime = RangeRand(4000, 8000);
 	self.LieTime = 60000;
 	
+	-- How quickly the air slows it down
+	self.Drag = 0.01;
+	
 	-- Drawn pointing forward. Held upright, and brought level to throw.
 	self.CarryAngle = math.pi / 2;
 	

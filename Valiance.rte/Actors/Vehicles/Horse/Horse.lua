@@ -47,6 +47,50 @@ local function getBehind(self, rider)
 	MovableMan:AddActor(MovableMan:RemoveActor(self));
 end
 
+-- It's on the rider's side for as long as they're riding, so that their own weapons don't hit it, and then goes back to whoever had it.
+-- Those that stand around in levels should belong to nobody (Team = -1), so that anyone can take them.
+local function takeSides(self, rider)
+	if rider and not self.HorseOwnTeam then
+		self.HorseOwnTeam = self.Team;
+	end
+	local team = rider and rider.Team or self.HorseOwnTeam;
+	if team and self.Team ~= team then
+		MovableMan:ChangeActorTeam(self, team);
+	end
+	if not rider then
+		self.HorseOwnTeam = nil;
+	end
+end
+
+local function isSomeoneInside(self, rider)
+	for actor in MovableMan.Actors do
+		if actor.UniqueID ~= self.UniqueID and actor.UniqueID ~= rider.UniqueID and actor.Team ~= self.Team then
+			local offset = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX);
+			if math.abs(offset.X) < 45 and math.abs(offset.Y) < 45 then
+				return true;
+			end
+		end
+	end
+	return false;
+end
+
+local function setSolid(self, mo, solid)
+	mo.IgnoresActorHits = not solid;
+	for part in mo.Attachables do
+		setSolid(self, part, solid);
+	end
+end
+
+-- People can walk past a horse that nobody's riding, or it would block the way. Weapons hit it either way.
+-- With a rider it runs into people again, but not before everyone who was walking past is out of it, because that would crush them.
+local function updateSolid(self, rider)
+	local solid = rider ~= nil and (self.HorseSolid or not isSomeoneInside(self, rider));
+	if solid ~= self.HorseSolid then
+		self.HorseSolid = solid;
+		setSolid(self, self, solid);
+	end
+end
+
 -- Puts the rider in the saddle, or a bit closer to it if they're still getting on
 local function carry(self, rider)
 	if self.HorseRiderID ~= rider.UniqueID then
@@ -89,6 +133,9 @@ function SyncedUpdate(self)
 		self.HorseRiderID = nil;
 		self.HorseMounting = false;
 	end
+	
+	takeSides(self, rider);
+	updateSolid(self, rider);
 	
 	if direction ~= 0 and self.Health > 0 then
 		self.HFlipped = direction < 0;
