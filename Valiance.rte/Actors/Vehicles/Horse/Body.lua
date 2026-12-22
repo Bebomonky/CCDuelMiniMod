@@ -1,6 +1,7 @@
 -- How the horse stands and moves. The body hangs between two points, one over the back legs and one over the front ones.
 -- Every leg looks for the ground below its point and pushes the point up like a spring, and the rest of the body is posed around that.
 -- From Mordhau. Leg math by SunoMikey.
+local Tail = require("Actors/Vehicles/Horse/Tail");
 local Body = {};
 
 local BACK, FRONT = 1, 2;
@@ -87,6 +88,8 @@ function Body.Create(self)
 	self.HorseDead = false;
 	self.HorseDeathStagger = 0;
 	self.HorseDeathTimer = Timer();
+	
+	Tail.Create(self);
 	
 	self.HorseJumpSound = CreateSoundContainer("Horse Gear Jump", "Valiance.rte");
 	self.HorseLandSound = CreateSoundContainer("Horse Gear Land", "Valiance.rte");
@@ -429,6 +432,7 @@ function Body.Update(self, direction, jump)
 	self.AngularVel = 0;
 	
 	poseBody(self);
+	Tail.Update(self, getPart, dt);
 	for set = 1, 2 do
 		poseLegs(self, set, legs[set]);
 	end
