@@ -419,6 +419,8 @@ function gameplay:CenterCameras()
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		local actor = self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) and self.Data.Player[player];
 		if actor and self.Activity:GetViewState(player) == Activity.NORMAL and MovableMan:ValidMO(actor) then
+			-- So that riding a horse doesn't move the camera as well
+			actor:SetNumberValue("Valiance_HasCamera", 1);
 			local lookAhead = SceneMan:ShortestDistance(actor.Pos, actor.ViewPoint, SceneMan.SceneWrapsX);
 			self.Activity:FollowWithCamera(player, actor.Pos + lookAhead:SetMagnitude(math.max(lookAhead.Magnitude - actor.AimDistance, 0)), 0.15);
 		else

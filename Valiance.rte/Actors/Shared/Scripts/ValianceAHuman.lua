@@ -87,6 +87,9 @@ function OnMessage(self, message, object)
 		end
 	elseif message == "Valiance_CannotReload" then
 		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.CannotReload, 4, false);
+	elseif message == "Valiance_MoveShout" then
+		-- Kicks, punches and charges. Not everyone has an extreme one
+		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds[object] or self.ValianceAHumanVOSounds.AttackLarge, 3, false);
 	end
 end
 
@@ -310,7 +313,7 @@ function ThreadedUpdate(self)
 	end
 	
 	-- Jumping
-	if controller:IsState(Controller.BODY_JUMPSTART) == true and controller:IsState(Controller.BODY_CROUCH) == false and self.ValianceAHumanJumpTimer:IsPastSimMS(self.ValianceAHumanJumpDelay) and not self.CompliSoundActorIsJumping and not self.CompliSoundActorWasInAir then
+	if not self.ValianceRiding and controller:IsState(Controller.BODY_JUMPSTART) == true and controller:IsState(Controller.BODY_CROUCH) == false and self.ValianceAHumanJumpTimer:IsPastSimMS(self.ValianceAHumanJumpDelay) and not self.CompliSoundActorIsJumping and not self.CompliSoundActorWasInAir then
 		if (isPlayerControlled and self.CompliSoundActorFootContacts[1] == true or self.CompliSoundActorFootContacts[2] == true) or self.CompliSoundActorWasInAir == false then
 			local jumpStrength = sprinting and self.ValianceAHumanJumpStrength * 2 or self.ValianceAHumanJumpStrength;
 			local jumpVec = Vector(0, -self.ValianceAHumanJumpStrength)

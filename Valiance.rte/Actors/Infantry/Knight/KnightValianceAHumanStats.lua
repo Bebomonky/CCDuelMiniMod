@@ -1,5 +1,7 @@
 function Create(self)
 	self.ValianceAHumanJumpStrength = 6.0;
+	-- Kicking at full sprint runs people over
+	self.ValianceCanCharge = true;
 	
 	self.ValianceAHumanAccelerationFactor = 0.4;
 	self.ValianceAHumanDecelerationFactor = 1.0;

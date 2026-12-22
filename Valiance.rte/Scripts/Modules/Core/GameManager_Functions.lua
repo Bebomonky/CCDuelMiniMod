@@ -1,3 +1,4 @@
+local View = require("Scripts/Modules/View");
 
 function DuelGamemode:HandleMessage(message, object)
 	if message == "InitiateGame" then
@@ -29,7 +30,7 @@ end
 	Name: FollowWithCamera( Player, Target, Smoothing )
 	Desc: Glides the player's view towards the target, call it on every update. Smoothing is the part of the way covered each time.
 		The game's own scrolling rounds its position down every frame, so when moving right or down it stops short of the target:
-		around 10 pixels at 60 FPS, and more the higher the framerate. So do the gliding here, and tell the game to go right there.
+		around 10 pixels at 60 FPS, and more the higher the framerate. So do the gliding here, and put the view right there.
 	StopCameraFollow( Player ): start from wherever the view is next time, for when something else moved it.
 ------------------------------------------------------------]]
 function DuelGamemode:FollowWithCamera(player, target, smoothing)
@@ -39,12 +40,14 @@ function DuelGamemode:FollowWithCamera(player, target, smoothing)
 	pos = pos + SceneMan:ShortestDistance(pos, target, SceneMan.SceneWrapsX) * smoothing;
 	SceneMan:WrapPosition(pos);
 	self.CameraPos[player] = pos;
-	CameraMan:SetScrollTarget(pos, 1000, screen);
+	self.CameraTarget = self.CameraTarget or {};
+	self.CameraTarget[player] = View.Set(screen, pos, self.CameraTarget[player]);
 end
 
 function DuelGamemode:StopCameraFollow(player)
 	if self.CameraPos then
 		self.CameraPos[player] = nil;
+		self.CameraTarget[player] = nil;
 	end
 end
 
