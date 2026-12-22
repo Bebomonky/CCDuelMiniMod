@@ -30,6 +30,8 @@ function DuelGamemode:StartActivity(isNewGame)
 	self:LoadCoreModules(self.isNewGame);
 
 	self.saveLoadSystem:LoadDataFile("SaveFile", "SaveFile", self.game.SaveFile, false);
+	self.saveLoadSystem:LoadSettings();
+	self.saveLoadSystem:LoadLoadouts();
 
 	if self.isNewGame then
 		if not self:IsMenu() then

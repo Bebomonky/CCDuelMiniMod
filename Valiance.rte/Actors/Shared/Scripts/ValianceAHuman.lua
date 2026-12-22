@@ -2,6 +2,10 @@
 -- Tightly integrated with CompliSound ActorMovementSounds.
 
 function CreateVoiceSoundEffect(self, soundContainer, priority, canOverridePriority)
+	-- The dead don't talk. Their last cry is played by the killing blow, in ThreadedUpdate
+	if self.Health <= 0 then
+		return;
+	end
 	if canOverridePriority == nil then
 		canOverridePriority = false;
 	end
@@ -81,6 +85,8 @@ function OnMessage(self, message, object)
 		elseif object.blockType == "Disarmed" then
 			CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.Disarmed, 4, true);
 		end
+	elseif message == "Valiance_CannotReload" then
+		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.CannotReload, 4, false);
 	end
 end
 
@@ -157,11 +163,25 @@ function Create(self)
 	end
 	
 	self.ValianceAHumanLightWeapons = {};
+	self.ValianceAHumanLightWeapons["Shortsword"] = true;
+	self.ValianceAHumanLightWeapons["Axe"] = true;
+	self.ValianceAHumanLightWeapons["Peasant Pan"] = true;
+	self.ValianceAHumanLightWeapons["Sawn-off Charleville Club"] = true;
 	
 	self.ValianceAHumanMediumWeapons = {};
 	self.ValianceAHumanMediumWeapons["Longsword"] = true;
+	self.ValianceAHumanMediumWeapons["Flail"] = true;
+	self.ValianceAHumanMediumWeapons["Peasant Fork"] = true;
+	self.ValianceAHumanMediumWeapons["Peasant Shovel"] = true;
 	
 	self.ValianceAHumanHeavyWeapons = {};
+	self.ValianceAHumanHeavyWeapons["Greatsword"] = true;
+	self.ValianceAHumanHeavyWeapons["Halberd"] = true;
+	self.ValianceAHumanHeavyWeapons["Maul"] = true;
+	self.ValianceAHumanHeavyWeapons["Greataxe"] = true;
+	self.ValianceAHumanHeavyWeapons["Lance"] = true;
+	self.ValianceAHumanHeavyWeapons["Charleville Club"] = true;
+	self.ValianceAHumanHeavyWeapons["Peasant Club"] = true;
 	
 	-- Here so it's not nil
 	self.ValianceAHumanVoiceSound = self.ValianceAHumanVOSounds.PainSpoken;
@@ -189,7 +209,17 @@ function ThreadedUpdate(self)
 	--
 	--
 	-- Health
-	if self.Health < self.ValianceAHumanLastHealth then
+	if self.Health <= 0 then
+		if self.ValianceAHumanLastHealth > 0 then
+			-- Killed: cut off whatever was being said for one last cry
+			self.ValianceAHumanVoiceSound:Stop(-1);
+			if self.Head then
+				self.ValianceAHumanVoiceSound = self.ValianceAHumanVOSounds.Death or self.ValianceAHumanVOSounds.PainSerious;
+				self.ValianceAHumanVoiceSound:Play(self.Pos);
+			end
+		end
+		self.ValianceAHumanLastHealth = self.Health;
+	elseif self.Health < self.ValianceAHumanLastHealth then
 		local doGenericPain = true;
 		
 		if self.ValianceAHumanHasFGArm and not self.FGArm then
@@ -335,5 +365,12 @@ function ThreadedUpdate(self)
 		
 		self:GetLimbPath(AHuman.FGROUND, Actor.WALK).BaseTravelSpeedMultiplier = self.ValianceAHumanCurrentMoveMultiplier;
 		self:GetLimbPath(AHuman.BGROUND, Actor.WALK).BaseTravelSpeedMultiplier = self.ValianceAHumanCurrentMoveMultiplier;
+	end
+end
+
+function Destroy(self)
+	-- Gibbed or removed while saying something. A last cry may finish after the body has settled
+	if self.ValianceAHumanVoiceSound and (self.Health > 0 or not self.Head) then
+		self.ValianceAHumanVoiceSound:Stop(-1);
 	end
 end

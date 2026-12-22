@@ -3,6 +3,8 @@ local game = {};
 function game:Initialize(activity)
 	-- System Settings
 	self.Settings = {
+		-- Skips the run after "To battle!" and the look around the map before a match
+		SkipCutscenes = false
 	};
 
 	--Save Information

@@ -8,6 +8,10 @@ function Create(self)
 	self.ValianceAHumanSprintingRotAngleOffset = -0.15;
 	self.ValianceAHumanCrouchRunAmount = 1.0;
 	
+	-- How well the computer fights in melee, from 0 to 1. The game's AI skill for the team lowers it by up to half.
+	-- An enemy's Skill in a level replaces this.
+	self.MeleeAISkill = 0.9;
+	
 	self.CompliSoundActorTerrainSoundDefaultVolumeOverride = 1.0;
 	self.CompliSoundActorTerrainSoundPitchOverride = 1.0;
 
@@ -39,6 +43,7 @@ function Create(self)
 	self.ValianceAHumanVOSounds.BlockLight = CreateSoundContainer("VO Block Light Valiance Crusader", "Valiance.rte");
 	self.ValianceAHumanVOSounds.BlockMedium = CreateSoundContainer("VO Block Medium Valiance Crusader", "Valiance.rte");
 	self.ValianceAHumanVOSounds.DeathEpic = CreateSoundContainer("VO Death Epic Valiance Crusader", "Valiance.rte");
+	self.ValianceAHumanVOSounds.CannotReload = CreateSoundContainer("VO Cannot Reload Valiance Crusader", "Valiance.rte");
 	self.ValianceAHumanVOSounds.Disarmed = CreateSoundContainer("VO Disarmed Valiance Crusader", "Valiance.rte");
 	self.ValianceAHumanVOSounds.Gasp = CreateSoundContainer("VO Gasp Valiance Crusader", "Valiance.rte");
 	self.ValianceAHumanVOSounds.LostArm = CreateSoundContainer("VO Lost Arm Valiance Crusader", "Valiance.rte");

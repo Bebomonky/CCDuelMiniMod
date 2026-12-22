@@ -85,6 +85,7 @@ function gameplay:Create(map, level, gamemode)
 
 	self.Data.CPUTeam = self.Activity.CPUTeam;
 	self.Data.CPUPlayer = {}; -- AHuman() Stores the amount of CPU actors for the game
+	self.Data.CPUSkills = {}; -- float Melee skills from the level still to be handed over, by UniqueID
 	self.Data.CPUIsDead = {}; -- bool See if the CPU is truely dead
 	self.Data.CPUCount = 0; -- This keeps track based on CPUPlayers that are left
 	self.Data.CPUDeathCount = 0; -- This is to eventually equal to the amount of TotalCPU
@@ -162,10 +163,7 @@ function gameplay:Create(map, level, gamemode)
 		actor.MaxHealth = info.MaxHealth;
 
 		if info.Skill then
-			local varTable = {};
-			varTable.varName = "skill";
-			varTable.newValue = info.Skill;
-			actor:SendMessage("Mordhau_AIChangeVar", varTable);
+			self.CPUSkills[actor.UniqueID] = info.Skill;
 	
 			actor.FGArm.GripStrength = math.max(actor.FGArm.GripStrength, actor.FGArm.GripStrength * (info.Skill * 5));
 			actor.BGArm.GripStrength = math.max(actor.BGArm.GripStrength, actor.BGArm.GripStrength * (info.Skill * 5));	
@@ -174,10 +172,7 @@ function gameplay:Create(map, level, gamemode)
 		gameplay:NeverGib(actor);
 
 		if info.Primary then
-			local device = CreateHDFirearm(info.Primary);
-			gameplay:NeverGib(device);
-			actor:AddInventoryItem(device);
-			actor:EquipFirearm(true);
+			ValianceMasterList.GivePrimary(actor, info.Primary, true, gameplay.PrepareWeapon);
 		end
 
 		if info.OffHand then
@@ -280,7 +275,7 @@ function gameplay:Create(map, level, gamemode)
 	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
 		if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
 			local team = self.Activity:GetTeamOfPlayer(player);
-			self.HUDHandler:SetCinematicBars(team, true, 100);
+			self.HUDHandler:SetCinematicBars(team, not self.Activity.saveLoadSystem.Settings.SkipCutscenes, 100);
 		end
 	end
 end
@@ -295,7 +290,16 @@ function gameplay:NeverGib(att)
 	end
 end
 
+-- Weapons shouldn't break in a match, except for thrown ones, which are supposed to
+function gameplay.PrepareWeapon(device)
+	if not IsThrownDevice(device) then
+		gameplay:NeverGib(device);
+	end
+end
+
 function gameplay:Update()
+
+	self:CenterCameras();
 
 	-- Game has is restarting so we prevent everything from running
 	if self.SetToRestart then self:Restart(); return end;
@@ -336,11 +340,24 @@ function gameplay:Update()
 				self.Data.CPUPlayer[1]:GetController().InputMode = Controller.CIM_DISABLED;
 				local centerScene = Vector(SceneMan.SceneWidth, SceneMan.SceneHeight) * 0.5;
 
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 0", centerScene, 1, 2000, false, true, false, spawnPlayers);
+				if self.Activity.saveLoadSystem.Settings.SkipCutscenes then
+					spawnPlayers();
+					spawnCPU();
+					setupFinished();
+					-- Start on the players, instead of gliding over from where the view was
+					for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+						if self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) then
+							self.Activity:SetViewState(Activity.NORMAL, player);
+							self.Activity:FollowWithCamera(player, self.Data.Player[player].Pos, 1);
+						end
+					end
+				else
+					self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 0", centerScene, 1, 2000, false, true, false, spawnPlayers);
 
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 1", playerPos, 1, 2000, false, true, false, spawnCPU);
+					self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 1", playerPos, 1, 2000, false, true, false, spawnCPU);
 
-				self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 2", cpuPos, 1, 2000, false, true, false, setupFinished);
+					self.HUDHandler:QueueCameraPanEvent(0, "ValianceIntroPan 2", cpuPos, 1, 2000, false, true, false, setupFinished);
+				end
 				self.IntroSequence = true;
 			end
 
@@ -392,6 +409,21 @@ function gameplay:Update()
 
 	if self.Data.MatchEnded then
 		self:OnEnd();
+	end
+end
+
+-- Keeps each living fighter in the middle of their screen. The game itself looks ahead to where you aim even when you're just standing there,
+-- so leave that out, and only look ahead as far as aiming a bow or gun does. Camera pans and dead players have their own view.
+function gameplay:CenterCameras()
+	if not self.Data or not self.Data.Player then return end;
+	for player = Activity.PLAYER_1, Activity.MAXPLAYERCOUNT - 1 do
+		local actor = self.Activity:PlayerActive(player) and self.Activity:PlayerHuman(player) and self.Data.Player[player];
+		if actor and self.Activity:GetViewState(player) == Activity.NORMAL and MovableMan:ValidMO(actor) then
+			local lookAhead = SceneMan:ShortestDistance(actor.Pos, actor.ViewPoint, SceneMan.SceneWrapsX);
+			self.Activity:FollowWithCamera(player, actor.Pos + lookAhead:SetMagnitude(math.max(lookAhead.Magnitude - actor.AimDistance, 0)), 0.15);
+		else
+			self.Activity:StopCameraFollow(player);
+		end
 	end
 end
 
@@ -473,6 +505,16 @@ function gameplay:UpdateCPUList()
 	for i, actor in ipairs(self.Data.CPUPlayer) do
 		if MovableMan:ValidMO(actor) then
 			if not actor:IsDead() then
+				-- The script that listens to this only gets added by the weapon once the actor is in the scene
+				local skill = self.Data.CPUSkills[actor.UniqueID];
+				if skill and actor:HasScript("0CompliSoundEmporium.rte/Scripts/MordhauMeleeAI.lua") then
+					local varTable = {};
+					varTable.varName = "skill";
+					varTable.newValue = skill;
+					actor:SendMessage("Mordhau_AIChangeVar", varTable);
+					self.Data.CPUSkills[actor.UniqueID] = nil;
+				end
+				
 				local closestEnemy = MovableMan:GetClosestEnemyActor(actor.Team, actor.Pos, 600, Vector());
 				if closestEnemy then
 					if actor.AIMode ~= Actor.AIMODE_BRAINHUNT then
@@ -604,10 +646,7 @@ function gameplay:CreatePlayer(player, presetName, team, primary, offHand)
 	gameplay:NeverGib(actor);
 
 	if primary then
-		local device = CreateHDFirearm(primary);
-		gameplay:NeverGib(device);
-		actor:AddInventoryItem(device);
-		actor:EquipFirearm(true);
+		ValianceMasterList.GivePrimary(actor, primary, true, gameplay.PrepareWeapon);
 	end
 
 	if offHand then

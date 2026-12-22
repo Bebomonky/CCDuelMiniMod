@@ -48,12 +48,12 @@ function HUD:DrawText(screen, pos, txt, col)
 		-- "All" the way Down here in the Drawn Primitive Man
 
 		-- P is for position because I hate myself
-		local p =  Vector(x + w / 2, y + 12);
+		local p =  Vector(x + math.floor(w / 2), y + 12);
 
 		-- F is for failed to find image file with following path and name
 		local f = self.Activity.ModuleName .. "/Effects/Font/Big/" .. col .. "/" .. string.byte(c) .. ".png";
 
-		PrimitiveMan:DrawBitmapPrimitive(screen, pos + p, f, 0);
+		PrimitiveMan:DrawBitmapPrimitive(screen, Vector(math.floor(pos.X), math.floor(pos.Y)) + p, f, 0);
 		x = x + w;
 	end
 end

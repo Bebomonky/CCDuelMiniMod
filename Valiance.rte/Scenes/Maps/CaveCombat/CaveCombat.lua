@@ -27,14 +27,15 @@ end
 ------------------------------------------------------------]]
 function level:PlayerSpawns(data)
 	if data.Gamemode == "campaign" or data.Gamemode == "challenge" then
+		-- At least half a screen (480) from the edge of the map, or the view can't center on the players
 		data.Spawns = {
-			Pos = Vector(346.407, 531.673),
+			Pos = Vector(500, 505),
 			DistanceBetweenPlayers = 25
 		};
 	elseif data.Gamemode == "sandbox" then
 		data.Spawns = {
 			Random = {
-				Vector(346.407, 531.673),
+				Vector(500, 505),
 				Vector(807.36, 542.72),
 				Vector(1260.34, 552.58),
 				Vector(1689.54, 543.3),

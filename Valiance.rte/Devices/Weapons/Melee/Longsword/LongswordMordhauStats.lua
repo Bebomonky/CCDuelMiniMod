@@ -1615,12 +1615,12 @@ function Create(self)
 	Phase.woundBleedMultiplier = 1.0;
 	Phase.staminaDamageMultiplier = 1.0;
 	Phase.dismemberInsteadOfGibbing = true;
-	Phase.rayVecFirstPos = Vector(0, 7);
-	Phase.rayVecSecondPos = Vector(0, -20);
-	Phase.rayDensity = 14;
-	Phase.rayRange = 7;
+	Phase.rayVecFirstPos = Vector(-1, 7);
+	Phase.rayVecSecondPos = Vector(1, 7);
+	Phase.rayDensity = 3;
+	Phase.rayRange = 27;
 	Phase.rayTerrainRangeMultiplier = 0.5;
-	Phase.rayAngle = 0;
+	Phase.rayAngle = 90;
 	
 	Phase.frameStart = 2;
 	Phase.frameEnd = 0;
