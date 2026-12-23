@@ -3,8 +3,9 @@ NOT ORIGINAL
 The sounds listed here were not made for Valiance.
 They were taken from the Mordhau mod for Cortex Command (Mordhau.rte).
 
-2592 sounds in 52 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
+2675 sounds in 53 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
 
+  83  Valiance.rte/Actors/Emplacements/Catapult/Sounds
    5  Valiance.rte/Actors/Infantry/Archer/Sounds/CannotReload
   53  Valiance.rte/Actors/Infantry/Archer/Sounds/Gear
  135  Valiance.rte/Actors/Infantry/Archer/Sounds/VO
@@ -2756,3 +2757,88 @@ Valiance.rte/Devices/Weapons/Thrown/ThrowingKnife/Sounds
   Throw3.ogg          <-  Mordhau.rte/Devices/Weapons/Thrown/ThrowingKnife/Sounds/ThrowingKnife_Throw_003.ogg
   Throw4.ogg          <-  Mordhau.rte/Devices/Weapons/Thrown/ThrowingKnife/Sounds/ThrowingKnife_Throw_004.ogg
   Throw5.ogg          <-  Mordhau.rte/Devices/Weapons/Thrown/ThrowingKnife/Sounds/ThrowingKnife_Throw_005.ogg
+
+Valiance.rte/Actors/Emplacements/Catapult/Sounds
+  BarrelFlightLoop1.ogg     <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_BarrelFlightLoop_001.ogg
+  BarrelImpact1.ogg         <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_BarrelImpact_001.ogg
+  BarrelImpact2.ogg         <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_BarrelImpact_002.ogg
+  BarrelImpact3.ogg         <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_BarrelImpact_003.ogg
+  BaseCharge1.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_BaseCharge_001.ogg
+  BaseCharge2.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_BaseCharge_002.ogg
+  BaseCharge3.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_BaseCharge_003.ogg
+  BaseCharge4.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_BaseCharge_004.ogg
+  Charge1.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Charge_001.ogg
+  Charge2.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Charge_002.ogg
+  Charge3.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Charge_003.ogg
+  Charge4.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Charge_004.ogg
+  ChargeFull1.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_ChargeFull_001.ogg
+  ChargeFull2.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_ChargeFull_002.ogg
+  ChargeFull3.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_ChargeFull_003.ogg
+  EarlyLaunch1.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_EarlyLaunch_001.ogg
+  EarlyLaunch2.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_EarlyLaunch_002.ogg
+  EarlyLaunch3.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_EarlyLaunch_003.ogg
+  FlameEnd1.ogg             <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameEnd_001.ogg
+  FlameEnd2.ogg             <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameEnd_002.ogg
+  FlameEnd3.ogg             <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameEnd_003.ogg
+  FlameLoop1.ogg            <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameLoop_001.ogg
+  FlameStart1.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameStart_001.ogg
+  FlameStart2.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameStart_002.ogg
+  FlameStart3.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameStart_003.ogg
+  FlameStart4.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlameStart_004.ogg
+  FlightLoop1.ogg           <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_FlightLoop_001.ogg
+  LargeImpact1.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_001.ogg
+  LargeImpact2.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_002.ogg
+  LargeImpact3.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_003.ogg
+  LargeImpact4.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_004.ogg
+  LargeImpact5.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_005.ogg
+  LargeImpact6.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Impact_006.ogg
+  LargeRumble1.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Rumble_001.ogg
+  LargeRumble2.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Rumble_002.ogg
+  LargeRumble3.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Rumble_003.ogg
+  LargeSweetener1.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_001.ogg
+  LargeSweetener2.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_002.ogg
+  LargeSweetener3.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_003.ogg
+  LargeSweetener4.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_004.ogg
+  LargeSweetener5.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_005.ogg
+  LargeSweetener6.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_006.ogg
+  LargeSweetener7.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_007.ogg
+  LargeSweetener8.ogg       <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Large_Sweetener_008.ogg
+  LaunchSweetener1.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_001.ogg
+  LaunchSweetener2.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_002.ogg
+  LaunchSweetener3.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_003.ogg
+  LaunchSweetener4.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_004.ogg
+  LaunchSweetener5.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_005.ogg
+  LaunchSweetener6.ogg      <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_LaunchSweetener_006.ogg
+  Lock1.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_001.ogg
+  Lock2.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_002.ogg
+  Lock3.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_003.ogg
+  Lock4.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_004.ogg
+  Lock5.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_005.ogg
+  Lock6.ogg                 <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_Lock_006.ogg
+  Pre1.ogg                  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Pre_001.ogg
+  Pre2.ogg                  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Pre_002.ogg
+  Pre3.ogg                  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Pre_003.ogg
+  Pre4.ogg                  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Pre_004.ogg
+  Pre5.ogg                  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Pre_005.ogg
+  ProjectileLaunch1.ogg     <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_ProjectileLaunch_001.ogg
+  ProjectileLaunch2.ogg     <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_ProjectileLaunch_002.ogg
+  ProjectileLaunch3.ogg     <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_ProjectileLaunch_003.ogg
+  ProjectileLaunch4.ogg     <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_ProjectileLaunch_004.ogg
+  Release1.ogg              <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Release_001.ogg
+  Release2.ogg              <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Release_002.ogg
+  Release3.ogg              <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Release_003.ogg
+  Release4.ogg              <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Release_004.ogg
+  RockClusterSeparate1.ogg  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockClusterSeparate_001.ogg
+  RockClusterSeparate2.ogg  <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockClusterSeparate_002.ogg
+  RockOn1.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_RockOn_001.ogg
+  RockOn2.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_RockOn_002.ogg
+  RockOn3.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_RockOn_003.ogg
+  RockOn4.ogg               <-  Mordhau.rte/Actors/Emplacements/Catapult/Sounds/Catapult_Reload_RockOn_004.ogg
+  RockletFlightLoop1.ogg    <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockletFlightLoop_001.ogg
+  RockletImpact1.ogg        <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockletImpact_001.ogg
+  RockletImpact2.ogg        <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockletImpact_002.ogg
+  RockletImpact3.ogg        <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_RockletImpact_003.ogg
+  SmallImpact1.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_001.ogg
+  SmallImpact2.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_002.ogg
+  SmallImpact3.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_003.ogg
+  SmallImpact4.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_004.ogg

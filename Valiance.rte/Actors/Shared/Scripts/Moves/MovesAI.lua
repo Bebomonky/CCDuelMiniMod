@@ -1,4 +1,4 @@
--- Teaches the computer to kick, to show off, to fight when it has nothing in its hands, and to leave horses alone when nobody's riding them.
+-- Teaches the computer to kick, to show off, to fight when it has nothing in its hands, and to leave horses and catapults alone when nobody's using them.
 -- Added by Moves.lua, because it has to come after MordhauMeleeAI, which decides everything else.
 local Shared = require("Actors/Shared/Scripts/Moves/Shared");
 
@@ -28,16 +28,16 @@ local function wantsToKick(self, distance)
 	return distance < self.ValianceMovesAIKickRange and RangeRand(0, 100) < chance and self.ValianceKickCooldownTimer:IsPastSimMS(self.ValianceKickCooldown);
 end
 
--- Horses that stand around belong to nobody, and the usual AI attacks everyone who isn't on its own team
-local function isFreeHorse(mo)
-	return mo.Team == Activity.NOTEAM and mo:NumberValueExists("Valiance_Horse");
+-- Horses and catapults that stand around belong to nobody, and the usual AI attacks everyone who isn't on its own team
+local function isFree(mo)
+	return mo.Team == Activity.NOTEAM and (mo:NumberValueExists("Valiance_Horse") or mo:NumberValueExists("Valiance_Catapult"));
 end
 
 -- side is optional, and leaves out everyone who isn't on that side of us: -1 for left, 1 for right
 local function findClosestEnemy(self, range, side)
 	local closest, closestDistance = nil, range;
 	for actor in MovableMan.Actors do
-		if actor.Team ~= self.Team and actor.Health > 0 and not isFreeHorse(actor) then
+		if actor.Team ~= self.Team and actor.Health > 0 and not isFree(actor) then
 			local offset = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX);
 			if offset.Magnitude < closestDistance and (not side or offset.X * side > 0) then
 				closest, closestDistance = actor, offset.Magnitude;
@@ -47,14 +47,14 @@ local function findClosestEnemy(self, range, side)
 	return closest;
 end
 
-local function ignoreFreeHorses(self)
+local function ignoreFree(self)
 	local spotTargets = self.AI.SpotTargets;
 	self.AI.SpotTargets = function (...)
 		local mo, hitPoint = spotTargets(...);
-		if not mo or not isFreeHorse(mo) then
+		if not mo or not isFree(mo) then
 			return mo, hitPoint;
 		end
-		-- See past it, or anyone could hide behind a horse
+		-- See past it, or anyone could hide behind one
 		local side = SceneMan:ShortestDistance(self.Pos, mo.Pos, SceneMan.SceneWrapsX).X < 0 and -1 or 1;
 		local enemy = findClosestEnemy(self, SIGHT_RANGE, side);
 		if enemy then
@@ -71,11 +71,11 @@ function ThreadedUpdateAI(self)
 	if self.AI and self.AI.SpotTargets then
 		if self.ValianceMovesAIFor ~= self.AI then
 			self.ValianceMovesAIFor = self.AI;
-			ignoreFreeHorses(self);
+			ignoreFree(self);
 		end
 		-- Its rider just got off, or was knocked off
 		local target = self.AI.Target;
-		if target and MovableMan:ValidMO(target) and isFreeHorse(target) then
+		if target and MovableMan:ValidMO(target) and isFree(target) then
 			self.AI.Target = nil;
 		end
 	end

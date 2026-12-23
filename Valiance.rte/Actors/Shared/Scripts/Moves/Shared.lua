@@ -91,8 +91,17 @@ end
 
 -- Whether they're free to start something that takes the whole body
 function Shared.CanStart(self)
-	return self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceRiding and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceLedgeGrabbing
+	return self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceRiding and not self.ValianceCrewing and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceLedgeGrabbing
 	and not self.ValianceFistsBusy and not Shared.IsSwinging(self);
+end
+
+-- Aiming behind them would turn them around, so aim just as far up or down in front instead.
+-- The pie menu uses the aim to choose from it, so leave that alone.
+function Shared.AimForward(controller, flipFactor)
+	local aim = controller.AnalogAim;
+	if aim.X * flipFactor < 0 and not controller:IsState(Controller.PIE_MENU_ACTIVE) then
+		controller.AnalogAim = Vector(-aim.X, aim.Y);
+	end
 end
 
 function Shared.StopFeet(controller)

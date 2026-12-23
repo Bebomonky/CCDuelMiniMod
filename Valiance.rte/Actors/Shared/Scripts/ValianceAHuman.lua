@@ -316,7 +316,7 @@ function ThreadedUpdate(self)
 	end
 	
 	-- Jumping
-	if not self.ValianceRiding and controller:IsState(Controller.BODY_JUMPSTART) == true and controller:IsState(Controller.BODY_CROUCH) == false and self.ValianceAHumanJumpTimer:IsPastSimMS(self.ValianceAHumanJumpDelay) and not self.CompliSoundActorIsJumping and not self.CompliSoundActorWasInAir then
+	if not self.ValianceRiding and not self.ValianceCrewing and controller:IsState(Controller.BODY_JUMPSTART) == true and controller:IsState(Controller.BODY_CROUCH) == false and self.ValianceAHumanJumpTimer:IsPastSimMS(self.ValianceAHumanJumpDelay) and not self.CompliSoundActorIsJumping and not self.CompliSoundActorWasInAir then
 		if (isPlayerControlled and self.CompliSoundActorFootContacts[1] == true or self.CompliSoundActorFootContacts[2] == true) or self.CompliSoundActorWasInAir == false then
 			local jumpStrength = sprinting and self.ValianceAHumanJumpStrength * 2 or self.ValianceAHumanJumpStrength;
 			local jumpVec = Vector(0, -self.ValianceAHumanJumpStrength)

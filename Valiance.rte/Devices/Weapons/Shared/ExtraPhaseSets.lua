@@ -34,7 +34,7 @@ end
 --   cancellable: whether blocking stops it.
 --   interruptible: whether an attack can start in the middle of it.
 --   swing: the name of an attack, to hurt people just like that one does.
---   onEnd: called when it's over. There's nothing for the start, because MordhauSystem only ever calls that once per weapon.
+--   onEnd: called when it's over.
 -- Everything else is the same as in the weapon's usual swing. Returns nothing if it doesn't have one.
 function ExtraPhaseSets.Add(self, name, steps)
 	local usual = ExtraPhaseSets.Find(self, self.PrimaryInputPhaseSetName);

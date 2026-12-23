@@ -1,24 +1,28 @@
 -- The burning puddle left by a firepot: a handful of blobs of fuel that spill out, settle and heat up everybody near them.
+-- Bigger fires have a stats script before this one, that changes some of these.
 
 function Create(self)
 	-- How far fuel can spill, and how far away from it people get hot, from when it's about to go out to when it's fresh
-	self.SpillRange = 160;
+	self.BlobCount = self.BlobCount or 12;
+	self.SpillSpeed = self.SpillSpeed or 12.5;
+	self.SpillHeight = self.SpillHeight or 3;
+	self.SpillRange = self.SpillRange or 160;
 	self.BurnRangeMin = 39;
 	self.BurnRangeMax = 78;
 	-- Heat added per second by each blob, doubled while it's fresh. At 90, people catch fire.
 	self.BurnRate = 3;
 	
-	self.LoopSound = CreateSoundContainer("BurnLoop Valiance Firepot", "Valiance.rte");
-	self.EndSound = CreateSoundContainer("BurnEnd Valiance Firepot", "Valiance.rte");
+	self.LoopSound = self.LoopSound or CreateSoundContainer("BurnLoop Valiance Firepot", "Valiance.rte");
+	self.EndSound = self.EndSound or CreateSoundContainer("BurnEnd Valiance Firepot", "Valiance.rte");
 	self.LoopSound:Play(self.Pos);
 	
 	self.Origin = Vector(self.Pos.X, self.Pos.Y);
 	self.BurnTime = self.Lifetime - 1000;
 	self.Fuel = {};
-	for i = 1, 12 do
+	for i = 1, self.BlobCount do
 		table.insert(self.Fuel, {
 			Pos = Vector(self.Pos.X, self.Pos.Y),
-			Vel = Vector(12.5 * ((i - 1) / 11 - 0.5) + RangeRand(-1, 1), RangeRand(-3, 0)),
+			Vel = Vector(self.SpillSpeed * ((i - 1) / (self.BlobCount - 1) - 0.5) + RangeRand(-1, 1), RangeRand(-self.SpillHeight, 0)),
 			Bounces = math.random(6, 8),
 			Lifetime = self.BurnTime - math.random(0, 1000),
 			SmokeTimer = Timer(),

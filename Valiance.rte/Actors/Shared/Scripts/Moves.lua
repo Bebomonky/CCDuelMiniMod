@@ -1,10 +1,11 @@
--- Riding, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries and flourishes, for players and the computer.
+-- Riding, working catapults, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries and flourishes, for players and the computer.
 -- This is the only script an actor needs for them. It has to come after ValianceAHuman and ActorMovementSounds.
 -- Charging is only for those with self.ValianceCanCharge = true in their stats script.
 
 -- In the order they run. Warcries and flourishes can take over the keys of other moves. A rider's feet don't do anything else, and charging uses the same key as kicking, so it has to get to it first
 local moves = {
 	require("Actors/Shared/Scripts/Moves/Gestures"),
+	require("Actors/Shared/Scripts/Moves/Crew"),
 	require("Actors/Shared/Scripts/Moves/Ride"),
 	require("Actors/Shared/Scripts/Moves/Charge"),
 	require("Actors/Shared/Scripts/Moves/Kick"),

@@ -88,7 +88,7 @@ end
 
 function Fists.Update(self)
 	-- A hand that's holding something is not a fist
-	if self.EquippedItem or self.EquippedBGItem or self.Status ~= Actor.STABLE or self.Health <= 0 or self.ValianceLedgeGrabbing or not (self.FGArm or self.BGArm) then
+	if self.EquippedItem or self.EquippedBGItem or self.Status ~= Actor.STABLE or self.Health <= 0 or self.ValianceLedgeGrabbing or self.ValianceCrewing or not (self.FGArm or self.BGArm) then
 		if self.ValianceFistsRaised then
 			lower(self);
 		end

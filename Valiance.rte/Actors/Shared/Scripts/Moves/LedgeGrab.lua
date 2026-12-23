@@ -132,7 +132,7 @@ end
 
 -- Jumped high enough to get over without climbing. Only the hands do something here: they push off the edge on the way
 local function updateVault(self)
-	local free = self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceRiding and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceFistsBusy and not Shared.IsSwinging(self);
+	local free = self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceRiding and not self.ValianceCrewing and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceFistsBusy and not Shared.IsSwinging(self);
 	if not self.ValianceLedgeVaulting then
 		if not self.ValianceLedgeJumped then
 			return;

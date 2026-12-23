@@ -35,12 +35,22 @@ MOVING
 
 ITEMS
 
-  Pick up, get on or off        F                       Pie menu to pick up,
-    a horse                                               no default for horses (1)
+  Pick up, get on or off        F                       Pie menu to pick up, no default
+    a horse or catapult                                   for horses and catapults (1)
   Drop the held item            G                       Pie menu
   Previous / next weapon        1 / 2                   Pie menu
   Pie menu                      Right mouse button      Left trigger, or B / Circle
   Previous / next warrior       Q / E                   Left / right bumper
+
+CATAPULT (stand at its back and pick it up)
+
+  Launch                        Left mouse button       Right trigger, or A / Cross
+  Draw it further               R (hold)                No default (1)
+  Choose what to load           Pie menu                Pie menu
+  Climb into the spoon          F, when somebody else   No default (1)
+                                  is working it
+  Let go                        F                       No default (1)
+
 
 VALIANCE'S MENU
 
@@ -49,7 +59,7 @@ VALIANCE'S MENU
   Back                          Right mouse button      B / Circle
 
 (1) Gamepads have no button for "Reload Weapon" or "Pick Up Device" by default. Give them one in the settings, or you
-    can't hold a block or ride. Reload is also in the pie menu, but that only blocks for a moment.
+    can't hold a block, ride or use catapults. Reload is also in the pie menu, but that only blocks for a moment.
 (2) Knight, Crusader and Commander only, about a second into a sprint. Everyone else kicks.
 
 
@@ -65,6 +75,7 @@ GOOD TO KNOW
   Warhammer         Shoves instead of stabbing.
   Flail             Hold the flourish key to keep twirling it.
   Riding            Walk left or right to ride, and jump to jump. The horse speeds up by itself.
+  Catapults         They load themselves again for as long as somebody holds on. Whoever sits in the spoon can launch it too.
   Skip cutscenes    There's a setting for it in Valiance's menu.
 
 
@@ -79,7 +90,7 @@ KEYBOARD ONLY                   WASD LAYOUT             ARROW KEYS LAYOUT
   Attack                        H                       Numpad 1
   Aim further                   J                       Numpad 2
   Block, reload                 R                       Numpad .
-  Pick up, horse                F                       Numpad 6
+  Pick up, horse, catapult      F                       Numpad 6
   Drop                          B                       Numpad 9
   Previous / next weapon        Q / E                   Numpad 7 / 8
   Pie menu                      K                       Numpad 3

@@ -1,6 +1,7 @@
 -- Riding a horse: the Pick Up key gets on when there's nothing to pick up, and off again.
 -- The horse does the moving and carries the rider, see Actors/Vehicles/Horse. This passes on what the rider wants it to do.
 local View = require("Scripts/Modules/View");
+local Shared = require("Actors/Shared/Scripts/Moves/Shared");
 local Ride = {};
 
 local REACH = 35;
@@ -26,12 +27,9 @@ function Ride.ThreadedUpdate(self)
 		return;
 	end
 	
-	-- Aiming behind the horse would turn the rider around, so aim just as far up or down in front of it instead.
-	-- The pie menu uses the aim to choose from it, so leave that alone.
 	local horse = MovableMan:FindObjectByUniqueID(self:GetNumberValue("Valiance_RidingHorse"));
-	local aim = controller.AnalogAim;
-	if horse and IsActor(horse) and aim.X * ToActor(horse).FlipFactor < 0 and not controller:IsState(Controller.PIE_MENU_ACTIVE) then
-		controller.AnalogAim = Vector(-aim.X, aim.Y);
+	if horse and IsActor(horse) then
+		Shared.AimForward(controller, ToActor(horse).FlipFactor);
 	end
 	
 	local direction = (controller:IsState(Controller.MOVE_RIGHT) and 1 or 0) - (controller:IsState(Controller.MOVE_LEFT) and 1 or 0);
@@ -176,7 +174,7 @@ function Ride.Update(self)
 		return;
 	end
 	
-	local canRide = self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceLedgeGrabbing;
+	local canRide = self.Status == Actor.STABLE and self.Health > 0 and not self.ValianceCrewing and not self.ValianceKicking and not self.ValianceCharging and not self.ValianceLedgeGrabbing;
 	if not canRide then
 		self.ValianceHorseInReach = false;
 		return;
