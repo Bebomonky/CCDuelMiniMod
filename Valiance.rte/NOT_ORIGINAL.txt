@@ -3,26 +3,30 @@ NOT ORIGINAL
 The sounds listed here were not made for Valiance.
 They were taken from the Mordhau mod for Cortex Command (Mordhau.rte).
 
-2675 sounds in 53 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
+3266 sounds in 58 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
 
   83  Valiance.rte/Actors/Emplacements/Catapult/Sounds
    5  Valiance.rte/Actors/Infantry/Archer/Sounds/CannotReload
   53  Valiance.rte/Actors/Infantry/Archer/Sounds/Gear
- 135  Valiance.rte/Actors/Infantry/Archer/Sounds/VO
+ 209  Valiance.rte/Actors/Infantry/Archer/Sounds/VO
   80  Valiance.rte/Actors/Infantry/Commander/Sounds/Gear
   10  Valiance.rte/Actors/Infantry/Commander/Sounds/Moves
- 223  Valiance.rte/Actors/Infantry/Commander/Sounds/VO
+ 252  Valiance.rte/Actors/Infantry/Commander/Sounds/VO
   10  Valiance.rte/Actors/Infantry/Crusader/Sounds/CannotReload
+  52  Valiance.rte/Actors/Infantry/Crusader/Sounds/VO/Callouts
+ 260  Valiance.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod
   10  Valiance.rte/Actors/Infantry/Knight/Sounds/CannotReload
+  51  Valiance.rte/Actors/Infantry/Knight/Sounds/VO/Callouts
   47  Valiance.rte/Actors/Infantry/Musketeer/Sounds/Gear
- 145  Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
+ 218  Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
   16  Valiance.rte/Actors/Infantry/Peasant/Sounds/Gear
-  51  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard
-  49  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Dave
-  51  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/George
+  64  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard
+  62  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Dave
+  66  Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/George
    3  Valiance.rte/Actors/Shared/Sounds/Charge
   21  Valiance.rte/Actors/Shared/Sounds/Fists
   15  Valiance.rte/Actors/Shared/Sounds/Kick
+   1  Valiance.rte/Actors/Shared/Sounds/Wind
   32  Valiance.rte/Actors/Vehicles/Horse/Sounds/Damage
   23  Valiance.rte/Actors/Vehicles/Horse/Sounds/Gear
   54  Valiance.rte/Actors/Vehicles/Horse/Sounds/Movement
@@ -58,6 +62,7 @@ They were taken from the Mordhau mod for Cortex Command (Mordhau.rte).
   36  Valiance.rte/Devices/Weapons/Thrown/Shared/Sounds
   20  Valiance.rte/Devices/Weapons/Thrown/ThrowingAxe/Sounds
   34  Valiance.rte/Devices/Weapons/Thrown/ThrowingKnife/Sounds
+  10  Valiance.rte/Effects/Sounds/Splat
 
 
 EVERY FILE, AND THE FILE IT WAS COPIED FROM
@@ -125,6 +130,23 @@ Valiance.rte/Actors/Infantry/Archer/Sounds/Gear
   MoveCreak19.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/GearSounds/Gear_MoveComponent_Creak_019.ogg
 
 Valiance.rte/Actors/Infantry/Archer/Sounds/VO
+  Archers1.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_001.ogg
+  Archers2.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_002.ogg
+  Archers3.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_003.ogg
+  Archers4.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_004.ogg
+  Archers5.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_005.ogg
+  Archers6.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_006.ogg
+  Archers7.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_007.ogg
+  Archers8.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_008.ogg
+  Archers9.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_009.ogg
+  Archers10.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_010.ogg
+  Archers11.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_011.ogg
+  Archers12.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_012.ogg
+  Archers13.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_013.ogg
+  Archers14.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_014.ogg
+  Archers15.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_015.ogg
+  Archers16.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_016.ogg
+  Archers17.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Archers_017.ogg
   AttackExtreme1.ogg   <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_AttackExtreme_001.ogg
   AttackExtreme2.ogg   <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_AttackExtreme_002.ogg
   AttackExtreme3.ogg   <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_AttackExtreme_003.ogg
@@ -188,6 +210,18 @@ Valiance.rte/Actors/Infantry/Archer/Sounds/VO
   Disarmed3.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_FrustratedSerious_003.ogg
   Disarmed4.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_FrustratedSerious_004.ogg
   Disarmed5.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_FrustratedSerious_005.ogg
+  Losing1.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_001.ogg
+  Losing2.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_002.ogg
+  Losing3.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_003.ogg
+  Losing4.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_004.ogg
+  Losing5.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_005.ogg
+  Losing6.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_006.ogg
+  Losing7.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_007.ogg
+  Losing8.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_008.ogg
+  Losing9.ogg          <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_009.ogg
+  Losing10.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_010.ogg
+  Losing11.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_011.ogg
+  Losing12.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Losing_012.ogg
   LostArm1.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_LostArm_001.ogg
   LostArm2.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_LostArm_002.ogg
   LostArm3.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_LostArm_003.ogg
@@ -254,12 +288,57 @@ Valiance.rte/Actors/Infantry/Archer/Sounds/VO
   Rage6.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Rage_006.ogg
   Rage7.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Rage_007.ogg
   Rage8.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Rage_008.ogg
+  Spot1.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_001.ogg
+  Spot2.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_002.ogg
+  Spot3.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_003.ogg
+  Spot4.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_004.ogg
+  Spot5.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_005.ogg
+  Spot6.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_006.ogg
+  Spot7.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_007.ogg
+  Spot8.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_008.ogg
+  Spot9.ogg            <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_009.ogg
+  Spot10.ogg           <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Spot_010.ogg
   StaminaDeplete1.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoveryExtreme_001.ogg
   StaminaDeplete2.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoveryExtreme_002.ogg
   StaminaDeplete3.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoveryExtreme_003.ogg
   StaminaRecover1.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoverySerious_001.ogg
   StaminaRecover2.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoverySerious_002.ogg
   StaminaRecover3.ogg  <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_RecoverySerious_003.ogg
+  Victory1.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_001.ogg
+  Victory2.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_002.ogg
+  Victory3.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_003.ogg
+  Victory4.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_004.ogg
+  Victory5.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_005.ogg
+  Victory6.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_006.ogg
+  Victory7.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_007.ogg
+  Victory8.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_008.ogg
+  Victory9.ogg         <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_009.ogg
+  Victory10.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_010.ogg
+  Victory11.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_011.ogg
+  Victory12.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_012.ogg
+  Victory13.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_013.ogg
+  Victory14.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_014.ogg
+  Victory15.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_015.ogg
+  Victory16.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_016.ogg
+  Victory17.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_017.ogg
+  Victory18.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_018.ogg
+  Victory19.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_019.ogg
+  Victory20.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_020.ogg
+  Victory21.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_021.ogg
+  Victory22.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Happy_022.ogg
+  Victory23.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Victory_001.ogg
+  Victory24.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Victory_002.ogg
+  Victory25.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Victory_003.ogg
+  Victory26.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Victory_004.ogg
+  Victory27.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_Victory_005.ogg
+  Victory28.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_001.ogg
+  Victory29.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_002.ogg
+  Victory30.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_003.ogg
+  Victory31.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_004.ogg
+  Victory32.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_005.ogg
+  Victory33.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_006.ogg
+  Victory34.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_007.ogg
+  Victory35.ogg        <-  Mordhau.rte/Actors/Infantry/Archer/Sounds/VO/RageGirl/RageGirl_VictorySpoken_008.ogg
 
 Valiance.rte/Actors/Infantry/Commander/Sounds/Gear
   CrouchStandTink1.ogg   <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/GearSounds/Gear_CrouchStandComponent_Tink_001.ogg
@@ -356,6 +435,12 @@ Valiance.rte/Actors/Infantry/Commander/Sounds/Moves
   Swing5.ogg   <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/Commander_FistSweetener_005.ogg
 
 Valiance.rte/Actors/Infantry/Commander/Sounds/VO
+  Archers1.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_001.ogg
+  Archers2.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_002.ogg
+  Archers3.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_003.ogg
+  Archers4.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_004.ogg
+  Archers5.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_005.ogg
+  Archers6.ogg            <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Archers_006.ogg
   AttackExtreme1.ogg      <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_BattleScream_001.ogg
   AttackExtreme1Echo.ogg  <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_BattleScream_Atmosphere_001.ogg
   AttackExtreme2.ogg      <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_BattleScream_002.ogg
@@ -551,6 +636,29 @@ Valiance.rte/Actors/Infantry/Commander/Sounds/VO
   PainSerious14Echo.ogg   <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_PainSerious_Atmosphere_014.ogg
   PainSerious15.ogg       <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_PainSerious_015.ogg
   PainSerious15Echo.ogg   <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_PainSerious_Atmosphere_015.ogg
+  Spot1.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_001.ogg
+  Spot2.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_002.ogg
+  Spot3.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_003.ogg
+  Spot4.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_004.ogg
+  Spot5.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_005.ogg
+  Spot6.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_006.ogg
+  Spot7.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_007.ogg
+  Spot8.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_008.ogg
+  Spot9.ogg               <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_009.ogg
+  Spot10.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_010.ogg
+  Spot11.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_011.ogg
+  Spot12.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_012.ogg
+  Spot13.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_013.ogg
+  Spot14.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_014.ogg
+  Spot15.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_015.ogg
+  Spot16.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_016.ogg
+  Spot17.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_017.ogg
+  Spot18.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_018.ogg
+  Spot19.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_019.ogg
+  Spot20.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_020.ogg
+  Spot21.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_021.ogg
+  Spot22.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_022.ogg
+  Spot23.ogg              <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_Spot_023.ogg
   StaminaDeplete1.ogg     <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_RecoveryExtreme_001.ogg
   StaminaDeplete2.ogg     <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_RecoveryExtreme_002.ogg
   StaminaDeplete3.ogg     <-  Mordhau.rte/Actors/Infantry/Commander/Sounds/VO/Destroyer/Destroyer_RecoveryExtreme_003.ogg
@@ -654,6 +762,11 @@ Valiance.rte/Actors/Infantry/Musketeer/Sounds/Gear
   MoveCloth20.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/GearSounds/Gear_MoveComponent_Cloth_020.ogg
 
 Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
+  Archers1.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Archers_001.ogg
+  Archers2.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Archers_002.ogg
+  Archers3.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Archers_003.ogg
+  Archers4.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Archers_004.ogg
+  Archers5.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Archers_005.ogg
   AttackExtreme1.ogg   <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_AttackExtreme_001.ogg
   AttackExtreme2.ogg   <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_AttackExtreme_002.ogg
   AttackExtreme3.ogg   <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_AttackExtreme_003.ogg
@@ -713,6 +826,16 @@ Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
   Disarmed2.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_FrustratedSerious_002.ogg
   Disarmed3.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_FrustratedSerious_003.ogg
   Disarmed4.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_FrustratedSerious_004.ogg
+  Losing1.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_001.ogg
+  Losing2.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_002.ogg
+  Losing3.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_003.ogg
+  Losing4.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_004.ogg
+  Losing5.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_005.ogg
+  Losing6.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_006.ogg
+  Losing7.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_007.ogg
+  Losing8.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_008.ogg
+  Losing9.ogg          <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_009.ogg
+  Losing10.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Losing_010.ogg
   LostArm1.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_LostArm_001.ogg
   LostArm2.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_LostArm_002.ogg
   LostArm3.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_LostArm_003.ogg
@@ -791,6 +914,40 @@ Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
   Rage3.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Rage_003.ogg
   Rage4.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Rage_004.ogg
   Rage5.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Rage_005.ogg
+  Spot1.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_001.ogg
+  Spot2.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_002.ogg
+  Spot3.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_003.ogg
+  Spot4.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_004.ogg
+  Spot5.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_005.ogg
+  Spot6.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_006.ogg
+  Spot7.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_007.ogg
+  Spot8.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_008.ogg
+  Spot9.ogg            <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_009.ogg
+  Spot10.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_010.ogg
+  Spot11.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_011.ogg
+  Spot12.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_012.ogg
+  Spot13.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_013.ogg
+  Spot14.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_014.ogg
+  Spot15.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_015.ogg
+  Spot16.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_016.ogg
+  Spot17.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_017.ogg
+  Spot18.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_018.ogg
+  Spot19.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_019.ogg
+  Spot20.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_020.ogg
+  Spot21.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_021.ogg
+  Spot22.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_022.ogg
+  Spot23.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_023.ogg
+  Spot24.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_024.ogg
+  Spot25.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_025.ogg
+  Spot26.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_026.ogg
+  Spot27.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_027.ogg
+  Spot28.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_028.ogg
+  Spot29.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_029.ogg
+  Spot30.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_030.ogg
+  Spot31.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_031.ogg
+  Spot32.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_032.ogg
+  Spot33.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_033.ogg
+  Spot34.ogg           <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Spot_034.ogg
   StaminaDeplete1.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoveryExtreme_001.ogg
   StaminaDeplete2.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoveryExtreme_002.ogg
   StaminaDeplete3.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoveryExtreme_003.ogg
@@ -799,6 +956,30 @@ Valiance.rte/Actors/Infantry/Musketeer/Sounds/VO
   StaminaRecover1.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoverySerious_001.ogg
   StaminaRecover2.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoverySerious_002.ogg
   StaminaRecover3.ogg  <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_RecoverySerious_003.ogg
+  Victory1.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_001.ogg
+  Victory2.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_002.ogg
+  Victory3.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_003.ogg
+  Victory4.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_004.ogg
+  Victory5.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_005.ogg
+  Victory6.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_006.ogg
+  Victory7.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_007.ogg
+  Victory8.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_008.ogg
+  Victory9.ogg         <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Happy_009.ogg
+  Victory10.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_001.ogg
+  Victory11.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_002.ogg
+  Victory12.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_003.ogg
+  Victory13.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_004.ogg
+  Victory14.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_005.ogg
+  Victory15.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_Victory_006.ogg
+  Victory16.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_001.ogg
+  Victory17.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_002.ogg
+  Victory18.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_003.ogg
+  Victory19.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_004.ogg
+  Victory20.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_005.ogg
+  Victory21.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_006.ogg
+  Victory22.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_007.ogg
+  Victory23.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_008.ogg
+  Victory24.ogg        <-  Mordhau.rte/Actors/Infantry/Musketeer/Sounds/VO/Balderdasher/Balderdasher_VictorySpoken_009.ogg
 
 Valiance.rte/Actors/Infantry/Peasant/Sounds/Gear
   JumpCloth1.ogg   <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/GearSounds/Gear_JumpComponent_Cloth_001.ogg
@@ -857,6 +1038,11 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard
   Invalid3.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Invalid_003.ogg
   Invalid4.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Invalid_004.ogg
   Invalid5.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Invalid_005.ogg
+  Losing1.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Losing_001.ogg
+  Losing2.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Losing_002.ogg
+  Losing3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Losing_003.ogg
+  Losing4.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Losing_004.ogg
+  Losing5.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Losing_005.ogg
   Pain1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Pain_001.ogg
   Pain2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Pain_002.ogg
   Pain3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Pain_003.ogg
@@ -870,6 +1056,14 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard
   Scream3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Scream_003.ogg
   Scream4.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Scream_004.ogg
   Scream5.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Scream_005.ogg
+  Spot1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_001.ogg
+  Spot2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_002.ogg
+  Spot3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_003.ogg
+  Spot4.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_004.ogg
+  Spot5.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_005.ogg
+  Spot6.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_006.ogg
+  Spot7.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_007.ogg
+  Spot8.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Bastard/Bastard_Spot_008.ogg
 
 Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Dave
   AttackLarge1.ogg  <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_AttackLarge_001.ogg
@@ -908,6 +1102,9 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Dave
   Invalid3.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Invalid_003.ogg
   Invalid4.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Invalid_004.ogg
   Invalid5.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Invalid_005.ogg
+  Losing1.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Losing_001.ogg
+  Losing2.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Losing_002.ogg
+  Losing3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Losing_003.ogg
   Pain1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Pain_001.ogg
   Pain2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Pain_002.ogg
   Pain3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Pain_003.ogg
@@ -921,6 +1118,16 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/Dave
   Scream2.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Scream_002.ogg
   Scream3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Scream_003.ogg
   Scream4.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Scream_004.ogg
+  Spot1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_001.ogg
+  Spot2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_002.ogg
+  Spot3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_003.ogg
+  Spot4.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_004.ogg
+  Spot5.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_005.ogg
+  Spot6.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_006.ogg
+  Spot7.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_007.ogg
+  Spot8.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_008.ogg
+  Spot9.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_009.ogg
+  Spot10.ogg        <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/Dave/Dave_Spot_010.ogg
 
 Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/George
   AttackLarge1.ogg  <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_AttackLarge_001.ogg
@@ -960,6 +1167,11 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/George
   Invalid4.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Invalid_004.ogg
   Invalid5.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Invalid_005.ogg
   Invalid6.ogg      <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Invalid_006.ogg
+  Losing1.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Losing_001.ogg
+  Losing2.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Losing_002.ogg
+  Losing3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Losing_003.ogg
+  Losing4.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Losing_004.ogg
+  Losing5.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Losing_005.ogg
   Pain1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Pain_001.ogg
   Pain2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Pain_002.ogg
   Pain3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Pain_003.ogg
@@ -974,6 +1186,16 @@ Valiance.rte/Actors/Infantry/Peasant/Sounds/VO/George
   Scream3.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Scream_003.ogg
   Scream4.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Scream_004.ogg
   Scream5.ogg       <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Scream_005.ogg
+  Spot1.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_001.ogg
+  Spot2.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_002.ogg
+  Spot3.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_003.ogg
+  Spot4.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_004.ogg
+  Spot5.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_005.ogg
+  Spot6.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_006.ogg
+  Spot7.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_007.ogg
+  Spot8.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_008.ogg
+  Spot9.ogg         <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_009.ogg
+  Spot10.ogg        <-  Mordhau.rte/Actors/Infantry/Peasant/Sounds/VO/George/George_Spot_010.ogg
 
 Valiance.rte/Actors/Shared/Sounds/Charge
   Hit1.ogg  <-  Mordhau.rte/Actors/Shared/Sounds/Tackle/Tackle_Impact_001.ogg
@@ -2842,3 +3064,387 @@ Valiance.rte/Actors/Emplacements/Catapult/Sounds
   SmallImpact2.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_002.ogg
   SmallImpact3.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_003.ogg
   SmallImpact4.ogg          <-  Mordhau.rte/Actors/Emplacements/Catapult/CompliSound/Catapult_Small_Impact_004.ogg
+
+Valiance.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod
+  Archers1.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Archers_001.ogg
+  Archers2.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Archers_002.ogg
+  Archers3.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Archers_003.ogg
+  Archers4.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Archers_004.ogg
+  Archers5.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Archers_005.ogg
+  AttackLarge1.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLarge_001.ogg
+  AttackLarge2.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLarge_002.ogg
+  AttackLarge3.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLarge_003.ogg
+  AttackLarge4.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLarge_004.ogg
+  AttackLarge5.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLarge_005.ogg
+  AttackLight1.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_001.ogg
+  AttackLight2.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_002.ogg
+  AttackLight3.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_003.ogg
+  AttackLight4.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_004.ogg
+  AttackLight5.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_005.ogg
+  AttackLight6.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_006.ogg
+  AttackLight7.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_007.ogg
+  AttackLight8.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_008.ogg
+  AttackLight9.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_009.ogg
+  AttackLight10.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_010.ogg
+  AttackLight11.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_011.ogg
+  AttackLight12.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_012.ogg
+  AttackLight13.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackLight_013.ogg
+  AttackMedium1.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_001.ogg
+  AttackMedium2.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_002.ogg
+  AttackMedium3.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_003.ogg
+  AttackMedium4.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_004.ogg
+  AttackMedium5.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_005.ogg
+  AttackMedium6.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_006.ogg
+  AttackMedium7.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_007.ogg
+  AttackMedium8.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_008.ogg
+  AttackMedium9.ogg       <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_009.ogg
+  AttackMedium10.ogg      <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_010.ogg
+  AttackMedium11.ogg      <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_AttackMedium_011.ogg
+  Battlecry1.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_001.ogg
+  Battlecry2.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_002.ogg
+  Battlecry3.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_003.ogg
+  Battlecry4.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_004.ogg
+  Battlecry5.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_005.ogg
+  Battlecry6.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_006.ogg
+  Battlecry7.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Battlecry_007.ogg
+  DeathEpic1.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_DeathEpic_001.ogg
+  DeathEpic2.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_DeathEpic_002.ogg
+  DeathEpic3.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_DeathEpic_003.ogg
+  DeathEpic4.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_DeathEpic_004.ogg
+  FrustratedLight1.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_001.ogg
+  FrustratedLight2.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_002.ogg
+  FrustratedLight3.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_003.ogg
+  FrustratedLight4.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_004.ogg
+  FrustratedLight5.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_005.ogg
+  FrustratedLight6.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_006.ogg
+  FrustratedLight7.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_007.ogg
+  FrustratedLight8.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedLight_008.ogg
+  FrustratedMedium1.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedMedium_001.ogg
+  FrustratedMedium2.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedMedium_002.ogg
+  FrustratedMedium3.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedMedium_003.ogg
+  FrustratedMedium4.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedMedium_004.ogg
+  FrustratedMedium5.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedMedium_005.ogg
+  FrustratedSerious1.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedSerious_001.ogg
+  FrustratedSerious2.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedSerious_002.ogg
+  FrustratedSerious3.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_FrustratedSerious_003.ogg
+  Gasp1.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Gasp_001.ogg
+  Gasp2.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Gasp_002.ogg
+  Gasp3.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Gasp_003.ogg
+  Gasp4.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Gasp_004.ogg
+  Gasp5.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Gasp_005.ogg
+  Invalid1.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Invalid_001.ogg
+  Invalid2.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Invalid_002.ogg
+  Invalid3.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Invalid_003.ogg
+  Invalid4.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Invalid_004.ogg
+  Invalid5.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Invalid_005.ogg
+  Losing1.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_001.ogg
+  Losing2.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_002.ogg
+  Losing3.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_003.ogg
+  Losing4.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_004.ogg
+  Losing5.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_005.ogg
+  Losing6.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_006.ogg
+  Losing7.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_007.ogg
+  Losing8.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_008.ogg
+  Losing9.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_009.ogg
+  Losing10.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_010.ogg
+  Losing11.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_011.ogg
+  Losing12.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_012.ogg
+  Losing13.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_013.ogg
+  Losing14.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_014.ogg
+  Losing15.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_015.ogg
+  Losing16.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_016.ogg
+  Losing17.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_017.ogg
+  Losing18.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_018.ogg
+  Losing19.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Losing_019.ogg
+  LostArm1.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_001.ogg
+  LostArm2.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_002.ogg
+  LostArm3.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_003.ogg
+  LostArm4.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_004.ogg
+  LostArm5.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_005.ogg
+  LostArm6.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostArm_006.ogg
+  LostLeg1.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_001.ogg
+  LostLeg2.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_002.ogg
+  LostLeg3.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_003.ogg
+  LostLeg4.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_004.ogg
+  LostLeg5.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_005.ogg
+  LostLeg6.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_LostLeg_006.ogg
+  PainLight1.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_001.ogg
+  PainLight2.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_002.ogg
+  PainLight3.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_003.ogg
+  PainLight4.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_004.ogg
+  PainLight5.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_005.ogg
+  PainLight6.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_006.ogg
+  PainLight7.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_007.ogg
+  PainLight8.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_008.ogg
+  PainLight9.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_009.ogg
+  PainLight10.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_010.ogg
+  PainLight11.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_011.ogg
+  PainLight12.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_012.ogg
+  PainLight13.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_013.ogg
+  PainLight14.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_014.ogg
+  PainLight15.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainLight_015.ogg
+  PainMedium1.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_001.ogg
+  PainMedium2.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_002.ogg
+  PainMedium3.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_003.ogg
+  PainMedium4.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_004.ogg
+  PainMedium5.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_005.ogg
+  PainMedium6.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_006.ogg
+  PainMedium7.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_007.ogg
+  PainMedium8.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_008.ogg
+  PainMedium9.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_009.ogg
+  PainMedium10.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_010.ogg
+  PainMedium11.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_011.ogg
+  PainMedium12.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainMedium_012.ogg
+  PainSerious1.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_001.ogg
+  PainSerious2.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_002.ogg
+  PainSerious3.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_003.ogg
+  PainSerious4.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_004.ogg
+  PainSerious5.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_005.ogg
+  PainSerious6.ogg        <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSerious_006.ogg
+  PainSpoken1.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_001.ogg
+  PainSpoken2.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_002.ogg
+  PainSpoken3.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_003.ogg
+  PainSpoken4.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_004.ogg
+  PainSpoken5.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_005.ogg
+  PainSpoken6.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_006.ogg
+  PainSpoken7.ogg         <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_PainSpoken_007.ogg
+  Rage1.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_001.ogg
+  Rage2.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_002.ogg
+  Rage3.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_003.ogg
+  Rage4.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_004.ogg
+  Rage5.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_005.ogg
+  Rage6.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_006.ogg
+  Rage7.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_007.ogg
+  Rage8.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_008.ogg
+  Rage9.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Rage_009.ogg
+  RecoveryExtreme1.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryExtreme_001.ogg
+  RecoveryExtreme2.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryExtreme_002.ogg
+  RecoveryExtreme3.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryExtreme_003.ogg
+  RecoveryExtreme4.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryExtreme_004.ogg
+  RecoveryMedium1.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryMedium_001.ogg
+  RecoveryMedium2.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryMedium_002.ogg
+  RecoveryMedium3.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryMedium_003.ogg
+  RecoveryMedium4.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryMedium_004.ogg
+  RecoveryMedium5.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoveryMedium_005.ogg
+  RecoverySerious1.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_001.ogg
+  RecoverySerious2.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_002.ogg
+  RecoverySerious3.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_003.ogg
+  RecoverySerious4.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_004.ogg
+  RecoverySerious5.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_005.ogg
+  RecoverySerious6.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_006.ogg
+  RecoverySerious7.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_RecoverySerious_007.ogg
+  Scream1.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_001.ogg
+  Scream2.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_002.ogg
+  Scream3.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_003.ogg
+  Scream4.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_004.ogg
+  Scream5.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_005.ogg
+  Scream6.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_006.ogg
+  Scream7.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_007.ogg
+  Scream8.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Scream_008.ogg
+  Spot1.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_001.ogg
+  Spot2.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_002.ogg
+  Spot3.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_003.ogg
+  Spot4.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_004.ogg
+  Spot5.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_005.ogg
+  Spot6.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_006.ogg
+  Spot7.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_007.ogg
+  Spot8.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_008.ogg
+  Spot9.ogg               <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_009.ogg
+  Spot10.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_010.ogg
+  Spot11.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_011.ogg
+  Spot12.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_012.ogg
+  Spot13.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_013.ogg
+  Spot14.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_014.ogg
+  Spot15.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_015.ogg
+  Spot16.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_016.ogg
+  Spot17.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_017.ogg
+  Spot18.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_018.ogg
+  Spot19.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_019.ogg
+  Spot20.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_020.ogg
+  Spot21.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_021.ogg
+  Spot22.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_022.ogg
+  Spot23.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_023.ogg
+  Spot24.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Spot_024.ogg
+  Taunt1.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_001.ogg
+  Taunt2.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_002.ogg
+  Taunt3.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_003.ogg
+  Taunt4.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_004.ogg
+  Taunt5.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_005.ogg
+  Taunt6.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_006.ogg
+  Taunt7.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_007.ogg
+  Taunt8.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_008.ogg
+  Taunt9.ogg              <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_009.ogg
+  Taunt10.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_010.ogg
+  Taunt11.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_011.ogg
+  Taunt12.ogg             <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Taunt_012.ogg
+  Unphased1.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_001.ogg
+  Unphased2.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_002.ogg
+  Unphased3.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_003.ogg
+  Unphased4.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_004.ogg
+  Unphased5.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_005.ogg
+  Unphased6.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_006.ogg
+  Unphased7.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_007.ogg
+  Unphased8.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_008.ogg
+  Unphased9.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_009.ogg
+  Unphased10.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_010.ogg
+  Unphased11.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_011.ogg
+  Unphased12.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_012.ogg
+  Unphased13.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_013.ogg
+  Unphased14.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_014.ogg
+  Unphased15.ogg          <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Unphased_015.ogg
+  Victory1.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_001.ogg
+  Victory2.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_002.ogg
+  Victory3.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_003.ogg
+  Victory4.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_004.ogg
+  Victory5.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_005.ogg
+  Victory6.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_006.ogg
+  Victory7.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_007.ogg
+  Victory8.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_008.ogg
+  Victory9.ogg            <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_009.ogg
+  Victory10.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_010.ogg
+  Victory11.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_011.ogg
+  Victory12.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_012.ogg
+  Victory13.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_013.ogg
+  Victory14.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_014.ogg
+  Victory15.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_015.ogg
+  Victory16.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_016.ogg
+  Victory17.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Happy_017.ogg
+  Victory18.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_001.ogg
+  Victory19.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_002.ogg
+  Victory20.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_003.ogg
+  Victory21.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_004.ogg
+  Victory22.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_005.ogg
+  Victory23.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_006.ogg
+  Victory24.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_Victory_007.ogg
+  Victory25.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_001.ogg
+  Victory26.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_002.ogg
+  Victory27.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_003.ogg
+  Victory28.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_004.ogg
+  Victory29.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_005.ogg
+  Victory30.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_006.ogg
+  Victory31.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_007.ogg
+  Victory32.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_008.ogg
+  Victory33.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_009.ogg
+  Victory34.ogg           <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/DemiGod/DemiGod_VictorySpoken_010.ogg
+
+Valiance.rte/Actors/Infantry/Crusader/Sounds/VO/Callouts
+  Archers1.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Archers_001.ogg
+  Archers2.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Archers_002.ogg
+  Archers3.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Archers_003.ogg
+  Archers4.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Archers_004.ogg
+  Archers5.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Archers_005.ogg
+  Losing1.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_001.ogg
+  Losing2.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_002.ogg
+  Losing3.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_003.ogg
+  Losing4.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_004.ogg
+  Losing5.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_005.ogg
+  Losing6.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_006.ogg
+  Losing7.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_007.ogg
+  Losing8.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_008.ogg
+  Losing9.ogg   <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_009.ogg
+  Losing10.ogg  <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Losing_010.ogg
+  Spot1.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_001.ogg
+  Spot2.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_002.ogg
+  Spot3.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_003.ogg
+  Spot4.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_004.ogg
+  Spot5.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_005.ogg
+  Spot6.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_006.ogg
+  Spot7.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_007.ogg
+  Spot8.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_008.ogg
+  Spot9.ogg     <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_009.ogg
+  Spot10.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_010.ogg
+  Spot11.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_011.ogg
+  Spot12.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_012.ogg
+  Spot13.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_013.ogg
+  Spot14.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_014.ogg
+  Spot15.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_015.ogg
+  Spot16.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_016.ogg
+  Spot17.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_017.ogg
+  Spot18.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_018.ogg
+  Spot19.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_019.ogg
+  Spot20.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_020.ogg
+  Spot21.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_021.ogg
+  Spot22.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_022.ogg
+  Spot23.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_023.ogg
+  Spot24.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_024.ogg
+  Spot25.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_025.ogg
+  Spot26.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_026.ogg
+  Spot27.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_027.ogg
+  Spot28.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_028.ogg
+  Spot29.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_029.ogg
+  Spot30.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_030.ogg
+  Spot31.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_031.ogg
+  Spot32.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_032.ogg
+  Spot33.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_033.ogg
+  Spot34.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_034.ogg
+  Spot35.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_035.ogg
+  Spot36.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_036.ogg
+  Spot37.ogg    <-  Mordhau.rte/Actors/Infantry/Crusader/Sounds/VO/Righteous/Righteous_Spot_037.ogg
+
+Valiance.rte/Actors/Infantry/Knight/Sounds/VO/Callouts
+  Archers1.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_001.ogg
+  Archers2.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_002.ogg
+  Archers3.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_003.ogg
+  Archers4.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_004.ogg
+  Archers5.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_005.ogg
+  Archers6.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_006.ogg
+  Archers7.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_007.ogg
+  Archers8.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_008.ogg
+  Archers9.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_009.ogg
+  Archers10.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_010.ogg
+  Archers11.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_011.ogg
+  Archers12.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_012.ogg
+  Archers13.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_013.ogg
+  Archers14.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_014.ogg
+  Archers15.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_015.ogg
+  Archers16.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_016.ogg
+  Archers17.ogg  <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Archers_017.ogg
+  Losing1.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_001.ogg
+  Losing2.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_002.ogg
+  Losing3.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_003.ogg
+  Losing4.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_004.ogg
+  Losing5.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_005.ogg
+  Losing6.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_006.ogg
+  Losing7.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_007.ogg
+  Losing8.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_008.ogg
+  Losing9.ogg    <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_009.ogg
+  Losing10.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_010.ogg
+  Losing11.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_011.ogg
+  Losing12.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_012.ogg
+  Losing13.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_013.ogg
+  Losing14.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_014.ogg
+  Losing15.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_015.ogg
+  Losing16.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_016.ogg
+  Losing17.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_017.ogg
+  Losing18.ogg   <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Losing_018.ogg
+  Spot1.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_001.ogg
+  Spot2.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_002.ogg
+  Spot3.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_003.ogg
+  Spot4.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_004.ogg
+  Spot5.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_005.ogg
+  Spot6.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_006.ogg
+  Spot7.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_007.ogg
+  Spot8.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_008.ogg
+  Spot9.ogg      <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_009.ogg
+  Spot10.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_010.ogg
+  Spot11.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_011.ogg
+  Spot12.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_012.ogg
+  Spot13.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_013.ogg
+  Spot14.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_014.ogg
+  Spot15.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_015.ogg
+  Spot16.ogg     <-  Mordhau.rte/Actors/Infantry/Knight/Sounds/VO/ToughGuy/ToughGuy_Spot_016.ogg
+
+Valiance.rte/Effects/Sounds/Splat
+  BloodSplat1.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_001.ogg
+  BloodSplat2.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_002.ogg
+  BloodSplat3.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_003.ogg
+  BloodSplat4.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_004.ogg
+  BloodSplat5.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_005.ogg
+  BloodSplat6.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_006.ogg
+  BloodSplat7.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_007.ogg
+  BloodSplat8.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_008.ogg
+  BloodSplat9.ogg   <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_009.ogg
+  BloodSplat10.ogg  <-  Mordhau.rte/Effects/Sounds/Wounds/Blood_010.ogg
+
+Valiance.rte/Actors/Shared/Sounds/Wind
+  Wind1.ogg  <-  Mordhau.rte/Actors/Shared/Sounds/Miscellaneous/MovementWind_001.ogg

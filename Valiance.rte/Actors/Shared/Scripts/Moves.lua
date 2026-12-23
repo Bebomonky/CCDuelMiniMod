@@ -1,9 +1,11 @@
--- Riding, working catapults, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries and flourishes, for players and the computer.
+-- Riding, working catapults, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries, flourishes and calling things out, for players and the computer.
 -- This is the only script an actor needs for them. It has to come after ValianceAHuman and ActorMovementSounds.
 -- Charging is only for those with self.ValianceCanCharge = true in their stats script.
 
 -- In the order they run. Warcries and flourishes can take over the keys of other moves. A rider's feet don't do anything else, and charging uses the same key as kicking, so it has to get to it first
 local moves = {
+	require("Actors/Shared/Scripts/Moves/Callouts"),
+	require("Actors/Shared/Scripts/Moves/CutOff"),
 	require("Actors/Shared/Scripts/Moves/Gestures"),
 	require("Actors/Shared/Scripts/Moves/Crew"),
 	require("Actors/Shared/Scripts/Moves/Ride"),
@@ -11,7 +13,8 @@ local moves = {
 	require("Actors/Shared/Scripts/Moves/Kick"),
 	require("Actors/Shared/Scripts/Moves/Fists"),
 	require("Actors/Shared/Scripts/Moves/LedgeGrab"),
-	require("Actors/Shared/Scripts/Moves/Throw")
+	require("Actors/Shared/Scripts/Moves/Throw"),
+	require("Actors/Shared/Scripts/Moves/Wind")
 };
 
 local meleeAIPath = "0CompliSoundEmporium.rte/Scripts/MordhauMeleeAI.lua";
@@ -60,5 +63,13 @@ function Update(self)
 	
 	for _, move in ipairs(moves) do
 		move.Update(self);
+	end
+end
+
+function Destroy(self)
+	for _, move in ipairs(moves) do
+		if move.Destroy then
+			move.Destroy(self);
+		end
 	end
 end

@@ -108,6 +108,12 @@ function Gestures.Update(self)
 		return;
 	end
 	
+	-- Won, see Callouts.lua
+	if self.ValianceRaiseWeapon then
+		self.ValianceRaiseWeapon = false;
+		moveWeapon(self, "Valiance_WarcryInput");
+	end
+	
 	if warcry and not isShouting(self) then
 		shout(self);
 		callFriends(self);

@@ -674,6 +674,7 @@ function gameplay:SetTeamVictory(team)
 	for actor in MovableMan.Actors do
 		if actor.Team == team then
 			table.insert(self.TeamActors, actor);
+			actor:SendMessage("Valiance_Victory");
 		end
 	end
 

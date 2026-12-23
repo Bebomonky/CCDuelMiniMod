@@ -50,5 +50,9 @@ function Create(self)
 	self.ValianceAHumanVOSounds.StaminaDeplete = CreateSoundContainer("VO Stamina Deplete Valiance Archer", "Valiance.rte");
 	self.ValianceAHumanVOSounds.StaminaRecover = CreateSoundContainer("VO Stamina Recover Valiance Archer", "Valiance.rte");
 	self.ValianceAHumanVOSounds.Rage = CreateSoundContainer("VO Rage Valiance Archer", "Valiance.rte");
+	self.ValianceAHumanVOSounds.Spot = CreateSoundContainer("VO Spot Valiance Archer", "Valiance.rte");
+	self.ValianceAHumanVOSounds.Archers = CreateSoundContainer("VO Archers Valiance Archer", "Valiance.rte");
+	self.ValianceAHumanVOSounds.Losing = CreateSoundContainer("VO Losing Valiance Archer", "Valiance.rte");
+	self.ValianceAHumanVOSounds.Victory = CreateSoundContainer("VO Victory Valiance Archer", "Valiance.rte");
 
 end

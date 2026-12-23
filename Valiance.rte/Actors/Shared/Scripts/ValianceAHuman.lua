@@ -93,6 +93,11 @@ function OnMessage(self, message, object)
 	elseif message == "Valiance_Warcry" then
 		local sounds = self.ValianceAHumanVOSounds;
 		CreateVoiceSoundEffect(self, sounds.Hold and math.random() < 0.34 and sounds.Hold or sounds.Warcry, 5, true);
+	elseif message == "Valiance_Say" then
+		-- See Moves/Callouts.lua. Not everyone has every line
+		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds[object.line], object.priority, false);
+	elseif message == "Valiance_Cheer" then
+		CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.Victory or self.ValianceAHumanVOSounds.Warcry, 5, true);
 	end
 end
 
@@ -193,6 +198,9 @@ function Create(self)
 	self.ValianceAHumanVoiceSound = self.ValianceAHumanVOSounds.PainSpoken;
 	
 	self.ValianceAHumanLastHealth = self.Health;
+	self.ValianceAHumanLastWoundCount = 0;
+	-- How long ago they were last wounded
+	self.ValianceAHumanWoundTimer = Timer();
 	
 	self.ValianceAHumanHasFGArm = self.FGArm and true or false;
 	self.ValianceAHumanHasBGArm = self.BGArm and true or false;
@@ -215,6 +223,10 @@ function ThreadedUpdate(self)
 	--
 	--
 	-- Health
+	if self.WoundCount > self.ValianceAHumanLastWoundCount then
+		self.ValianceAHumanWoundTimer:Reset();
+	end
+	self.ValianceAHumanLastWoundCount = self.WoundCount;
 	if self.Health <= 0 then
 		if self.ValianceAHumanLastHealth > 0 then
 			-- Killed: cut off whatever was being said for one last cry
@@ -252,7 +264,12 @@ function ThreadedUpdate(self)
 			elseif self.ValianceAHumanLastHealth - self.Health > 15 then
 				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainMedium, 5, false);
 			elseif self.ValianceAHumanLastHealth - self.Health > 3 then
-				CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainLight, 3, false);
+				-- Some warriors taunt instead now and then, but not about falling over
+				if self.ValianceAHumanVOSounds.Unphased and not self.ValianceAHumanWoundTimer:IsPastSimMS(100) and math.random() < 0.05 then
+					CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.Unphased, 5, false);
+				else
+					CreateVoiceSoundEffect(self, self.ValianceAHumanVOSounds.PainLight, 3, false);
+				end
 			end
 		end
 		

@@ -97,6 +97,11 @@ function Projectile.DealDamage(self, mo, hitPos, wounds, multiplier)
 		return;
 	end
 	
+	-- See Actors/Shared/Scripts/Moves/CutOff.lua
+	if self.Dismembers and isLimb then
+		root:SendMessage("Valiance_CutHit", {partID = mo.UniqueID, direction = self.Vel.X < 0 and -1 or 1});
+	end
+	
 	-- Things without health only care about the number of wounds
 	if not isLimb and not IsActor(mo) then
 		wounds = math.max(1, math.floor(wounds * multiplier + 0.5));

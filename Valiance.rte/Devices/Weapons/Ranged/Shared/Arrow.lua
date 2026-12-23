@@ -39,6 +39,17 @@ local function stopFlightSounds(self)
 	self.WhistleSound:Stop();
 end
 
+-- Someone might shout about archers
+local function warnEnemies(self)
+	for actor in MovableMan.Actors do
+		if actor.Team ~= self.Team and actor.Health > 0 and IsAHuman(actor) and SceneMan:ShortestDistance(actor.Pos, self.Pos, SceneMan.SceneWrapsX).Magnitude < 120
+		and SceneMan:CastStrengthSumRay(self.Pos, actor.Pos, 0, rte.grassID) < 300 then
+			actor:SendMessage("Valiance_ArrowNearby");
+			return;
+		end
+	end
+end
+
 local function hitTarget(self, mo, hitPos)
 	local root = mo:GetRootParent();
 	self.HitRoots[root.UniqueID] = true;
@@ -48,6 +59,9 @@ local function hitTarget(self, mo, hitPos)
 		Projectile.DealDamage(self, mo, hitPos, self.WeaponWounds, 1);
 		self.MetalSound:Play(hitPos);
 		Projectile.HitEffect(hitPos);
+		if IsAHuman(root) and math.random() < 0.3 then
+			root:SendMessage("Valiance_ArrowNearby");
+		end
 		stopFlightSounds(self);
 		self.Pos = hitPos;
 		self:GibThis();
@@ -91,6 +105,9 @@ local function hitTerrain(self, hitPos)
 	sound:Play(hitPos);
 	Projectile.HitEffect(hitPos);
 	stopFlightSounds(self);
+	if math.random() < 0.05 then
+		warnEnemies(self);
+	end
 	self.Pos = hitPos - Vector(self.IndividualRadius * self.StickDepth, 0):RadRotate(self.RotAngle);
 	self.Vel = Vector();
 	self.AngularVel = 0;
