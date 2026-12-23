@@ -145,7 +145,7 @@ function SyncedUpdate(self)
 		carry(self, rider);
 	end
 	
-	Voice.Update(self);
+	Voice.Update(self, rider);
 end
 
 function OnCollideWithTerrain(self, terrainID)

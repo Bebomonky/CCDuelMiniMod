@@ -112,6 +112,17 @@ function Create(self)
 		angle, offset, frame = phase.angleEnd, step.offset, step.frame;
 	end
 	table.insert(self.PhaseSets, phaseSet);
+	
+	-- How long it takes to hit, for the computer
+	local time = 0;
+	for _, step in ipairs(swing) do
+		if step.hits then
+			time = time + step.time * 0.5;
+			break;
+		end
+		time = time + step.time;
+	end
+	self:SetNumberValue("Valiance_HorseSwingTime", time);
 	self.HorseSwingUsualName = self.PrimaryInputPhaseSetName;
 end
 

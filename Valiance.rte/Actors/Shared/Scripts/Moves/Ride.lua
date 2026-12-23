@@ -8,6 +8,8 @@ local REACH = 35;
 -- The part of the way the camera covers on every update
 local CAMERA_SMOOTHING = 0.1;
 local CAMERA_SLACK = 10;
+-- They take a moment to answer the horse, in ms
+local LINE_DELAY = 1500;
 
 function Ride.Create(self)
 	self.ValianceRiding = false;
@@ -15,6 +17,20 @@ function Ride.Create(self)
 	self.ValianceRideSearchTimer = Timer();
 	self.ValianceRideSearchDelay = 250;
 	self.ValianceRideDirectionTimer = Timer();
+	self.ValianceRideLine = nil;
+	self.ValianceRideLineTimer = Timer();
+end
+
+-- Not everyone has lines for this. These also come from the horse, see its Voice.lua
+local function sayLater(self, line)
+	self.ValianceRideLine = line;
+	self.ValianceRideLineTimer:Reset();
+end
+
+function Ride.OnMessage(self, message, line)
+	if message == "Valiance_RiderLine" then
+		sayLater(self, line);
+	end
 end
 
 function Ride.ThreadedUpdate(self)
@@ -51,10 +67,11 @@ function Ride.ThreadedUpdate(self)
 	end
 end
 
-local function findHorse(self)
+-- ownOnly leaves out the horses that belong to nobody
+local function findHorse(self, ownOnly)
 	local closest, closestDistance = nil, REACH;
 	for actor in MovableMan.Actors do
-		if (actor.Team == self.Team or actor.Team == Activity.NOTEAM) and actor.Health > 0 and actor:NumberValueExists("Valiance_Horse") and not actor:NumberValueExists("Valiance_HorseRider") then
+		if (actor.Team == self.Team or actor.Team == Activity.NOTEAM and not ownOnly) and actor.Health > 0 and actor:NumberValueExists("Valiance_Horse") and not actor:NumberValueExists("Valiance_HorseRider") then
 			local distance = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX).Magnitude;
 			if distance < closestDistance then
 				closest, closestDistance = actor, distance;
@@ -75,6 +92,10 @@ local function getOn(self, horse)
 	self:SetStableVelocityThreshold(60, 60);
 	self.LimbPushForcesAndCollisionsDisabled = true;
 	self:SetWhichMOToNotHit(horse, -1);
+	
+	if math.random(1, 100) <= 70 then
+		self:SendMessage("Valiance_Say", {line = "HorseMount", priority = 4});
+	end
 end
 
 local function getOff(self, horse)
@@ -91,6 +112,9 @@ local function getOff(self, horse)
 		if self.BGLeg.Foot then
 			self.BGLeg.Foot.Scale = 1;
 		end
+	end
+	if horse and horse.Health <= 0 and math.random(1, 100) <= 50 then
+		sayLater(self, "HorseDeath");
 	end
 	if horse then
 		-- Enough to slide down its side
@@ -159,8 +183,13 @@ local function followWithCamera(self, horse)
 end
 
 function Ride.Update(self)
-	local input = self.ValianceRideInput;
-	self.ValianceRideInput = false;
+	local input, ownOnly = self.ValianceRideInput, self.ValianceRideOwnOnly;
+	self.ValianceRideInput, self.ValianceRideOwnOnly = false, false;
+	
+	if self.ValianceRideLine and self.ValianceRideLineTimer:IsPastSimMS(LINE_DELAY) then
+		self:SendMessage("Valiance_Say", {line = self.ValianceRideLine, priority = 4});
+		self.ValianceRideLine = nil;
+	end
 	
 	if self.ValianceRiding then
 		local horse = MovableMan:FindObjectByUniqueID(self:GetNumberValue("Valiance_RidingHorse"));
@@ -180,7 +209,7 @@ function Ride.Update(self)
 		return;
 	end
 	if input then
-		local horse = findHorse(self);
+		local horse = findHorse(self, ownOnly);
 		if horse then
 			getOn(self, horse);
 		end

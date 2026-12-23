@@ -1,8 +1,9 @@
--- Everything the horse says: breathing, pain, fear and dying. From Mordhau.
+-- Everything the horse says: breathing, pain, fear and dying. The rider often answers. From Mordhau.
 local Body = require("Actors/Vehicles/Horse/Body");
 local Voice = {};
 
 local WALKING_GAITS = 3;
+local FAST_GAITS = 4;
 
 local SOUNDS = {
 	breathIdle = "Breath Idle", breathInFast = "Breath InFast", breathInSlow = "Breath InSlow", breathOutFast = "Breath OutFast", breathOutSlow = "Breath OutSlow",
@@ -38,6 +39,13 @@ function Voice.Create(self)
 	self.HorseFearTimer = Timer();
 	self.HorseFearVoiceTimer = Timer();
 	self.HorseFearVoiceDelay = 8000;
+end
+
+-- See Ride.lua for how riders say it
+local function letRiderSay(rider, line, percent)
+	if rider and chance(percent) then
+		rider:SendMessage("Valiance_RiderLine", line);
+	end
 end
 
 local function isTalking(self)
@@ -100,7 +108,7 @@ local function updatePain(self)
 	end
 end
 
-local function updateStamina(self)
+local function updateStamina(self, rider)
 	-- At speed it breathes with its legs
 	if self.HorseGait > WALKING_GAITS then
 		if self.HorseStepped[1] and self.HorseBreathedIn or self.HorseStepped[4] and not self.HorseBreathedIn then
@@ -116,6 +124,7 @@ local function updateStamina(self)
 	elseif self.HorseStamina < 100 then
 		if self.HorseStamina < 20 and chance(20) then
 			say(self, "gruntAggressive", 5);
+			letRiderSay(rider, "HorseSoothe", 50);
 		else
 			breathe(self, false);
 		end
@@ -123,7 +132,7 @@ local function updateStamina(self)
 	end
 end
 
-local function updateFear(self)
+local function updateFear(self, rider)
 	if not self.HorseFearTimer:IsPastSimMS(1500) then
 		return;
 	end
@@ -133,10 +142,13 @@ local function updateFear(self)
 	if canTalk then
 		if self.HorseFear > 99 then
 			say(self, "neighScared", 6);
+			letRiderSay(rider, "HorseControl", 50);
 		elseif self.HorseFear > 55 then
 			say(self, "gruntScared", 5);
+			letRiderSay(rider, "HorseSoothe", 50);
 		elseif isScared and not self.HorseScared then
 			say(self, "gruntAggressive", 5);
+			letRiderSay(rider, chance(40) and "HorseSoothe" or "HorseControl", 70);
 		elseif not isScared and self.HorseDirection == 0 and chance(35) then
 			say(self, "breathIdle", 2);
 		elseif not isScared and self.HorseDirection ~= 0 and chance(15) then
@@ -146,6 +158,19 @@ local function updateFear(self)
 	end
 	self.HorseScared = isScared;
 	self.HorseFear = math.max(math.min(self.HorseFear, 100) - 2.5, 0);
+end
+
+-- Once at full speed, and once when it stops after that
+local function updateSpeed(self, rider)
+	if self.HorseDirection == 0 or not rider then
+		if self.HorseWasFast then
+			self.HorseWasFast = false;
+			letRiderSay(rider, "HorseDecelerate", 50);
+		end
+	elseif self.HorseGait > FAST_GAITS and not self.HorseWasFast then
+		self.HorseWasFast = true;
+		letRiderSay(rider, "HorseInitiate", 50);
+	end
 end
 
 local function updateDying(self, head)
@@ -162,13 +187,14 @@ local function updateDying(self, head)
 	end
 end
 
-function Voice.Update(self)
+function Voice.Update(self, rider)
 	local head = Body.GetPart(self, "Horse Head");
 	if head and not self.HorseSilenced then
 		if self.Health > 0 then
 			updatePain(self);
-			updateStamina(self);
-			updateFear(self);
+			updateStamina(self, rider);
+			updateFear(self, rider);
+			updateSpeed(self, rider);
 		else
 			updateDying(self, head);
 		end

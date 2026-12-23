@@ -24,7 +24,7 @@ end
 function hasRoomToLower(self)
 	for actor in MovableMan.Actors do
 		-- Horses that nobody's riding don't matter
-		if actor.Team ~= self.Parent.Team and not (actor.Team == Activity.NOTEAM and actor:NumberValueExists("Valiance_Horse")) then
+		if actor.Team ~= self.Parent.Team and not (actor:NumberValueExists("Valiance_Horse") and not actor:NumberValueExists("Valiance_HorseRider")) then
 			local offset = SceneMan:ShortestDistance(self.Parent.Pos, actor.Pos, SceneMan.SceneWrapsX);
 			if offset.Magnitude < self.LanceRoomNeeded and offset.X * self.Parent.FlipFactor >= 0 then
 				return false;

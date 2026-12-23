@@ -117,4 +117,31 @@ function Shared.StopHands(controller)
 	controller:SetState(Controller.WEAPON_AUXILIARY_HOTKEY, false);
 end
 
+-- Horses without a rider, and catapults and ballistas that belong to nobody. The usual AI attacks everyone who isn't on its own team
+function Shared.IsFree(mo)
+	if mo:NumberValueExists("Valiance_Horse") then
+		return not mo:NumberValueExists("Valiance_HorseRider");
+	end
+	return mo.Team == Activity.NOTEAM and mo:StringValueExists("Valiance_SiegeEngine");
+end
+
+-- side is optional, and leaves out everyone who isn't on that side of us: -1 for left, 1 for right
+function Shared.FindClosestEnemy(self, range, side)
+	local closest, closestDistance = nil, range;
+	for actor in MovableMan.Actors do
+		if actor.Team ~= self.Team and actor.Health > 0 and not Shared.IsFree(actor) then
+			local offset = SceneMan:ShortestDistance(self.Pos, actor.Pos, SceneMan.SceneWrapsX);
+			if offset.Magnitude < closestDistance and (not side or offset.X * side > 0) then
+				closest, closestDistance = actor, offset.Magnitude;
+			end
+		end
+	end
+	return closest;
+end
+
+function Shared.CanSee(self, mo)
+	local line = SceneMan:ShortestDistance(self.EyePos, mo.Pos, SceneMan.SceneWrapsX);
+	return not SceneMan:CastStrengthRay(self.EyePos, line, 5, Vector(), 0, rte.grassID, SceneMan.SceneWrapsX);
+end
+
 return Shared;
