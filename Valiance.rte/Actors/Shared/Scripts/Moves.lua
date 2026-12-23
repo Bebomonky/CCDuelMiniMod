@@ -1,4 +1,4 @@
--- Riding, working catapults, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries, flourishes and calling things out, for players and the computer.
+-- Riding, working catapults and ballistas, kicking, fighting with bare hands, climbing ledges, charging, throwing weapons, warcries, flourishes and calling things out, for players and the computer.
 -- This is the only script an actor needs for them. It has to come after ValianceAHuman and ActorMovementSounds.
 -- Charging is only for those with self.ValianceCanCharge = true in their stats script.
 

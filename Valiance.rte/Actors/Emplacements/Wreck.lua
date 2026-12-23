@@ -1,4 +1,4 @@
--- What's left of a catapult tumbles, instead of staying upright.
+-- What's left of a catapult or a ballista tumbles, instead of staying upright.
 local function tumble(self)
 	self.AngularVel = RangeRand(3, 8) * (math.random() < 0.5 and -1 or 1);
 end

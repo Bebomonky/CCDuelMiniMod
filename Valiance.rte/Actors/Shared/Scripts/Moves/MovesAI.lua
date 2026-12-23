@@ -1,4 +1,4 @@
--- Teaches the computer to kick, to show off, to fight when it has nothing in its hands, and to leave horses and catapults alone when nobody's using them.
+-- Teaches the computer to kick, to show off, to fight when it has nothing in its hands, and to leave horses, catapults and ballistas alone when nobody's using them.
 -- Added by Moves.lua, because it has to come after MordhauMeleeAI, which decides everything else.
 local Shared = require("Actors/Shared/Scripts/Moves/Shared");
 
@@ -28,9 +28,9 @@ local function wantsToKick(self, distance)
 	return distance < self.ValianceMovesAIKickRange and RangeRand(0, 100) < chance and self.ValianceKickCooldownTimer:IsPastSimMS(self.ValianceKickCooldown);
 end
 
--- Horses and catapults that stand around belong to nobody, and the usual AI attacks everyone who isn't on its own team
+-- Horses, catapults and ballistas that stand around belong to nobody, and the usual AI attacks everyone who isn't on its own team
 local function isFree(mo)
-	return mo.Team == Activity.NOTEAM and (mo:NumberValueExists("Valiance_Horse") or mo:NumberValueExists("Valiance_Catapult"));
+	return mo.Team == Activity.NOTEAM and (mo:NumberValueExists("Valiance_Horse") or mo:StringValueExists("Valiance_SiegeEngine"));
 end
 
 -- side is optional, and leaves out everyone who isn't on that side of us: -1 for left, 1 for right

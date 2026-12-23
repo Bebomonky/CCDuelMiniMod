@@ -38,7 +38,7 @@ MOVING
 ITEMS
 
   Pick up, get on or off        F                       Pie menu to pick up, no default
-    a horse or catapult                                   for horses and catapults (1)
+    a horse, catapult, ballista                           for horses, catapults, ballistas (1)
   Drop the held item            G                       Pie menu
   Previous / next weapon        1 / 2                   Pie menu
   Pie menu                      Right mouse button      Left trigger, or B / Circle
@@ -60,6 +60,18 @@ CATAPULT
 
   The further it's drawn, the further it throws. It loads itself again after a shot, but only while somebody holds on.
 
+BALLISTA
+
+  Take hold of it, let go       F, behind it            No default (1)
+  Shoot                         Left mouse button       Right trigger, or A / Cross
+  Turn it up or down            Mouse                   Right stick
+  Look further ahead            Middle mouse button     Right stick all the way
+
+  The bolt goes through up to four people, and cuts off heads and limbs. A shield or a block saves whoever holds it,
+  but doesn't stop the bolt. It takes about 9 seconds to get ready again, but only while somebody holds on. Whoever lets
+  go while pulling the string back has to start over with that part.
+
+
 VALIANCE'S MENU
 
   Choose                        W, A, S, D              Left stick
@@ -67,7 +79,7 @@ VALIANCE'S MENU
   Back                          Right mouse button      B / Circle
 
 (1) Gamepads have no button for "Reload Weapon" or "Pick Up Device" by default. Give them one in the settings, or you
-    can't hold a block, ride or use catapults. Reload is also in the pie menu, but that only blocks for a moment.
+    can't hold a block, ride, or use catapults and ballistas. Reload is also in the pie menu, but that only blocks for a moment.
 (2) Knight, Crusader and Commander only, about a second into a sprint. Everyone else kicks.
 (3) Only while somebody else is working the catapult. Whoever sits in the spoon can launch it and draw it further too.
 
@@ -98,7 +110,8 @@ KEYBOARD ONLY                   WASD LAYOUT             ARROW KEYS LAYOUT
   Attack                        H                       Numpad 1
   Aim further                   J                       Numpad 2
   Block, reload                 R                       Numpad .
-  Pick up, horse, catapult      F                       Numpad 6
+  Pick up, horse, catapult,     F                       Numpad 6
+    ballista
   Drop                          B                       Numpad 9
   Previous / next weapon        Q / E                   Numpad 7 / 8
   Pie menu                      K                       Numpad 3
@@ -107,3 +120,4 @@ KEYBOARD ONLY                   WASD LAYOUT             ARROW KEYS LAYOUT
   Overhead, stab, kick (and charge) and throw have no default keys in these layouts, so give them some in the settings.
   Then hold crouch and press the kick key for a warcry, or the throw key for a flourish.
   On a catapult: launch with the attack key, draw it further with block, take hold and let go with pick up.
+  On a ballista: the same, and turn it with the aim keys.

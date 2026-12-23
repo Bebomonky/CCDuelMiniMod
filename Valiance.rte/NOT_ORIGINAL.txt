@@ -3,8 +3,9 @@ NOT ORIGINAL
 The sounds listed here were not made for Valiance.
 They were taken from the Mordhau mod for Cortex Command (Mordhau.rte).
 
-3266 sounds in 58 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
+3345 sounds in 59 folders. Unless it says otherwise, every sound in these folders is from Mordhau:
 
+  79  Valiance.rte/Actors/Emplacements/Ballista/Sounds
   83  Valiance.rte/Actors/Emplacements/Catapult/Sounds
    5  Valiance.rte/Actors/Infantry/Archer/Sounds/CannotReload
   53  Valiance.rte/Actors/Infantry/Archer/Sounds/Gear
@@ -3448,3 +3449,84 @@ Valiance.rte/Effects/Sounds/Splat
 
 Valiance.rte/Actors/Shared/Sounds/Wind
   Wind1.ogg  <-  Mordhau.rte/Actors/Shared/Sounds/Miscellaneous/MovementWind_001.ogg
+
+Valiance.rte/Actors/Emplacements/Ballista/Sounds
+  Pre1.ogg                 <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Pre_001.ogg
+  Pre2.ogg                 <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Pre_002.ogg
+  Pre3.ogg                 <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Pre_003.ogg
+  Pre4.ogg                 <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Pre_004.ogg
+  Fire1.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_001.ogg
+  Fire2.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_002.ogg
+  Fire3.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_003.ogg
+  Fire4.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_004.ogg
+  Fire5.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_005.ogg
+  Fire6.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_006.ogg
+  Fire7.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_007.ogg
+  Fire8.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Fire_008.ogg
+  FireSweetener1.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireSweetener_001.ogg
+  FireSweetener2.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireSweetener_002.ogg
+  FireSweetener3.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireSweetener_003.ogg
+  FireMetalSweetener1.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_001.ogg
+  FireMetalSweetener2.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_002.ogg
+  FireMetalSweetener3.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_003.ogg
+  FireMetalSweetener4.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_004.ogg
+  FireMetalSweetener5.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_005.ogg
+  FireMetalSweetener6.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireMetalSweetener_006.ogg
+  FireTwangSweetener1.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireTwangSweetener_001.ogg
+  FireTwangSweetener2.ogg  <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_FireTwangSweetener_002.ogg
+  PullBack1.ogg            <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_PullBack_001.ogg
+  PullBack2.ogg            <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_PullBack_002.ogg
+  PullBack3.ogg            <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_PullBack_003.ogg
+  PullBack4.ogg            <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_PullBack_004.ogg
+  LockPrepare1.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_LockPrepare_001.ogg
+  LockPrepare2.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_LockPrepare_002.ogg
+  LockPrepare3.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_LockPrepare_003.ogg
+  LockPrepare4.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_LockPrepare_004.ogg
+  LockPrepare5.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_LockPrepare_005.ogg
+  Lock1.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_Lock_001.ogg
+  Lock2.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_Lock_002.ogg
+  Lock3.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_Lock_003.ogg
+  Lock4.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_Lock_004.ogg
+  Lock5.ogg                <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_Lock_005.ogg
+  DropInPrepare1.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropInPrepare_001.ogg
+  DropInPrepare2.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropInPrepare_002.ogg
+  DropInPrepare3.ogg       <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropInPrepare_003.ogg
+  DropIn1.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropIn_001.ogg
+  DropIn2.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropIn_002.ogg
+  DropIn3.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/Sounds/Ballista_Reload_DropIn_003.ogg
+  Flight1.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Flight_001.ogg
+  Flight2.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Flight_002.ogg
+  Flight3.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Flight_003.ogg
+  Bounce1.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Bounce_001.ogg
+  Bounce2.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Bounce_002.ogg
+  Bounce3.ogg              <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Bounce_003.ogg
+  ImpactFlesh1.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_001.ogg
+  ImpactFlesh2.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_002.ogg
+  ImpactFlesh3.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_003.ogg
+  ImpactFlesh4.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_004.ogg
+  ImpactFlesh5.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_005.ogg
+  ImpactFlesh6.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_006.ogg
+  ImpactFlesh7.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_007.ogg
+  ImpactFlesh8.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_008.ogg
+  ImpactFlesh9.ogg         <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_009.ogg
+  ImpactFlesh10.ogg        <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_010.ogg
+  ImpactFlesh11.ogg        <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_011.ogg
+  ImpactFlesh12.ogg        <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Flesh_012.ogg
+  ImpactSolidMetal1.ogg    <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_SolidMetal_001.ogg
+  ImpactSolidMetal2.ogg    <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_SolidMetal_002.ogg
+  ImpactSolidMetal3.ogg    <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_SolidMetal_003.ogg
+  ImpactSolidMetal4.ogg    <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_SolidMetal_004.ogg
+  ImpactConcrete1.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_001.ogg
+  ImpactConcrete2.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_002.ogg
+  ImpactConcrete3.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_003.ogg
+  ImpactConcrete4.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_004.ogg
+  ImpactConcrete5.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_005.ogg
+  ImpactConcrete6.ogg      <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Concrete_006.ogg
+  ImpactDirt1.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Dirt_001.ogg
+  ImpactDirt2.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Dirt_002.ogg
+  ImpactDirt3.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Dirt_003.ogg
+  ImpactDirt4.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Dirt_004.ogg
+  ImpactSand1.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Sand_001.ogg
+  ImpactSand2.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Sand_002.ogg
+  ImpactSand3.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Sand_003.ogg
+  ImpactSand4.ogg          <-  Mordhau.rte/Actors/Emplacements/Ballista/CompliSound/Ballista_Impact_Sand_004.ogg

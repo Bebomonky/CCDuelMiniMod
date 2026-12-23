@@ -8,16 +8,17 @@ function Create(self)
 	local speed = self:NumberValueExists("Valiance_ArrowSpeed") and self:GetNumberValue("Valiance_ArrowSpeed") or self.LaunchSpeed;
 	self.Vel = self.Vel + Vector(speed * self.FlipFactor, 0):RadRotate(self.RotAngle);
 	
+	local sounds = self.SoundNames or "Arrow";
 	self.TerrainSounds = {};
 	for _, name in ipairs({"Concrete", "Dirt", "Sand", "SolidMetal"}) do
-		self.TerrainSounds[name] = CreateSoundContainer("Arrow Hit " .. name .. " Valiance", "Valiance.rte");
+		self.TerrainSounds[name] = CreateSoundContainer(sounds .. " Hit " .. name .. " Valiance", "Valiance.rte");
 	end
-	self.FleshSound = CreateSoundContainer("Arrow Hit Flesh Valiance", "Valiance.rte");
-	self.MetalSound = CreateSoundContainer("Arrow Hit Metal Valiance", "Valiance.rte");
-	self.BounceSound = CreateSoundContainer("Arrow Bounce Valiance", "Valiance.rte");
+	self.FleshSound = CreateSoundContainer(sounds .. " Hit Flesh Valiance", "Valiance.rte");
+	self.MetalSound = CreateSoundContainer(sounds .. " Hit Metal Valiance", "Valiance.rte");
+	self.BounceSound = CreateSoundContainer(sounds .. " Bounce Valiance", "Valiance.rte");
 	self.WiggleSound = CreateSoundContainer("Arrow Wiggle Valiance", "Valiance.rte");
 	self.WhistleSound = CreateSoundContainer("Arrow Whistle Valiance", "Valiance.rte");
-	self.FlySound = CreateSoundContainer("Arrow FlyLoop Valiance", "Valiance.rte");
+	self.FlySound = CreateSoundContainer(sounds .. " FlyLoop Valiance", "Valiance.rte");
 	self.FlySound:Play(self.Pos);
 	if self.Whistles and self.Vel.Magnitude > 45 then
 		self.WhistleSound.Pitch = self.FlyPitch;
@@ -50,9 +51,25 @@ local function warnEnemies(self)
 	end
 end
 
+-- Pierces is how many targets it can still go through before it sticks in one. True is the same as 1
+local function goThrough(self)
+	self.Pierces = type(self.Pierces) == "number" and self.Pierces > 1 and self.Pierces - 1 or false;
+	self.Vel = self.Vel * 0.6;
+end
+
 local function hitTarget(self, mo, hitPos)
 	local root = mo:GetRootParent();
 	self.HitRoots[root.UniqueID] = true;
+	-- It might get cut off, and then it's on its own
+	self.HitRoots[mo.UniqueID] = true;
+	-- The same goes for whatever they drop
+	if IsAHuman(root) then
+		for _, item in ipairs({ToAHuman(root).EquippedItem or false, ToAHuman(root).EquippedBGItem or false}) do
+			if item then
+				self.HitRoots[item.UniqueID] = true;
+			end
+		end
+	end
 	
 	-- Blocked by a weapon: clatter off it
 	if Projectile.IsBlockingWeapon(mo) then
@@ -61,6 +78,10 @@ local function hitTarget(self, mo, hitPos)
 		Projectile.HitEffect(hitPos);
 		if IsAHuman(root) and math.random() < 0.3 then
 			root:SendMessage("Valiance_ArrowNearby");
+		end
+		if self.Unstoppable and self.Pierces then
+			goThrough(self);
+			return;
 		end
 		stopFlightSounds(self);
 		self.Pos = hitPos;
@@ -76,10 +97,8 @@ local function hitTarget(self, mo, hitPos)
 		mo:SendMessage("Mordhau_ShieldHit");
 	end
 	
-	if self.Pierces and not mo:IsInGroup("Shields") then
-		-- Straight through the first one, then stick in the second
-		self.Pierces = false;
-		self.Vel = self.Vel * 0.6;
+	if self.Pierces and (self.Unstoppable or not mo:IsInGroup("Shields")) then
+		goThrough(self);
 		return;
 	end
 	

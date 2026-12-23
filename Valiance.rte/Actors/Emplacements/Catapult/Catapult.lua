@@ -1,5 +1,6 @@
 -- A catapult, worked by one warrior, that can also throw a second one.
--- Getting on and off, and the keys for it, are the warrior's side of it: Actors/Shared/Scripts/Moves/Crew.lua. What it throws is in Payload.lua.
+-- Getting on and off, and the keys for it, are the warrior's side of it: Actors/Shared/Scripts/Moves/Crew.lua and Crewing.lua. What it throws is in Payload.lua.
+local Engine = require("Actors/Emplacements/Engine");
 local Launch = require("Actors/Emplacements/Catapult/Launch");
 
 -- Where the arm turns, and where things happen around it, facing right
@@ -18,11 +19,7 @@ local function sound(name)
 end
 
 function Create(self)
-	-- This is how warriors recognize it
-	self:SetNumberValue("Valiance_Catapult", 1);
-	self.PlayerControllable = false;
-	self.HUDVisible = false;
-	self.LimbPushForcesAndCollisionsDisabled = true;
+	Engine.Create(self, "Catapult");
 	
 	self.CatapultSounds = {
 		Pre = sound("Pre"), Release = sound("Release"), EarlyLaunch = sound("EarlyLaunch"), Launch = sound("Launch"),
@@ -51,20 +48,6 @@ end
 local function setState(self, state)
 	self.CatapultState = state;
 	self.CatapultTime = 0;
-end
-
--- role is "Gunner" or "Passenger"
-local function getCrew(self, role)
-	local key = "Valiance_Catapult" .. role;
-	if not self:NumberValueExists(key) then
-		return nil;
-	end
-	local warrior = MovableMan:FindObjectByUniqueID(self:GetNumberValue(key));
-	if warrior and IsAHuman(warrior) and MovableMan:ValidMO(warrior) and warrior:GetNumberValue("Valiance_WorkingCatapult") == self.UniqueID then
-		return ToAHuman(warrior);
-	end
-	self:RemoveNumberValue(key);
-	return nil;
 end
 
 local function getArm(self)
@@ -99,36 +82,6 @@ local function load(self, arm)
 		payload:SetNumberValue("Valiance_Payload", 1);
 		payload.ParentOffset = PAYLOAD_OFFSET;
 		arm:AddAttachable(payload);
-	end
-end
-
--- Same as with horses: it's on the side of whoever works it, and then goes back to whoever had it.
--- Those that stand around in levels should belong to nobody (Team = -1), so that anyone can take them.
-local function takeSides(self, gunner)
-	if gunner and not self.CatapultOwnTeam then
-		self.CatapultOwnTeam = self.Team;
-	end
-	local team = gunner and gunner.Team or self.CatapultOwnTeam;
-	if team and self.Team ~= team then
-		MovableMan:ChangeActorTeam(self, team);
-	end
-	if not gunner then
-		self.CatapultOwnTeam = nil;
-	end
-end
-
--- People can walk past it, or it would block the way. Weapons hit it either way.
-local function letPeoplePass(mo)
-	mo.IgnoresActorHits = true;
-	for part in mo.Attachables do
-		letPeoplePass(part);
-	end
-end
-
--- Stands back up after being pushed over
-local function balance(self)
-	if math.abs(self.RotAngle) > 0.6 and math.abs(self.AngularVel) < 7 then
-		self.AngularVel = self.AngularVel - (self.RotAngle > 0 and 1 or -1);
 	end
 end
 
@@ -318,26 +271,26 @@ function SyncedUpdate(self)
 	end
 	if not self.CatapultSetUp then
 		self.CatapultSetUp = true;
-		letPeoplePass(self);
+		Engine.LetPeoplePass(self);
 		load(self, arm);
 	end
 	
-	local gunner, passenger = getCrew(self, "Gunner"), getCrew(self, "Passenger");
-	takeSides(self, gunner);
-	balance(self);
+	local gunner, passenger = Engine.GetCrew(self, "Gunner"), Engine.GetCrew(self, "Passenger");
+	Engine.TakeSides(self, gunner);
+	Engine.Balance(self);
 	
 	-- While something's on its way out, what comes next has to wait
 	local launching = self.CatapultState == "Firing" or self.CatapultState == "Releasing";
 	local fire, draw = false, false;
 	for _, warrior in ipairs({gunner or false, passenger or false}) do
 		if warrior then
-			fire = fire or warrior:NumberValueExists("Valiance_CatapultFire");
-			draw = draw or warrior:NumberValueExists("Valiance_CatapultDraw");
-			if warrior:StringValueExists("Valiance_CatapultLoad") and not launching then
+			fire = fire or warrior:NumberValueExists("Valiance_EngineFire");
+			draw = draw or warrior:NumberValueExists("Valiance_EngineDraw");
+			if warrior:StringValueExists("Valiance_EngineLoad") and not launching then
 				if not passenger then
-					changeLoad(self, arm, warrior:GetStringValue("Valiance_CatapultLoad"));
+					changeLoad(self, arm, warrior:GetStringValue("Valiance_EngineLoad"));
 				end
-				warrior:RemoveStringValue("Valiance_CatapultLoad");
+				warrior:RemoveStringValue("Valiance_EngineLoad");
 			end
 		end
 	end
@@ -360,8 +313,8 @@ function SyncedUpdate(self)
 	carry(self, gunner, passenger);
 	
 	-- For the warrior's side
-	self:SetStringValue("Valiance_CatapultState", self.CatapultState);
-	self:SetNumberValue("Valiance_CatapultDrawn", self.CatapultDraw);
+	self:SetStringValue("Valiance_EngineState", self.CatapultState);
+	self:SetNumberValue("Valiance_EngineDrawn", self.CatapultDraw);
 end
 
 function Destroy(self)
