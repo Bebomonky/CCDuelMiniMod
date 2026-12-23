@@ -1,3 +1,5 @@
+VALIANCE
+
 DEFAULT KEYS
 
 These are the game's default controls for Cortex Command 7.0.0, and what they do in Valiance.
@@ -42,15 +44,21 @@ ITEMS
   Pie menu                      Right mouse button      Left trigger, or B / Circle
   Previous / next warrior       Q / E                   Left / right bumper
 
-CATAPULT (stand at its back and pick it up)
+CATAPULT
 
+  Take hold of it, let go       F, at its back end      No default (1)
   Launch                        Left mouse button       Right trigger, or A / Cross
   Draw it further               R (hold)                No default (1)
   Choose what to load           Pie menu                Pie menu
-  Climb into the spoon          F, when somebody else   No default (1)
-                                  is working it
-  Let go                        F                       No default (1)
+  Climb into the spoon, get     F, at its back end      No default (1)
+    out again (3)
 
+  Large Rock        Crushes whoever it hits and hurts those close to where it lands.
+  Rock Cluster      Splits into six small rocks that come down over a wide area.
+  Fire Barrel       Bursts into flames where it lands. Has to be chosen again for every shot.
+  Nothing           Leaves the spoon empty.
+
+  The further it's drawn, the further it throws. It loads itself again after a shot, but only while somebody holds on.
 
 VALIANCE'S MENU
 
@@ -61,6 +69,7 @@ VALIANCE'S MENU
 (1) Gamepads have no button for "Reload Weapon" or "Pick Up Device" by default. Give them one in the settings, or you
     can't hold a block, ride or use catapults. Reload is also in the pie menu, but that only blocks for a moment.
 (2) Knight, Crusader and Commander only, about a second into a sprint. Everyone else kicks.
+(3) Only while somebody else is working the catapult. Whoever sits in the spoon can launch it and draw it further too.
 
 
 GOOD TO KNOW
@@ -75,7 +84,6 @@ GOOD TO KNOW
   Warhammer         Shoves instead of stabbing.
   Flail             Hold the flourish key to keep twirling it.
   Riding            Walk left or right to ride, and jump to jump. The horse speeds up by itself.
-  Catapults         They load themselves again for as long as somebody holds on. Whoever sits in the spoon can launch it too.
   Skip cutscenes    There's a setting for it in Valiance's menu.
 
 
@@ -98,3 +106,4 @@ KEYBOARD ONLY                   WASD LAYOUT             ARROW KEYS LAYOUT
 
   Overhead, stab, kick (and charge) and throw have no default keys in these layouts, so give them some in the settings.
   Then hold crouch and press the kick key for a warcry, or the throw key for a flourish.
+  On a catapult: launch with the attack key, draw it further with block, take hold and let go with pick up.
